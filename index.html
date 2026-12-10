@@ -313,6 +313,23 @@ svg .tk{fill:var(--mute);font:11.5px var(--mono)}
 .btrack{height:12px;background:var(--soft);border-radius:4px;overflow:hidden}
 .btrack i{display:block;height:100%}
 .brow .v{font:12.5px var(--mono);text-align:right}
+.deept{font-size:13px;min-width:1100px}
+.deept td,.deept th{white-space:nowrap;text-align:right;padding:6px 8px}
+.deept td:nth-child(2),.deept th:nth-child(2){text-align:left}
+.deept tr[data-sel]{cursor:pointer;transition:background .15s}
+.deept tr[data-sel]:hover{background:var(--soft)}
+.deept tr.on{background:color-mix(in srgb,var(--acc) 12%,transparent);box-shadow:inset 3px 0 0 var(--acc)}
+.deept tr.n0 td{color:var(--mute)}
+.deept .meta{font-size:11.5px}
+.story{display:grid;gap:8px;padding-left:1.3em;font-size:14.5px;max-width:88ch}
+.story li::marker{color:var(--acc);font-weight:600}
+.comp{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:16px 20px;max-width:88ch}
+.comp .ch{font:600 17px var(--sans);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.comp .ch .tag{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--acc);color:#fff;border-radius:999px;padding:3px 10px}
+.comp p{font-size:14.5px;margin:.5em 0}
+.tfl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13.5px;margin-top:10px;max-width:420px}
+.tfl input{grid-column:1/-1;accent-color:var(--acc)}
+.stab select{width:auto;font-family:var(--sans);font-size:14px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:14px}
 /* formulario */
 .formgrid{columns:2 460px;column-gap:28px}
@@ -358,7 +375,7 @@ svg .tk{fill:var(--mute);font:11.5px var(--mono)}
 </style>
 </head>
 <body>
-<a class="annc gut" href="#practicar">novedad: <span>ya están los <b>ejercicios de la colección de problemas</b>, el anexo de PLL y las superficies 3D →</span></a>
+<a class="annc gut" href="#lab-chain">novedad: <span>nuevo <b>simulador de cadena</b>: Friis etapa a etapa y qué pasa dentro de cada componente →</span></a>
 <header class="hdr gut">
 <a class="logo" href="#inicio" aria-label="TIRT, inicio"><span class="pixl"></span><small>Receptores y<br>métricas de RF</small></a>
 <nav class="mainnav" id="mainnav" aria-label="Principal"></nav>
@@ -458,6 +475,16 @@ svg .tk{fill:var(--mute);font:11.5px var(--mono)}
 </ul>
 <div class="key">$$IR=10\log\frac{1+A^2+2A\cos\theta}{1+A^2-2A\cos\theta}$$</div>
 <p class="go"><a href="#entrenar" data-train="iq">Practicar rechazo de imagen</a></p>
+<h3>Por dentro de cada componente</h3>
+<p>Lo que pasa físicamente dentro de cada bloque y cómo se traduce en G, NF e IIP3. Pruébalo en el <a href="#lab-chain">simulador de cadena</a>: allí puedes elegir el tipo de cada etapa y ver su peso en Friis.</p>
+<details class="dem" open><summary>LNA (amplificador de bajo ruido)</summary><p>Es un transistor (HEMT, pHEMT, SiGe o CMOS) polarizado para dar ganancia con el mínimo ruido propio. El ruido nace dentro: ruido térmico en las resistencias parásitas de puerta y base, ruido shot de la corriente de colector o drenador y ruido flicker a baja frecuencia.</p><p>La adaptación de entrada no es la de máxima ganancia. Se elige la impedancia de fuente $\Gamma_{opt}$ que minimiza la NF ($F_{min}$), y por eso el LNA suele estar algo desadaptado en potencia. La realimentación inductiva en la fuente o el emisor acerca las dos adaptaciones.</p><p>Necesita ganancia suficiente (de 12 a 25 dB) para que el ruido de las etapas siguientes quede dividido por $G_1$. Si la ganancia es demasiada, las etapas posteriores se saturan antes: es el compromiso entre ruido y linealidad.</p><div class="key">$$F=F_{min}+\frac{R_n}{G_s}|Y_s-Y_{opt}|^2$$</div><p>Va primero porque su $F_1$ entra entero en Friis y su ganancia divide todo lo demás.</p></details>
+<details class="dem"><summary>Filtro, duplexor o cable (pasivo con pérdidas)</summary><p>No tiene transistores: solo conductores y dieléctricos con pérdidas. Lo que se pierde de señal se disipa como calor, y un elemento que absorbe potencia a temperatura física $T_f$ también emite ruido térmico (equilibrio termodinámico, teorema de Nyquist).</p><p>Por eso un pasivo con pérdidas $L$ tiene $G=1/L$ y $T_e=(L-1)T_f$. A $T_0=290\,\mathrm{K}$ su factor de ruido es exactamente $F=L$: 2 dB de pérdidas son 2 dB de NF.</p><p>Si está delante del LNA, sus pérdidas se suman casi enteras a la NF del sistema. Si está detrás, apenas cuentan. Un filtro de RF delante del LNA es el precio de protegerlo de interferentes fuertes.</p><div class="key">$$F=1+(L-1)\frac{T_f}{T_0}\quad T_e=(L-1)T_f$$</div><p>Más caliente, más ruido: un cable en el tejado al sol o un atenuador a 500 °C empeoran más que a 290 K.</p></details>
+<details class="dem"><summary>Mezclador</summary><p>Es un multiplicador (en la práctica, un conmutador gobernado por el OL saturado). Traslada la RF a $|f_{RF}-f_{OL}|$, pero también trae la imagen y los productos $|m f_{OL}\pm n f_{RF}|$.</p><p>Pasivo (anillo de diodos o conmutadores FET): tiene pérdidas de conversión de 5 a 8 dB, $NF\approx L_c$ y un IIP3 alto. Activo (célula de Gilbert): da ganancia de conversión pero tiene más ruido y menos IIP3.</p><p>Hay que distinguir la NF SSB de la DSB: si la imagen no se filtra, el ruido de la banda imagen también se convierte y la NF SSB es unos 3 dB peor que la DSB. Los aislamientos OL–RF y OL–FI determinan las fugas del OL.</p><div class="key">$$f_{FI}=|f_{RF}-f_{OL}|\quad NF_{SSB}\approx NF_{DSB}+3\,\mathrm{dB}$$</div><p>Como suele tener pérdidas y NF alta, necesita un LNA con ganancia delante.</p></details>
+<details class="dem"><summary>Amplificador de FI o banda base (VGA)</summary><p>Pone la ganancia principal de la cadena a una frecuencia baja y fija, donde amplificar y filtrar es barato y estable.</p><p>Suele ser de ganancia variable (VGA) y lo controla el AGC: con señal fuerte reduce ganancia para que el ADC y la propia etapa no saturen.</p><p>Su NF casi no importa porque llega dividida por toda la ganancia previa. Su IIP3, en cambio, suele ser el que limita la linealidad de la cadena, porque recibe la señal ya amplificada.</p><div class="key">$$\frac{1}{IIP_3}\ni\frac{G_1G_2\cdots}{IIP_{3,FI}}$$</div><p>Es la etapa que más suele pesar en la barra roja de distorsión.</p></details>
+<details class="dem"><summary>Atenuador</summary><p>Una red resistiva (en π o en T) que divide la señal y el ruido que entran por igual, pero añade su propio ruido térmico.</p><p>Delante de la cadena sube el IIP3 total tantos dB como atenúa (los interferentes llegan más débiles) y empeora la NF otros tantos. Se usa en HF, donde el ruido externo es muy alto y lo que importa es la linealidad.</p><p>Es un pasivo: $F=1+(L-1)T_f/T_0$ y no genera distorsión ($IIP_3=\infty$).</p><div class="key">$$IIP_{3,tot}\uparrow L\quad NF_{tot}\uparrow\approx L$$</div><p>Útil cuando el ruido de antena domina sobre el del receptor.</p></details>
+<details class="dem"><summary>Amplificador de potencia (PA)</summary><p>Es el último bloque del transmisor. Tiene que dar mucha potencia con buen rendimiento, y por eso trabaja cerca de la compresión. Clase A: lineal y como mucho un 50 % de rendimiento. Clase B: 78,5 %. AB, C y conmutados: más rendimiento y menos linealidad.</p><p>Al comprimir aparecen la conversión AM/AM (la ganancia depende de la amplitud) y AM/PM (la fase depende de la amplitud). Con señales de PAPR alta como OFDM se producen regeneración espectral (ACLR) y EVM.</p><p>El back-off sacrifica rendimiento a cambio de linealidad. La DPD y la CFR recuperan parte de ese margen.</p><div class="key">$$\eta_A=50\%\frac{P}{P_{max}}\quad\eta_B=78{,}5\%\sqrt{\frac{P}{P_{max}}}$$</div><p>En recepción no aparece. Si lo pones en la cadena, mira sobre todo su OIP3.</p></details>
+<details class="dem"><summary>ADC</summary><p>Muestrea y cuantifica. El error de cuantificación se comporta como ruido blanco con $SNR=6{,}02N+1{,}76\,\mathrm{dB}$ para una senoide a fondo de escala. El sobremuestreo gana $10\log(f_s/2B)$.</p><p>Tiene un techo (fondo de escala) y un suelo (ruido de cuantificación y jitter). El AGC coloca la señal entre ambos.</p><p>Si se modela como etapa, su NF equivalente suele ser alta (de 25 a 35 dB), y por eso necesita mucha ganancia delante.</p><div class="key">$$SNR_{ADC}=6{,}02N+1{,}76+10\log\frac{f_s}{2B}$$</div><p>La ganancia total de la cadena se elige para que el ruido térmico quede algo por encima del ruido del ADC.</p></details>
+<p class="go"><a href="#lab-chain">Abrir el simulador de cadena</a> · <a href="#entrenar" data-train="friis">Practicar Friis</a></p>
 </article>
 
 <article class="tsec" id="tema-t3">
@@ -2004,6 +2031,99 @@ function chainCalc(P) {
   const F = fr.F, Te = (F - 1) * T0, Ni = kTB(P.Ta + Te, B);
   return { fr, ci, nodes, F, Te, Ni, G: db(fr.G), SFDR: isFinite(ci.IIP) ? 2 / 3 * (ci.IIP - Ni) : null };
 }
+// ---------- simulador de cadena en profundidad ----------
+const COMP = {
+  lna: { n: 'LNA (amplificador de bajo ruido)', s: 'LNA',
+    in: ['Es un transistor (HEMT, pHEMT, SiGe o CMOS) polarizado para dar ganancia con el mínimo ruido propio. El ruido nace dentro: ruido térmico en las resistencias parásitas de puerta y base, ruido shot de la corriente de colector o drenador y ruido flicker a baja frecuencia.',
+      'La adaptación de entrada no es la de máxima ganancia. Se elige la impedancia de fuente $\\Gamma_{opt}$ que minimiza la NF ($F_{min}$), y por eso el LNA suele estar algo desadaptado en potencia. La realimentación inductiva en la fuente o el emisor acerca las dos adaptaciones.',
+      'Necesita ganancia suficiente (de 12 a 25 dB) para que el ruido de las etapas siguientes quede dividido por $G_1$. Si la ganancia es demasiada, las etapas posteriores se saturan antes: es el compromiso entre ruido y linealidad.'],
+    k: '$F=F_{min}+\\frac{R_n}{G_s}|Y_s-Y_{opt}|^2$', tip: 'Va primero porque su $F_1$ entra entero en Friis y su ganancia divide todo lo demás.' },
+  pas: { n: 'Filtro, duplexor o cable (pasivo con pérdidas)', s: 'Pasivo',
+    in: ['No tiene transistores: solo conductores y dieléctricos con pérdidas. Lo que se pierde de señal se disipa como calor, y un elemento que absorbe potencia a temperatura física $T_f$ también emite ruido térmico (equilibrio termodinámico, teorema de Nyquist).',
+      'Por eso un pasivo con pérdidas $L$ tiene $G=1/L$ y $T_e=(L-1)T_f$. A $T_0=290\\,\\mathrm{K}$ su factor de ruido es exactamente $F=L$: 2 dB de pérdidas son 2 dB de NF.',
+      'Si está delante del LNA, sus pérdidas se suman casi enteras a la NF del sistema. Si está detrás, apenas cuentan. Un filtro de RF delante del LNA es el precio de protegerlo de interferentes fuertes.'],
+    k: '$F=1+(L-1)\\frac{T_f}{T_0}\\quad T_e=(L-1)T_f$', tip: 'Más caliente, más ruido: un cable en el tejado al sol o un atenuador a 500 °C empeoran más que a 290 K.' },
+  mix: { n: 'Mezclador', s: 'Mezclador',
+    in: ['Es un multiplicador (en la práctica, un conmutador gobernado por el OL saturado). Traslada la RF a $|f_{RF}-f_{OL}|$, pero también trae la imagen y los productos $|m f_{OL}\\pm n f_{RF}|$.',
+      'Pasivo (anillo de diodos o conmutadores FET): tiene pérdidas de conversión de 5 a 8 dB, $NF\\approx L_c$ y un IIP3 alto. Activo (célula de Gilbert): da ganancia de conversión pero tiene más ruido y menos IIP3.',
+      'Hay que distinguir la NF SSB de la DSB: si la imagen no se filtra, el ruido de la banda imagen también se convierte y la NF SSB es unos 3 dB peor que la DSB. Los aislamientos OL–RF y OL–FI determinan las fugas del OL.'],
+    k: '$f_{FI}=|f_{RF}-f_{OL}|\\quad NF_{SSB}\\approx NF_{DSB}+3\\,\\mathrm{dB}$', tip: 'Como suele tener pérdidas y NF alta, necesita un LNA con ganancia delante.' },
+  ifa: { n: 'Amplificador de FI o banda base (VGA)', s: 'Ampl. FI',
+    in: ['Pone la ganancia principal de la cadena a una frecuencia baja y fija, donde amplificar y filtrar es barato y estable.',
+      'Suele ser de ganancia variable (VGA) y lo controla el AGC: con señal fuerte reduce ganancia para que el ADC y la propia etapa no saturen.',
+      'Su NF casi no importa porque llega dividida por toda la ganancia previa. Su IIP3, en cambio, suele ser el que limita la linealidad de la cadena, porque recibe la señal ya amplificada.'],
+    k: '$\\frac{1}{IIP_3}\\ni\\frac{G_1G_2\\cdots}{IIP_{3,FI}}$', tip: 'Es la etapa que más suele pesar en la barra roja de distorsión.' },
+  att: { n: 'Atenuador', s: 'Atenuador',
+    in: ['Una red resistiva (en π o en T) que divide la señal y el ruido que entran por igual, pero añade su propio ruido térmico.',
+      'Delante de la cadena sube el IIP3 total tantos dB como atenúa (los interferentes llegan más débiles) y empeora la NF otros tantos. Se usa en HF, donde el ruido externo es muy alto y lo que importa es la linealidad.',
+      'Es un pasivo: $F=1+(L-1)T_f/T_0$ y no genera distorsión ($IIP_3=\\infty$).'],
+    k: '$IIP_{3,tot}\\uparrow L\\quad NF_{tot}\\uparrow\\approx L$', tip: 'Útil cuando el ruido de antena domina sobre el del receptor.' },
+  pa: { n: 'Amplificador de potencia (PA)', s: 'PA',
+    in: ['Es el último bloque del transmisor. Tiene que dar mucha potencia con buen rendimiento, y por eso trabaja cerca de la compresión. Clase A: lineal y como mucho un 50 % de rendimiento. Clase B: 78,5 %. AB, C y conmutados: más rendimiento y menos linealidad.',
+      'Al comprimir aparecen la conversión AM/AM (la ganancia depende de la amplitud) y AM/PM (la fase depende de la amplitud). Con señales de PAPR alta como OFDM se producen regeneración espectral (ACLR) y EVM.',
+      'El back-off sacrifica rendimiento a cambio de linealidad. La DPD y la CFR recuperan parte de ese margen.'],
+    k: '$\\eta_A=50\\%\\frac{P}{P_{max}}\\quad\\eta_B=78{,}5\\%\\sqrt{\\frac{P}{P_{max}}}$', tip: 'En recepción no aparece. Si lo pones en la cadena, mira sobre todo su OIP3.' },
+  adc: { n: 'ADC', s: 'ADC',
+    in: ['Muestrea y cuantifica. El error de cuantificación se comporta como ruido blanco con $SNR=6{,}02N+1{,}76\\,\\mathrm{dB}$ para una senoide a fondo de escala. El sobremuestreo gana $10\\log(f_s/2B)$.',
+      'Tiene un techo (fondo de escala) y un suelo (ruido de cuantificación y jitter). El AGC coloca la señal entre ambos.',
+      'Si se modela como etapa, su NF equivalente suele ser alta (de 25 a 35 dB), y por eso necesita mucha ganancia delante.'],
+    k: '$SNR_{ADC}=6{,}02N+1{,}76+10\\log\\frac{f_s}{2B}$', tip: 'La ganancia total de la cadena se elige para que el ruido térmico quede algo por encima del ruido del ADC.' }
+};
+const CTYPES = Object.keys(COMP);
+function guessType(s) {
+  const n = (s.name || '').toLowerCase();
+  if (/atenu/.test(n)) return 'att';
+  if (/filtro|filter|duplex|cable|bpf|lpf|pasiv/.test(n)) return 'pas';
+  if (/mez|mix/.test(n)) return 'mix';
+  if (/lna|rf/.test(n)) return 'lna';
+  if (/\bpa\b|potencia/.test(n)) return 'pa';
+  if (/adc/.test(n)) return 'adc';
+  return s.G < 0 && !s.IIP ? 'pas' : 'ifa';
+}
+function deepCalc(P) {
+  const st = P.stages, c = chainCalc(P); let gp = 1, Fc = 1; const rows = [];
+  st.forEach((s, i) => {
+    const gl = un(s.G), Fl = un(s.NF), Te = (Fl - 1) * T0, term = (Fl - 1) / gp, before = db(Fc); Fc += term;
+    const sub = E.cascIIP(st.slice(0, i + 1).map(x => ({ G: x.G, IIP: x.IIP })), 3);
+    rows.push({ s, gl, Fl, Te, gp, term, TeRef: Te / gp, NFc: db(Fc), dNF: db(Fc) - before, S: c.nodes[i + 1].S, N: c.nodes[i + 1].N, IIPc: sub.IIP, ip: c.ci.terms[i] });
+    gp *= gl;
+  });
+  const isum = c.ci.terms.reduce((a, b) => a + b, 0);
+  return { c, rows, isum };
+}
+function renderDeep(P) {
+  const el = $('#deep'); if (!el) return;
+  if (window.__skipDeep) { const o = $('#tfo'); const ss = P.stages[P.sel]; if (o && ss) o.textContent = f(ss.Tf || 290, 0) + ' K'; return; }
+  P.stages.forEach(s => { if (!s.type) s.type = guessType(s); });
+  if (P.sel === undefined || P.sel >= P.stages.length) P.sel = 0;
+  const d = deepCalc(P), R = d.rows, q = (v, k = 2) => f(v, k).replace(',', '{,}');
+  const Fexpr = R.map((r, i) => i === 0 ? q(r.Fl, 3) : `\\frac{${q(r.Fl - 1, 3)}}{${q(r.gp, 2)}}`).join('+');
+  const Tsum = R.map(r => q(r.TeRef, 1)).join('+');
+  const N0 = kTB(P.Ta, P.B);
+  const tbl = `<div class="scroll"><table class="dat deept"><tr><th>#</th><th>Etapa</th><th>G (lin)</th><th>F (lin)</th><th>T<sub>e</sub> propia (K)</th><th>G antes</th><th>Término Friis</th><th>T<sub>e</sub> a la entrada (K)</th><th>NF acumulada</th><th>Señal (dBm)</th><th>Ruido (dBm)</th><th>SNR (dB)</th><th>IIP3 acumulado</th><th>% de 1/IIP3</th></tr>`
+    + `<tr class="n0"><td>0</td><td>Antena</td><td colspan="6" class="meta">ruido de antena $kT_aB$ con $T_a=${q(P.Ta, 0)}\\,\\mathrm{K}$</td><td>–</td><td>${f(P.Pin, 1)}</td><td>${f(N0, 1)}</td><td>${f(P.Pin - N0, 1)}</td><td>–</td><td>–</td></tr>`
+    + R.map((r, i) => `<tr data-sel="${i}" class="${i === P.sel ? 'on' : ''}"><td>${i + 1}</td><td><b>${esc(r.s.name)}</b><br><span class="meta">${COMP[r.s.type].s}</span></td><td>${f(r.gl, r.gl < 10 ? 3 : 1)}</td><td>${f(r.Fl, 3)}</td><td>${f(r.Te, 0)}</td><td>${f(r.gp, r.gp < 10 ? 3 : 1)}</td><td>${f(i ? r.term : r.Fl, 4)}</td><td>${f(r.TeRef, 1)}</td><td><b>${f(r.NFc, 2)} dB</b><br><span class="meta">${r.dNF >= 0 ? '+' : ''}${f(r.dNF, 2)}</span></td><td>${f(r.S, 1)}</td><td>${f(r.N, 1)}</td><td>${f(r.S - r.N, 1)}</td><td>${isFinite(r.IIPc) ? f(r.IIPc, 1) + ' dBm' : '∞'}</td><td>${d.isum ? f(100 * r.ip / d.isum, 0) + ' %' : '–'}</td></tr>`).join('') + '</table></div>';
+  const story = R.map((r, i) => {
+    const pct = (d.c.F - 1) ? 100 * (i ? r.term : r.Fl - 1) / (d.c.F - 1) : 0;
+    const what = i === 0 ? `entra con su $F_1=${q(r.Fl, 3)}$ completo` : `su $F-1=${q(r.Fl - 1, 3)}$ se divide por la ganancia que tiene delante, $${q(r.gp, 2)}$ (${f(db(r.gp), 1)} dB), y queda en $${q(r.term, 4)}$`;
+    const ip = isFinite(r.s.IIP) && r.s.IIP !== null ? ` En linealidad, su $IIP_3=${q(r.s.IIP, 0)}\\,\\mathrm{dBm}$ referido a la entrada de la cadena equivale a $${q(r.s.IIP - db(r.gp), 1)}\\,\\mathrm{dBm}$ (se resta la ganancia previa) y pone el ${f(d.isum ? 100 * r.ip / d.isum : 0, 0)} % de $1/IIP_3$.` : ' No distorsiona ($IIP_3=\\infty$).';
+    return `<li><b>${esc(r.s.name)}</b>: ${what}. La NF acumulada pasa a $${q(r.NFc)}\\,\\mathrm{dB}$ (${r.dNF >= 0 ? '+' : ''}${f(r.dNF, 2)} dB) y esta etapa pone el ${f(pct, 0)} % del ruido añadido.${ip} La SNR en este punto es ${f(r.S - r.N, 1)} dB.</li>`;
+  }).join('');
+  const s = P.stages[P.sel], C = COMP[s.type], r = R[P.sel];
+  const tf = (s.type === 'pas' || s.type === 'att') ? `<label class="tfl">Temperatura física del pasivo <output id="tfo">${f(s.Tf || 290, 0)} K</output><input type="range" id="tfr" min="50" max="1200" step="10" value="${s.Tf || 290}"></label><p class="meta">Con $L=${q(-s.G, 1)}\\,\\mathrm{dB}$: $F=1+(L-1)\\frac{T_f}{T_0}=${q(r.Fl, 3)}$ → NF = ${f(s.NF, 2)} dB${Math.abs((s.Tf || 290) - 290) < 1 ? ' (a 290 K, F = L)' : ''}.</p>` : '';
+  el.innerHTML = `<h3>Friis paso a paso</h3>
+<div class="key">$$F_T=${Fexpr}=${q(d.c.F, 4)}\\Rightarrow NF_T=${q(db(d.c.F))}\\,\\mathrm{dB}$$</div>
+<div class="key">$$T_e=${Tsum}=${q(d.c.Te, 1)}\\,\\mathrm{K}\\qquad N_{in}=k(T_a+T_e)B=${q(d.c.Ni, 1)}\\,\\mathrm{dBm}$$</div>
+<p class="meta">Pulsa una fila para ver qué pasa dentro de ese componente. Las columnas se leen de izquierda a derecha igual que en el examen: lineal, ganancia que hay delante, término de Friis y acumulado.</p>
+${tbl}
+<h3>Qué está pasando, etapa a etapa</h3><ol class="story">${story}</ol>
+<h3>Por dentro: ${esc(s.name)}</h3>
+<div class="comp"><div class="ch"><span class="tag">${C.s}</span> ${C.n}</div>${C.in.map(p => `<p>${p}</p>`).join('')}<div class="key">$${C.k}$</div><p class="meta">${C.tip}</p>${tf}
+<p><b>En esta cadena</b>: pone el ${f((d.c.F - 1) ? 100 * (P.sel ? r.term : r.Fl - 1) / (d.c.F - 1) : 0, 0)} % del ruido añadido y el ${f(d.isum ? 100 * r.ip / d.isum : 0, 0)} % de la distorsión. Ganancia acumulada a su salida: ${f(db(r.gp * r.gl), 1)} dB.</p></div>`;
+  math(el);
+  el.querySelectorAll('[data-sel]').forEach(tr => tr.onclick = () => { P.sel = +tr.dataset.sel; renderDeep(P); });
+  const tr = $('#tfr'); if (tr) tr.oninput = () => { s.Tf = +tr.value; const L = un(-s.G); s.NF = Math.round(db(1 + (L - 1) * s.Tf / T0) * 100) / 100; const inp = document.querySelector(`#stab input[data-i="${P.sel}"][data-k="NF"]`); if (inp) inp.value = s.NF; window.__skipDeep = true; window.__chainUpd && window.__chainUpd(); window.__skipDeep = false; }; if (tr) tr.onchange = () => renderDeep(P);
+}
 function plotChain(svg, P) {
   if (svg.clientWidth < 40 || svg.clientHeight < 40) return;
   const W = svg.clientWidth, H = svg.clientHeight, m = { l: 50, r: W < 480 ? 78 : 118, t: 18, b: 52 }, c = chainCalc(P), n = P.stages.length;
@@ -2366,9 +2486,10 @@ function renderLab(name, fromHash) {
   }).join('');
   let extra = '';
   if (curLab === 'chain') extra = `<div class="prow">${Object.keys(PRESETS).map(k => `<button class="btn" data-pre="${k}">${PRESETS[k].name}</button>`).join('')}</div>`;
-  $('#labArea').innerHTML = `<div class="lab"><div><div class="figbox" style="position:static"><div class="cap"><span>${L.cap}</span></div><div class="fig${L.div ? ' f3d' : ''}" id="labFig"></div></div><div class="read" id="labRead"></div><div id="labExpl"></div>${curLab === 'chain' ? '<h3>Etapas</h3><div class="scroll"><table class="stab dat" id="stab"></table></div><div class="prow"><button class="btn" id="addSt">Añadir etapa</button></div>' : ''}</div><div class="ctrl">${extra}${ctrls}</div></div>`;
+  $('#labArea').innerHTML = `<div class="lab"><div><div class="figbox" style="position:static"><div class="cap"><span>${L.cap}</span></div><div class="fig${L.div ? ' f3d' : ''}" id="labFig"></div></div><div class="read" id="labRead"></div><div id="labExpl"></div>${curLab === 'chain' ? '<h3>Etapas</h3><div class="scroll"><table class="stab dat" id="stab"></table></div><div class="prow"><button class="btn" id="addSt">Añadir etapa</button></div><div id="deep"></div>' : ''}</div><div class="ctrl">${extra}${ctrls}</div></div>`;
   const redraw = mount($('#labFig'), PLOTS[curLab][0], el => PLOTS[curLab][1](el, P), 'lab');
-  const upd = () => { $('#labRead').innerHTML = L.read(P).map(r => `<div${r[2] ? ' class="hl"' : ''}><span>${r[0]}</span><b>${r[1]}</b></div>`).join(''); $('#labExpl').innerHTML = L.expl(P); math($('#labExpl')); redraw(); };
+  const upd = () => { $('#labRead').innerHTML = L.read(P).map(r => `<div${r[2] ? ' class="hl"' : ''}><span>${r[0]}</span><b>${r[1]}</b></div>`).join(''); $('#labExpl').innerHTML = L.expl(P); math($('#labExpl')); redraw(); if (curLab === 'chain') renderDeep(P); };
+  window.__chainUpd = upd;
   CT.forEach(c => {
     const el = $('#c-' + c.k); el.addEventListener('input', () => {
       let v = c.opts && isNaN(+el.value) ? el.value : +el.value; if (c.log) v = 10 ** v; P[c.k] = v;
@@ -2379,12 +2500,12 @@ function renderLab(name, fromHash) {
   });
   if (curLab === 'chain') {
     const tab = () => {
-      $('#stab').innerHTML = '<tr><th>Etapa</th><th>G (dB)</th><th>NF (dB)</th><th>IIP3 (dBm)</th><th></th></tr>' + P.stages.map((s, i) => `<tr><td><input class="nm" data-i="${i}" data-k="name" value="${esc(s.name)}" aria-label="Nombre"></td><td><input data-i="${i}" data-k="G" value="${s.G}" inputmode="decimal" aria-label="Ganancia"></td><td><input data-i="${i}" data-k="NF" value="${s.NF}" inputmode="decimal" aria-label="NF"></td><td><input data-i="${i}" data-k="IIP" value="${s.IIP === null ? '' : s.IIP}" placeholder="∞" inputmode="decimal" aria-label="IIP3"></td><td style="white-space:nowrap"><button data-up="${i}" aria-label="Subir">↑</button> <button data-del="${i}" aria-label="Quitar">×</button></td></tr>`).join('');
+      $('#stab').innerHTML = '<tr><th>Etapa</th><th>Tipo</th><th>G (dB)</th><th>NF (dB)</th><th>IIP3 (dBm)</th><th></th></tr>' + P.stages.map((s, i) => { if (!s.type) s.type = guessType(s); return s; }).map((s, i) => `<tr><td><input class="nm" data-i="${i}" data-k="name" value="${esc(s.name)}" aria-label="Nombre"></td><td><select data-i="${i}" data-k="type" aria-label="Tipo de componente">${CTYPES.map(t => `<option value="${t}"${t === s.type ? ' selected' : ''}>${COMP[t].s}</option>`).join('')}</select></td><td><input data-i="${i}" data-k="G" value="${s.G}" inputmode="decimal" aria-label="Ganancia"></td><td><input data-i="${i}" data-k="NF" value="${s.NF}" inputmode="decimal" aria-label="NF"></td><td><input data-i="${i}" data-k="IIP" value="${s.IIP === null ? '' : s.IIP}" placeholder="∞" inputmode="decimal" aria-label="IIP3"></td><td style="white-space:nowrap"><button data-up="${i}" aria-label="Subir">↑</button> <button data-del="${i}" aria-label="Quitar">×</button></td></tr>`).join('');
     };
     tab();
-    $('#stab').addEventListener('input', e => { const t = e.target, i = +t.dataset.i, k = t.dataset.k; if (k === undefined) return; if (k === 'name') P.stages[i].name = t.value; else { const v = parseFloat(t.value.replace(',', '.')); P.stages[i][k] = isFinite(v) ? v : (k === 'IIP' ? null : 0); } upd(); });
+    $('#stab').addEventListener('input', e => { const t = e.target, i = +t.dataset.i, k = t.dataset.k; if (k === undefined) return; if (k === 'name') P.stages[i].name = t.value; else if (k === 'type') { const S = P.stages[i]; S.type = t.value; P.sel = i; if ((S.type === 'pas' || S.type === 'att') && S.G < 0) { S.Tf = S.Tf || 290; S.NF = Math.round(db(1 + (un(-S.G) - 1) * S.Tf / T0) * 100) / 100; S.IIP = null; tab(); } } else { const v = parseFloat(t.value.replace(',', '.')); P.stages[i][k] = isFinite(v) ? v : (k === 'IIP' ? null : 0); } upd(); });
     $('#stab').addEventListener('click', e => { const t = e.target; if (t.dataset.del !== undefined && P.stages.length > 1) { P.stages.splice(+t.dataset.del, 1); tab(); upd(); } if (t.dataset.up !== undefined && +t.dataset.up > 0) { const i = +t.dataset.up;[P.stages[i - 1], P.stages[i]] = [P.stages[i], P.stages[i - 1]]; tab(); upd(); } });
-    $('#addSt').onclick = () => { P.stages.push({ name: 'Etapa ' + (P.stages.length + 1), G: 10, NF: 5, IIP: 0 }); tab(); upd(); };
+    $('#addSt').onclick = () => { P.stages.push({ name: 'Etapa ' + (P.stages.length + 1), type: 'ifa', G: 10, NF: 5, IIP: 0 }); P.sel = P.stages.length - 1; tab(); upd(); };
     document.querySelectorAll('[data-pre]').forEach(b => b.onclick = () => { labState.chain = JSON.parse(JSON.stringify(PRESETS[b.dataset.pre])); renderLab('chain'); });
   }
   upd();
