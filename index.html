@@ -46,6 +46,9 @@ kbd{font:500 11px var(--mono);border:1px solid var(--line);border-radius:4px;pad
 .logo small{font:600 10.5px/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--mute);border-left:1.5px solid var(--line);padding-left:12px}
 .pix rect{fill:var(--acc)}.pix .sh{fill:light-dark(#b9dbfa,#1d4b78)}
 .mainnav{display:flex;align-items:center;justify-content:center;gap:2px}
+.mainnav>a,.dd,.dd>a,.chev{flex:none;min-width:auto}
+.mainnav>a,.dd>a{padding:8px 9px}.dd>a{padding-right:1px}.chev{width:22px;height:26px}
+@media(max-width:1560px){.sbtn>span,.sbtn>kbd{display:none}.sbtn{padding:0;width:40px;justify-content:center}.hicons>a.ico[href="#lab-surf"]{display:none}}
 .mainnav>a,.dd>a{font:500 14px var(--sans);color:var(--ink);text-decoration:none;padding:8px 11px;border-radius:999px;white-space:nowrap}
 .mainnav>a:hover,.dd>a:hover,.dd.open>a{background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .mainnav>a[aria-current=page],.dd>a[aria-current=page]{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--acc);color:var(--acc)}
@@ -77,8 +80,8 @@ em.tag.d3{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transpa
 .ico{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:999px;background:none;border:0;color:var(--ink);cursor:pointer;padding:0;text-decoration:none}
 .ico:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
 #burger{display:none}
-@media(max-width:1320px){.logo small{display:none}}
-@media(max-width:1180px){.mainnav{display:none}#burger{display:inline-grid}.hdr{grid-template-columns:1fr auto}}
+@media(max-width:1480px){.logo small{display:none}}
+@media(max-width:1280px){.mainnav{display:none}#burger{display:inline-grid}.hdr{grid-template-columns:1fr auto}}
 @media(max-width:640px){.sbtn span,.sbtn kbd{display:none}.sbtn{border:0;background:none;padding:0;width:40px;justify-content:center}}
 /* menú móvil */
 .ovl{position:fixed;inset:0;z-index:80;background:linear-gradient(180deg,var(--bg),var(--soft));overflow:auto;padding:16px max(20px,env(safe-area-inset-right,0px)) 48px max(20px,env(safe-area-inset-left,0px))}
@@ -372,10 +375,91 @@ svg .tk{fill:var(--mute);font:11.5px var(--mono)}
 @media(max-width:1000px){.train{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.exbody{grid-template-columns:minmax(0,1fr)}.figbox{position:static}.lab{grid-template-columns:minmax(0,1fr)}.ctrl{position:static}#exArea{order:-1}.more{display:block;font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}}
 @media(max-width:600px){.gut{padding-left:16px;padding-right:16px}.exh,.exbody,.exfoot{padding-left:14px;padding-right:14px}.two{grid-template-columns:minmax(0,1fr)}.lab .fig{min-height:360px}.lab .fig.f3d{min-height:420px}.fig{min-height:280px}table.dat{font-size:13px}table.dat th,table.dat td{padding:6px}.prow input{width:130px}.fin{grid-template-columns:minmax(0,1fr)}.fstats{gap:18px}.pager a{max-width:100%}.shint{display:none}.apg{grid-template-columns:minmax(0,1fr)}.annc{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){.part{transition:border-color .2s,box-shadow .2s}}
+
+/* guía de estudio */
+.gover{display:grid;gap:28px}
+.gprog{display:flex;flex-wrap:wrap;align-items:center;gap:18px 34px;background:var(--panel);border-radius:20px;padding:22px 26px;box-shadow:0 1px 2px rgba(12,42,77,.05),0 12px 32px -18px rgba(12,42,77,.25)}
+.gprog b{display:block;font:800 40px/1 var(--disp);letter-spacing:-.05em}.gprog b small{font-size:.5em;color:var(--mute);letter-spacing:-.02em}
+.gprog span{font:11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.gprog .gbar{flex:1 1 200px}
+.gbar{height:6px;border-radius:99px;background:var(--soft);overflow:hidden}.gbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .6s var(--ease)}
+.ghow{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.ghow>div{background:var(--panel);border-radius:20px;padding:20px 24px}
+.ghow h3{font-size:24px;margin:0 0 10px}
+.ghow ol{margin:0;padding-left:1.2em;display:grid;gap:6px}.ghow li::marker{color:var(--acc);font-weight:600}
+.gmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.gfase h4{display:flex;align-items:center;gap:10px;font:700 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0 0 8px}
+.gfase h4 span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font:700 12px var(--mono);letter-spacing:0}
+.gstep{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;color:var(--ink);text-decoration:none;transition:background .25s var(--ease),transform .1s ease-out}
+.gstep:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.gstep i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);font:600 12.5px var(--mono);font-style:normal;color:var(--mute);background:var(--panel)}
+.gstep.done i{background:var(--ok);border-color:var(--ok);color:#fff}
+.gstep[aria-current=step]{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.gstep[aria-current=step] i{border-color:var(--acc);color:var(--acc)}
+.gstep b{font-weight:600;font-size:14.5px;line-height:1.3}.gstep b small{display:block;font:400 12px var(--mono);color:var(--mute);margin-top:2px}
+.gwrap{display:grid;grid-template-columns:290px minmax(0,1fr);gap:40px;align-items:start}
+.gside{position:sticky;top:92px;max-height:calc(100vh - 110px);overflow:auto;display:grid;gap:14px;padding-right:4px;mask-image:linear-gradient(transparent,#000 10px,#000 calc(100% - 18px),transparent)}
+.gback{font-size:13.5px;color:var(--acc);text-decoration:none;padding-top:8px}
+.gbody{max-width:86ch}
+.gsec{margin-bottom:34px}
+.gsec h2{display:flex;align-items:center;gap:12px;font-size:clamp(24px,2.6vw,32px);margin:0 0 14px}
+.gsec h2 span{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accs);color:var(--acc);font:700 15px var(--mono);letter-spacing:0}
+.gobj,.gerr{margin:0;padding-left:1.25em;display:grid;gap:8px;font-size:15.5px}
+.gobj li::marker{content:"○  ";color:var(--acc)}
+.gerr li::marker{content:"✕  ";color:var(--bad)}
+.glinks{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.glink{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;background:var(--panel);border-radius:14px;padding:12px 16px;color:var(--ink);text-decoration:none;border:1px solid var(--line);transition:border-color .25s var(--ease),box-shadow .25s var(--ease),transform .1s ease-out}
+.glink:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line));box-shadow:0 10px 24px -16px rgba(11,107,196,.6)}
+.glink span{grid-row:span 2;font:700 13px var(--mono);color:var(--acc);min-width:2.6em}
+.glink b{font-weight:600;font-size:14.5px;line-height:1.3}.glink small{font-size:12px;color:var(--mute)}
+.glink.seen small{color:var(--ok)}.glink.lab span{color:var(--hlt)}
+.gq{background:var(--panel);border-radius:14px;margin:0 0 10px;border:1px solid var(--line);overflow:hidden}
+.gq summary{cursor:pointer;padding:14px 18px 14px 44px;font-weight:500;position:relative;list-style:none}
+.gq summary::-webkit-details-marker{display:none}
+.gq summary::before{content:"?";position:absolute;left:14px;top:13px;width:20px;height:20px;border-radius:50%;background:var(--accs);color:var(--acc);font:700 12px/20px var(--mono);text-align:center}
+.gq[open] summary::before{content:"✓";background:var(--ok);color:#fff}
+.gq p{margin:0;padding:0 18px 16px 44px;color:var(--mute)}
+.gdone{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 4px}
+.gstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.gcard{display:flex;flex-direction:column;gap:6px;background:var(--panel);border-radius:20px;padding:18px 20px;color:var(--ink);text-decoration:none;border:1px solid transparent;transition:border-color .25s var(--ease),transform .1s ease-out,box-shadow .25s var(--ease);box-shadow:0 1px 2px rgba(12,42,77,.05)}
+.gcard:hover{border-color:var(--line);box-shadow:0 14px 30px -20px rgba(12,42,77,.45)}
+.gcard span{font:800 34px/1 var(--disp);letter-spacing:-.05em;color:var(--acc)}
+.gcard b{font:700 20px var(--disp);letter-spacing:-.025em}
+.gcard small{color:var(--mute);font-size:13.5px;line-height:1.45;flex:1}
+.gcard em{font:normal 11.5px var(--mono);color:var(--mute)}
+.gcard.done em{color:var(--ok)}
+.cta2{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+@media(max-width:1000px){.gwrap{grid-template-columns:minmax(0,1fr)}.gside{position:static;max-height:none;mask-image:none;order:2}}
+/* estilo Apple: materiales, respuesta al pulsar, tipografía y accesibilidad */
+:root{--ease:cubic-bezier(.32,.72,0,1)}
+body{-webkit-font-smoothing:antialiased;font-optical-sizing:auto;text-rendering:optimizeLegibility}
+p,li{letter-spacing:-.003em}
+.hdr{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:0;box-shadow:0 .5px 0 color-mix(in srgb,var(--ink) 14%,transparent)}
+.ddp{background:color-mix(in srgb,var(--panel) 95%,transparent);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-color:color-mix(in srgb,var(--line) 70%,transparent);border-radius:20px;box-shadow:0 30px 70px -20px rgba(12,42,77,.35),0 0 0 .5px rgba(12,42,77,.06)}
+.sbox{background:color-mix(in srgb,var(--panel) 95%,transparent);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border-radius:20px}
+.btn,.pillb,.chip,.card2,.pager a,.types button,.sres a,.ico,.sbtn,.stab button,.gq summary{transition:transform .1s ease-out,background-color .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease),color .2s}
+.btn:active,.pillb:active,.chip:active,.pager a:active,.types button:active,.ico:active,.sbtn:active,.stab button:active,.glink:active,.gcard:active,.gstep:active{transform:scale(.97)}
+.card2:active{transform:scale(.985)}
+.key{border-radius:14px}
+.pager a{border-radius:14px}
+:focus-visible{outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+.view.on{animation:vin .45s var(--ease) both}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dd.open .ddp{animation:ddin .32s var(--ease) both;transform-origin:50% 0}
+@keyframes ddin{from{opacity:0;transform:translateX(-50%) translateY(-6px) scale(.97);filter:blur(4px)}to{opacity:1;transform:translateX(-50%);filter:none}}
+.sdlg:not([hidden]) .sbox{animation:sbin .32s var(--ease) both}
+@keyframes sbin{from{opacity:0;transform:scale(.97);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.gq[open] p{animation:qin .3s var(--ease) both}
+@keyframes qin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}.btn:active,.pillb:active,.card2:active,.glink:active,.gcard:active{transform:none}}
+@media(prefers-reduced-transparency:reduce){.hdr{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}.ddp,.sbox{background:var(--panel);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(prefers-contrast:more){:root{--line:light-dark(#7d95b0,#6d8bab);--mute:light-dark(#2f4a6b,#bcd0e6)}.hdr{background:var(--bg);box-shadow:0 1px 0 var(--ink)}.glink,.gq,.card2,.pager a,.key{border:1px solid var(--ink)}}
 </style>
 </head>
 <body>
-<a class="annc gut" href="#lab-chain">novedad: <span>nuevo <b>simulador de cadena</b>: Friis etapa a etapa y qué pasa dentro de cada componente →</span></a>
+<a class="annc gut" href="#guia">novedad: <span>nueva <b>guía de estudio desde cero</b>: la asignatura en 16 sesiones, con lo que leer, memorizar y practicar →</span></a>
 <header class="hdr gut">
 <a class="logo" href="#inicio" aria-label="TIRT, inicio"><span class="pixl"></span><small>Receptores y<br>métricas de RF</small></a>
 <nav class="mainnav" id="mainnav" aria-label="Principal"></nav>
@@ -890,6 +974,8 @@ svg .tk{fill:var(--mute);font:11.5px var(--mono)}
 </div></div></section>
 
 <section class="view" id="v-laboratorios"><div class="band" id="lBand"></div><div class="page gut"><div id="labArea"></div></div></section>
+
+<section class="view" id="v-guia"><div class="band" id="gBand"></div><div class="page gut"><div id="guiaArea"></div></div></section>
 
 <section class="view" id="v-formulario"><div class="band" id="fBand"></div><div class="page gut"><div class="formgrid" id="formGrid"></div></div></section>
 </main>
@@ -2650,7 +2736,7 @@ const APTS = [], APT = {}, ALIAS = {};
       const trains = [...new Set([...el.querySelectorAll('[data-train]')].map(a => a.dataset.train))];
       const p = [...el.querySelectorAll('p,li')].find(p => !p.classList.contains('warn') && !p.classList.contains('go') && !p.closest('details,.go,.steps') && !/\$/.test(p.textContent) && p.textContent.trim().length > 30);
       let sub = p ? p.textContent.replace(/\s+/g, ' ').trim() : info.d; const m = sub.match(/^(.{40,170}?[.:])(\s|$)/); sub = m ? m[1] : sub.length > 170 ? sub.slice(0, 168) + '…' : sub;
-      if (/\$/.test(sub)) sub = info.d;
+      if (/\$/.test(sub) || /:$/.test(sub)) sub = info.d;
       const a = { id: x.id, num: info.n + '.' + (k + 1), title: x.title, info, el, labs, trains, sub, i: APTS.length };
       APTS.push(a); APT[a.id] = a; out.push(el);
     });
@@ -2700,7 +2786,7 @@ const CHEV = '<svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4"/></svg>';
 const aptLink = (a, cur) => `<a href="#${a.id}"${cur ? ' aria-current="page"' : ''}><span>${a.num}</span>${esc(a.title)}${a.labs.length ? `<em class="tag tl">lab${a.labs.includes('surf') ? ' 3D' : ''}</em>` : a.trains.length ? '<em class="tag">ejercicios</em>' : '<em class="tag">apuntes</em>'}</a>`;
 function buildMenu() {
   const dd = (key, label, inner, one) => `<div class="dd" data-dd="${key}"><a href="#${key}">${label}</a><button class="chev" aria-label="Desplegar ${label}" aria-expanded="false">${CHEV}</button><div class="ddp${one ? ' one' : ''}">${inner}</div></div>`;
-  let s = '<a href="#inicio" data-nav="inicio">inicio</a><a href="#indice" data-nav="indice">índice</a>';
+  let s = '<a href="#inicio" data-nav="inicio">inicio</a><a href="#guia" data-nav="guia">guía</a><a href="#indice" data-nav="indice">índice</a>';
   TINFO.filter(isTema).forEach(i => { const ap = aptsOf(i); s += dd(ap[0].id, 'tema ' + i.n, `<div class="ddh"><b>${i.name}</b><a href="#ej-${(E.gens.find(g => g.tema === i.T) || { id: 'examen' }).id}" data-filt="${i.T}">practicar el tema →</a></div>` + ap.map(a => aptLink(a)).join('')); });
   s += dd(aptsOf(TI['tema-pll'])[0].id, 'anexos', `<div class="ddh"><b>anexos y método</b></div>` + TINFO.filter(i => !isTema(i)).map(i => aptsOf(i).map(a => aptLink(a)).join('')).join(''));
   s += dd('entrenar', 'practicar', `<div class="ddh"><b>practicar</b></div><a href="#entrenar"><span>✎</span>Ejercicios con valores al azar<em class="tag">${E.gens.length} tipos</em></a><a href="#simulacro"><span>⏱</span>Simulacro de examen<em class="tag">90 min</em></a><a href="#test"><span>?</span>Test teórico<em class="tag">${QUIZ.length}</em></a>` + TINFO.filter(i => i.T && E.gens.some(g => g.tema === i.T)).map(i => `<a href="#ej-${E.gens.find(g => g.tema === i.T).id}" data-filt="${i.T}"><span>${i.n}</span>Ejercicios de ${temaLabel(i).toLowerCase()}<em class="tag">${E.gens.filter(g => g.tema === i.T).length}</em></a>`).join(''), 1);
@@ -2714,13 +2800,14 @@ function renderNav() {
   document.querySelectorAll('#mainnav [aria-current]').forEach(x => x.removeAttribute('aria-current'));
   let key = null;
   if (h === 'inicio' || h === 'indice' || h === 'formulario') key = document.querySelector(`#mainnav [data-nav="${h}"]`);
+  else if (h === 'guia' || h.startsWith('guia-')) key = document.querySelector('#mainnav [data-nav="guia"]');
   else if (a) { const i = a.info; key = isTema(i) ? document.querySelector(`#mainnav .dd>a[href="#${aptsOf(i)[0].id}"]`) : document.querySelector(`#mainnav .dd>a[href="#${aptsOf(TI['tema-pll'])[0].id}"]`); const l = document.querySelector(`#mainnav .ddp a[href="#${a.id}"]`); if (l) l.setAttribute('aria-current', 'page'); }
   else if (h.startsWith('lab-')) key = document.querySelector('#mainnav [data-dd^="lab-"]>a');
   else if (h === 'entrenar' || h === 'simulacro' || h === 'test' || h.startsWith('ej-')) key = document.querySelector('#mainnav [data-dd="entrenar"]>a');
   if (key) key.setAttribute('aria-current', 'page');
 }
 function openOvl() {
-  $('#ovl').innerHTML = `<button class="ico x" id="ovlX" aria-label="Cerrar menú"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="ovq"><a href="#inicio">inicio</a><a href="#indice">índice</a><a href="#entrenar">ejercicios</a><a href="#simulacro">simulacro</a><a href="#test">test</a><a href="#formulario">formulario</a><a href="#lab-surf">lab 3D</a></div>` + TINFO.map(i => `<h3>${isTema(i) ? 'tema ' + i.n : i.name}</h3>` + aptsOf(i).map(a => `<a href="#${a.id}"><span>${a.num}</span>${esc(a.title)}</a>`).join('')).join('') + `<h3>laboratorios</h3>` + Object.keys(LABS).map((k, j) => `<a href="#lab-${k}"><span>L${j + 1}</span>${LABS[k].name}</a>`).join('');
+  $('#ovl').innerHTML = `<button class="ico x" id="ovlX" aria-label="Cerrar menú"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="ovq"><a href="#inicio">inicio</a><a href="#guia">guía de estudio</a><a href="#indice">índice</a><a href="#entrenar">ejercicios</a><a href="#simulacro">simulacro</a><a href="#test">test</a><a href="#formulario">formulario</a><a href="#lab-surf">lab 3D</a></div>` + TINFO.map(i => `<h3>${isTema(i) ? 'tema ' + i.n : i.name}</h3>` + aptsOf(i).map(a => `<a href="#${a.id}"><span>${a.num}</span>${esc(a.title)}</a>`).join('')).join('') + `<h3>laboratorios</h3>` + Object.keys(LABS).map((k, j) => `<a href="#lab-${k}"><span>L${j + 1}</span>${LABS[k].name}</a>`).join('');
   $('#ovl').hidden = false; document.body.style.overflow = 'hidden'; $('#ovlX').focus();
 }
 function closeOvl() { $('#ovl').hidden = true; document.body.style.overflow = ''; }
@@ -2783,13 +2870,13 @@ function renderHomeRest() {
   const labCards = LAB_T[homeLabT].map(k => `<a class="card2" href="#lab-${k}"><div class="thumb">${thumbSvg(k)}<span>${labNum(k)}</span>${k === 'surf' ? '<em class="tag d3">3D</em>' : ''}</div><div class="cbody"><b>${LABS[k].name}</b><small>${LABS[k].cap}</small></div></a>`).join('');
   const ti = TINFO.find(i => i.T === homeLabT);
   const pr = TINFO.filter(i => i.T && E.gens.some(g => g.tema === i.T)).map(i => { const gs = E.gens.filter(g => g.tema === i.T), p = temaProg(i.T); return `<div class="card2"><div class="thumb">${thumbSvg(i.labs[0] || 'surf')}<span>${i.n === 'M' ? 'Ex' : i.n === 'A' ? 'PLL' : 'T' + i.n}</span><em class="tag">${p.done}/${p.n} practicados</em></div><div class="cbody"><b>${isTema(i) ? 'Tema ' + i.n + ' · ' + i.name : i.n === 'M' ? 'Problema de examen' : 'Anexo · PLL'}</b><small class="mono">${gs.length} tipos${p.tot ? ' · ' + Math.round(100 * p.ok / p.tot) + ' % de aciertos' : ' · valores al azar'}</small><div class="chips2">${gs.map(g => `<a href="#ej-${g.id}" data-filt="${i.T}">${esc(g.title.replace(/\s*\(.*\)/, ''))}</a>`).join('')}</div></div></div>`; }).join('');
-  $('#homeRest').innerHTML = `<section class="homesec gut" id="indice"><div class="eyebrow">Contenidos de los apuntes</div><h2 class="bigh">índice</h2><p class="lead2">Todos los apartados de los temas 1 a 5, en el orden de los apuntes. Cada uno lleva a su página: la teoría con las fórmulas clave marcadas, la deducción («¿De dónde sale?») y los ejercicios y laboratorios de ese punto.</p><div class="idxlg"><span class="lk">con laboratorio interactivo</span><span class="nt">apuntes y ejercicios</span></div><div class="prog"><span>Tu progreso <b>${nSeen} de ${APTS.length}</b> apartados vistos (${Math.round(100 * nSeen / APTS.length)} %)</span><span class="tr"><i style="width:${100 * nSeen / APTS.length}%"></i></span><span>Se guarda solo en este navegador.</span></div><div class="idxg">${idx}${apx}</div></section>
+  $('#homeRest').innerHTML = guiaHome() + `<section class="homesec gut" id="indice"><div class="eyebrow">Contenidos de los apuntes</div><h2 class="bigh">índice</h2><p class="lead2">Todos los apartados de los temas 1 a 5, en el orden de los apuntes. Cada uno lleva a su página: la teoría con las fórmulas clave marcadas, la deducción («¿De dónde sale?») y los ejercicios y laboratorios de ese punto.</p><div class="idxlg"><span class="lk">con laboratorio interactivo</span><span class="nt">apuntes y ejercicios</span></div><div class="prog"><span>Tu progreso <b>${nSeen} de ${APTS.length}</b> apartados vistos (${Math.round(100 * nSeen / APTS.length)} %)</span><span class="tr"><i style="width:${100 * nSeen / APTS.length}%"></i></span><span>Se guarda solo en este navegador.</span></div><div class="idxg">${idx}${apx}</div></section>
 <section class="homesec gut" id="labsHome"><div class="eyebrow">Laboratorios interactivos</div><div class="big l" role="group" aria-label="Tema">${labsT.map(t => `<button data-hlab="${t[0]}" aria-pressed="${t[0] === homeLabT}">${t[1]}</button>`).join('')}</div><p class="lead2">${ti.full}: ${ti.d}</p><div class="cards">${labCards}</div></section>
 <section class="homesec gut" id="practicar"><div class="eyebrow">Para practicar</div><h2 class="bigh">ejercicios y simulacros</h2><p class="lead2">${E.gens.length} tipos de ejercicio con valores al azar, sacados de la colección de problemas, las entregas y los exámenes antiguos. Cada apartado se corrige con tolerancia y trae la solución paso a paso.</p><div class="cards"><a class="card2" href="#simulacro"><div class="thumb">${thumbSvg('chain')}<span>90′</span><em class="tag">Examen</em></div><div class="cbody"><b>Simulacro de examen</b><small class="mono">receptor + temas 3, 4 y 5 · nota sobre 10</small><div class="chips2"><span>Friis</span><span>IIP3</span><span>SFDR</span><span>EVM</span><span>sensibilidad</span></div></div></a><a class="card2" href="#test"><div class="thumb">${thumbSvg('const')}<span>${QUIZ.length}</span><em class="tag">Test</em></div><div class="cbody"><b>Test teórico</b><small class="mono">10 preguntas al azar · con explicación</small><div class="chips2">${TINFO.filter(i => QUIZ.some(q => q[0] === i.T)).map(i => `<span>${temaLabel(i).toLowerCase()}</span>`).join('')}</div></div></a>${pr}</div></section>`;
 }
 function renderFooter() {
   const T = TINFO.filter(isTema);
-  $('#foot').innerHTML = `<div class="fin gut"><div><a class="logo" href="#inicio"><span class="pixl">${pixLogo('TIRT')}</span></a><p>Entrenador del segundo parcial de TIRT: apuntes con las fórmulas clave, ejercicios corregidos, laboratorios y simulacros.</p><div class="fstats"><div><b>${APTS.length}</b><span>apartados</span></div><div><b>${Object.keys(LABS).length}</b><span>laboratorios</span></div><div><b>${E.gens.length}</b><span>ejercicios</span></div><div><b>${QUIZ.length}</b><span>test</span></div></div></div><div><h4>Temas</h4><ul>${T.map(i => `<li><a href="#${aptsOf(i)[0].id}">Tema ${i.n}: ${i.full}</a></li>`).join('')}<li><a href="#${aptsOf(TI['tema-pll'])[0].id}">Anexo: PLL</a></li></ul></div><div><h4>Recursos</h4><ul><li><a href="#indice">Índice de los apuntes</a></li><li><a href="#entrenar">Ejercicios</a></li><li><a href="#simulacro">Simulacro de examen</a></li><li><a href="#test">Test teórico</a></li><li><a href="#formulario">Formulario</a></li><li><a href="#lab-surf">Laboratorios en 3D</a></li></ul></div><div><h4>Uso</h4><ul><li><kbd>Ctrl</kbd> <kbd>K</kbd> o <kbd>/</kbd> para buscar</li><li>Arrastra las escenas 3D para girarlas; rueda para el zoom.</li><li>Admite coma decimal en las respuestas.</li><li>Tu progreso se guarda solo en este navegador.</li></ul></div></div><div class="fbot gut"><span>Basado en los apuntes de TIRT (temas 1 a 5), las entregas y la colección de problemas de la asignatura.</span><span>Versión 4 · diciembre de 2026</span></div>`;
+  $('#foot').innerHTML = `<div class="fin gut"><div><a class="logo" href="#inicio"><span class="pixl">${pixLogo('TIRT')}</span></a><p>Entrenador del segundo parcial de TIRT: apuntes con las fórmulas clave, ejercicios corregidos, laboratorios y simulacros.</p><div class="fstats"><div><b>${APTS.length}</b><span>apartados</span></div><div><b>${Object.keys(LABS).length}</b><span>laboratorios</span></div><div><b>${E.gens.length}</b><span>ejercicios</span></div><div><b>${QUIZ.length}</b><span>test</span></div></div></div><div><h4>Temas</h4><ul>${T.map(i => `<li><a href="#${aptsOf(i)[0].id}">Tema ${i.n}: ${i.full}</a></li>`).join('')}<li><a href="#${aptsOf(TI['tema-pll'])[0].id}">Anexo: PLL</a></li></ul></div><div><h4>Recursos</h4><ul><li><a href="#guia">Guía de estudio desde cero</a></li><li><a href="#indice">Índice de los apuntes</a></li><li><a href="#entrenar">Ejercicios</a></li><li><a href="#simulacro">Simulacro de examen</a></li><li><a href="#test">Test teórico</a></li><li><a href="#formulario">Formulario</a></li><li><a href="#lab-surf">Laboratorios en 3D</a></li></ul></div><div><h4>Uso</h4><ul><li><kbd>Ctrl</kbd> <kbd>K</kbd> o <kbd>/</kbd> para buscar</li><li>Arrastra las escenas 3D para girarlas; rueda para el zoom.</li><li>Admite coma decimal en las respuestas.</li><li>Tu progreso se guarda solo en este navegador.</li></ul></div></div><div class="fbot gut"><span>Basado en los apuntes de TIRT (temas 1 a 5), las entregas y la colección de problemas de la asignatura.</span><span>Versión 7 · diciembre de 2026</span></div>`;
 }
 
 // ---------- apartado ----------
@@ -2873,6 +2960,7 @@ function route(force) {
   const aid = APT[h] ? h : ALIAS[h];
   if (aid) { v = 'tema'; setView(v); showApt(aid); }
   else if (h.startsWith('lab-') || h === 'laboratorios') { v = 'laboratorios'; setView(v); renderLab(h === 'laboratorios' ? curLab : h.slice(4), 1); window.scrollTo(0, 0); }
+  else if (h === 'guia' || /^guia-\d+$/.test(h)) { v = 'guia'; setView(v); renderGuia(h === 'guia' ? null : +h.slice(5) - 1); window.scrollTo(0, 0); }
   else if (h === 'formulario') { v = h; setView(v); if (!formDone) { band($('#fBand'), 'Resumen · todas las fórmulas clave', 'formulario', 'Las fórmulas marcadas en los apuntes, agrupadas por tema. Pulsa el nombre de un apartado para ir a su explicación.', '', 5); buildForm(); math($('#formGrid')); formDone = true; } window.scrollTo(0, 0); }
   else if (h === 'entrenar' || h.startsWith('ej-') || h === 'simulacro' || h === 'test') {
     v = 'entrenar'; setView(v); const mode = h === 'simulacro' || h === 'test' ? h : 'ej', b = EB[mode];
@@ -2913,6 +3001,234 @@ $('#btnRandom').onclick = () => go('ej-' + pickRandom());
 $('#btnReset').onclick = () => { stats = {}; store('tirt-p2-stats', stats); renderSide(); };
 window.addEventListener('hashchange', () => route());
 document.querySelector('#v-entrenar .bdeco').innerHTML = stemsSvg(9, 900, 300, 34, .22);
+// ---------- guía de estudio desde cero ----------
+const GFASES = [
+  ['Base', 'Las herramientas que se usan en todo el parcial: decibelios, bloques de un radioenlace y el mezclador.'],
+  ['Ruido', 'De dónde sale el ruido, cómo se acumula en una cadena (Friis) y qué señal mínima detecta el receptor.'],
+  ['No linealidad', 'Compresión, intermodulación y margen dinámico: el otro extremo del receptor, cuando la señal es demasiado fuerte.'],
+  ['Métricas', 'EVM, ruido de fase, ACLR y bañera: cómo se mide la calidad de una señal digital y cómo se reparte entre bloques.'],
+  ['Examen', 'Juntarlo todo en un problema de receptor completo, con el método de trabajo y los errores que más puntos cuestan.']
+];
+const GUIA = [
+  { f: 0, t: 'Decibelios sin miedo', tema: 'T1', min: 60,
+    idea: 'Solo hay un decibelio, el de potencia. Todo lo demás (dBm, dB/Hz, tensiones) es ese mismo decibelio con una referencia.',
+    obj: ['Pasar de vatios a dBm y de dBm a vatios sin calculadora para los casos típicos (0, 10, 20, 30 dBm).', 'Saber cuándo se suma en dB (ganancias, pérdidas) y cuándo hay que pasar a lineal (sumar potencias).', 'Convertir una densidad en dBm/Hz a potencia en un ancho de banda.', 'Relacionar potencia, tensión eficaz y FEM en una carga de 50 Ω.'],
+    read: ['tema-t1', 'tema-t1-solo-hay-un-decibelio-el-de-potencia', 'tema-t1-ganancias-en-cascada-y-densidades'],
+    keys: [String.raw`a\,[\mathrm{dB}]=10\log_{10}\frac{P_1}{P_2}\qquad P[\mathrm{dBm}]=10\log\frac{P}{1\,\mathrm{mW}}`, String.raw`P[\mathrm{dBm}]=S[\mathrm{dBm/Hz}]+10\log B\qquad kT_0=-174\ \mathrm{dBm/Hz}`, String.raw`V_{ef}=\sqrt{PR}\qquad E=2V_{ef}`],
+    train: ['db'], labs: [],
+    check: [['¿Cuánto son 30 dBm y −30 dBm en vatios?', '30 dBm = 1 W; −30 dBm = 1 µW. Cada 10 dB es un factor 10 y cada 3 dB, un factor 2.'],
+      ['Una señal de −50 dBm pasa por un amplificador de 20 dB, un cable de 3 dB y otro amplificador de 10 dB. ¿Potencia de salida?', 'Ganancia total = 20 − 3 + 10 = 27 dB, así que −50 + 27 = −23 dBm. En una cascada las ganancias en dB se suman.'],
+      ['¿Qué potencia de ruido térmico hay en 1 MHz a T₀ = 290 K?', '−174 + 10·log(10⁶) = −174 + 60 = −114 dBm.'],
+      ['1 V eficaz sobre 50 Ω, ¿cuántos dBm son?', 'P = V²/R = 1/50 = 20 mW → 10·log 20 = 13 dBm.']],
+    err: ['Sumar dos potencias en dBm (−50 dBm + −50 dBm no son −100 dBm: son −47 dBm).', 'Usar 20·log para una relación de potencias; 20·log es solo para tensiones sobre la misma impedancia.', 'Confundir la FEM del generador con la tensión en bornes: hay 6 dB de diferencia.'] },
+
+  { f: 0, t: 'El radioenlace y sus bloques', tema: 'T2', min: 75,
+    idea: 'Un enlace es un balance: lo que pone el transmisor, menos lo que se pierde en el camino, tiene que superar lo que el receptor necesita.',
+    obj: ['Dibujar los bloques de un transmisor y de un receptor y decir para qué sirve cada uno.', 'Calcular las pérdidas en espacio libre y la potencia recibida.', 'Relacionar sensibilidad y cobertura: cuánto alcance da cada dB.', 'Sumar errores de frecuencia (osciladores en ppm y Doppler).'],
+    read: ['tema-t2-sistema-y-cobertura', 'tema-t2-transmisor', 'tema-t2-receptor'],
+    keys: [String.raw`P_R=P_T\,G_T\,G_R\left(\frac{\lambda}{4\pi d}\right)^2\qquad L_{el}[\mathrm{dB}]=92{,}45+20\log f_{\mathrm{GHz}}+20\log d_{\mathrm{km}}`, String.raw`\Delta f=f_0(\epsilon_{Tx}+\epsilon_{Rx})+\frac{v}{\lambda}`],
+    train: ['enlace', 'cobertura', 'estab'], labs: [],
+    check: [['¿Pérdidas en espacio libre a 1 GHz y 1 km?', 'L = 92,45 + 0 + 0 ≈ 92,4 dB. Al doblar la distancia se suman 6 dB.'],
+      ['Si el receptor gana 6 dB de sensibilidad, ¿cuánto crece el alcance en espacio libre?', 'Las pérdidas crecen con 20·log d, así que 6 dB permiten doblar la distancia.'],
+      ['Portadora de 2 GHz, osciladores de ±2 ppm en TX y en RX. ¿Error máximo de frecuencia?', '2·10⁹ · (2 + 2)·10⁻⁶ = 8 kHz. Un móvil a 30 m/s añade v/λ = 30/0,15 = 200 Hz de Doppler.']],
+    err: ['Usar la fórmula de espacio libre en dB con unidades cambiadas (la constante 32,45 es para MHz y km; 92,45 para GHz y km).', 'Olvidar las ganancias de antena o meterlas dos veces (en la PIRE y en el balance).'] },
+
+  { f: 0, t: 'El mezclador y la frecuencia imagen', tema: 'T2', min: 90,
+    idea: 'Un mezclador multiplica: baja la señal a FI, pero también baja cualquier cosa que esté a la frecuencia imagen. El plan de frecuencias decide qué filtro hace falta.',
+    obj: ['Calcular la FI y el OL en infradina y supradina.', 'Encontrar la frecuencia imagen y saber qué filtro la quita.', 'Saber qué productos salen de un mezclador con OL conmutado (armónicos impares, −9,5 dBc el 3.º).', 'Interpretar las medidas de la Práctica 4.'],
+    read: ['tema-t2-mezclador', 'tema-t2-mezclador-en-la-practica-practica-4', 'tema-t2-frecuencia-imagen'],
+    keys: [String.raw`f_{FI}=|f_{RF}-f_{OL}|\qquad f_{OL}=f_{RF}\pm f_{FI}\qquad f_{IM}=2f_{OL}-f_{RF}=f_{RF}\pm2f_{FI}`, String.raw`\text{armónico }n\text{ del OL cuadrado}=20\log\tfrac1n\ \mathrm{dBc}`],
+    train: ['plan', 'mixlab'], labs: ['plan', 'spec'],
+    check: [['f_RF = 100 MHz, f_FI = 10,7 MHz y OL supradino. ¿OL e imagen?', 'f_OL = 110,7 MHz; la imagen está al otro lado del OL: 110,7 + 10,7 = 121,4 MHz (f_RF + 2·f_FI).'],
+      ['¿Por qué una FI alta facilita rechazar la imagen?', 'La imagen queda a 2·f_FI de la señal: cuanto más lejos, más fácil es que el preselector de RF la atenúe.'],
+      ['¿A cuántos dBc está el 3.er armónico de un OL cuadrado?', '20·log(1/3) ≈ −9,5 dBc. Por eso un mezclador conmutado también convierte señales cercanas a 3·f_OL.']],
+    err: ['Poner el filtro de imagen después del mezclador: una vez mezclada, la imagen cae justo en la FI y ya no se puede separar.', 'Olvidar que hay dos soluciones de OL (infradina y supradina) y no comprobar cuál pide el enunciado.'] },
+
+  { f: 0, t: 'Arquitecturas de receptor', tema: 'T2', min: 75,
+    idea: 'Cada arquitectura es una forma distinta de librarse de la imagen: filtrándola (superheterodino), cancelándola (I/Q) o evitándola (FI cero).',
+    obj: ['Comparar superheterodino, doble conversión, FI cero y FI baja: ventajas y problemas.', 'Calcular el rechazo de imagen de un mezclador I/Q con desequilibrio de ganancia y fase.', 'Saber qué hace cada componente de la cadena por dentro (LNA, filtro, mezclador, FI, ADC).'],
+    read: ['tema-t2-arquitecturas', 'tema-t2-por-dentro-de-cada-componente'],
+    keys: [String.raw`IR=10\log\frac{1+A^2+2A\cos\theta}{1+A^2-2A\cos\theta}\approx10\log\frac{4}{\varepsilon^2+\theta^2}`, String.raw`SNR_{ADC}=6{,}02N+1{,}76+10\log\frac{f_s}{2B}`],
+    train: ['iq'], labs: ['chain'],
+    check: [['Mezclador I/Q con ganancias iguales y 1° de error de fase. ¿Rechazo de imagen?', 'θ = 0,0175 rad: IR ≈ 4/θ² ≈ 13 100 → unos 41 dB. Con 1° ya no se llega a 50 dB.'],
+      ['¿Qué problemas son típicos de la conversión directa (FI cero)?', 'Offset de continua (fuga del OL que se mezcla consigo mismo), ruido 1/f cerca de 0 Hz y desequilibrio I/Q.'],
+      ['¿Cuántos dB de SNR gana un ADC por cada bit?', 'Unos 6 dB por bit (6,02·N), más la ganancia de sobremuestreo 10·log(f_s/2B).']],
+    err: ['Creer que la FI cero no tiene imagen: la imagen es el propio canal invertido y lo que la separa es el equilibrio I/Q.', 'Mezclar el IR en dB con el desequilibrio en dB sin pasar a lineal.'] },
+
+  { f: 1, t: 'Ruido térmico, temperatura equivalente y factor de ruido', tema: 'T3', min: 90,
+    idea: 'Todo bloque añade ruido como si a su entrada hubiera una resistencia a temperatura T_e. El factor de ruido es solo otra forma de dar esa temperatura.',
+    obj: ['Calcular la potencia de ruido kTB de una resistencia.', 'Pasar de NF a F y a T_e en los dos sentidos.', 'Calcular F y T_e de un pasivo con pérdidas a cualquier temperatura.', 'Calcular la temperatura de antena vista tras un cable.'],
+    read: ['tema-t3', 'tema-t3-ruido-termico', 'tema-t3-temperatura-equivalente-y-factor-de-ruido', 'tema-t3-pasivos'],
+    keys: [String.raw`P_a=kTB\qquad F=1+\frac{T_e}{T_0}\qquad T_e=(F-1)T_0`, String.raw`T_e=(L-1)T_f\qquad F=1+(L-1)\frac{T_f}{T_0}\xrightarrow{T_f=T_0}F=L\qquad T_a'=\frac{T_a}{L}+T_f\Big(1-\frac1L\Big)`],
+    train: ['pasivo', 'pasivoT', 'gte', 'atenhf'], labs: [],
+    check: [['Un amplificador tiene NF = 3 dB. ¿Cuál es su T_e?', 'F = 2 → T_e = (2 − 1)·290 = 290 K.'],
+      ['Un cable de 2 dB a temperatura ambiente (290 K), ¿qué NF tiene?', 'Para un pasivo a T₀, F = L: NF = 2 dB.'],
+      ['Antena de 50 K seguida de un cable de 3 dB (L ≈ 2) a 290 K. ¿Temperatura a la salida del cable?', 'T_a′ = 50/2 + 290·(1 − 1/2) = 25 + 145 = 170 K. El cable atenúa la antena y añade su propio ruido.']],
+    err: ['Usar F = 1 + T_e/T₀ para calcular la SNR cuando la antena no está a 290 K: hay que trabajar con temperaturas.', 'Suponer F = L en un pasivo que no está a 290 K (refrigerado o caliente).'] },
+
+  { f: 1, t: 'Friis: el ruido de una cadena', tema: 'T3', min: 90,
+    idea: 'La primera etapa manda: el ruido de cada etapa se divide por la ganancia de todo lo que tiene delante.',
+    obj: ['Aplicar Friis con F y G en lineal (nunca en dB).', 'Ver por qué un LNA con ganancia delante «esconde» el ruido del mezclador.', 'Ver el efecto de un pasivo delante del LNA (su pérdida se suma a la NF).', 'Usar el simulador de cadena para ver la contribución de cada etapa.'],
+    read: ['tema-t3-formula-de-friis', 'tema-t2-por-dentro-de-cada-componente'],
+    keys: [String.raw`F_T=F_1+\frac{F_2-1}{G_1}+\frac{F_3-1}{G_1G_2}+\dots\qquad T_{eq}=T_{e1}+\frac{T_{e2}}{G_1}+\frac{T_{e3}}{G_1G_2}+\dots`],
+    train: ['friis', 'doble'], labs: ['chain'],
+    check: [['LNA: G = 20 dB, NF = 1 dB. Mezclador detrás: NF = 10 dB. ¿NF total?', 'F = 1,259 + (10 − 1)/100 = 1,349 → NF ≈ 1,30 dB. El mezclador solo añade 0,3 dB.'],
+      ['Ahora se pone un cable de 2 dB delante del LNA. ¿NF total?', 'F = 1,585 + (1,349 − 1)/0,631 = 2,14 → NF ≈ 3,3 dB: los 2 dB del cable se suman casi enteros.'],
+      ['¿Por qué no conviene poner toda la ganancia al principio?', 'Mejora el ruido, pero la etapa siguiente recibe más señal y empeora el IIP total (lo veréis en el tema 4).']],
+    err: ['Meter NF o G en dB en la fórmula de Friis.', 'Usar la ganancia de la propia etapa en su término en vez de la ganancia de las anteriores.', 'Olvidar que filtros y mezcladores pasivos tienen G < 1 y amplifican el término de las etapas siguientes.'] },
+
+  { f: 1, t: 'Medir el ruido y la sensibilidad', tema: 'T3', min: 90,
+    idea: 'Con una fuente de ruido caliente y fría se mide T_e sin conocer la ganancia; con T_e y la SNR mínima se calcula la señal más débil que se detecta.',
+    obj: ['Calcular T_H a partir del ENR y la NF a partir del factor Y.', 'Corregir la medida por la contribución de la segunda etapa.', 'Calcular la sensibilidad con la fórmula en dBm y con temperaturas.', 'Relacionar todo con la Práctica 1 (fuente HP346C en ADS).'],
+    read: ['tema-t3-medida-metodo-del-factor-y', 'tema-t3-sensibilidad', 'tema-t3-practica-1-medida-de-nf-con-fuente-de-ruido-ads', 'tema-t3-medida-en-el-laboratorio-nf-y-ruido-del-sistema'],
+    keys: [String.raw`Y=\frac{P_H}{P_C}=\frac{T_H+T_N}{T_C+T_N}\qquad T_N=\frac{T_H-Y\,T_C}{Y-1}\qquad F\xrightarrow{T_C=T_0}\frac{ENR}{Y-1}`, String.raw`S_{min}[\mathrm{dBm}]=-174+NF+10\log B+SNR_{req}\qquad S_{min}=SNR_{req}\,k(T_a+T_e)B`],
+    train: ['yfac', 'lab1y', 'sens', 'cobertura'], labs: [],
+    check: [['ENR = 15 dB, T_C = T₀ y se mide Y = 10 dB. ¿NF?', 'F = ENR/(Y − 1) = 31,6/9 = 3,51 → NF ≈ 5,5 dB.'],
+      ['NF = 6 dB, B = 200 kHz y SNR necesaria de 10 dB. ¿Sensibilidad?', '−174 + 6 + 53 + 10 = −105 dBm.'],
+      ['¿Qué pasa con la medida por factor Y si el DUT tiene mucha pérdida?', 'Y tiende a 1 y la medida pierde precisión: domina el ruido del instrumento (segunda etapa).']],
+    err: ['Usar la fórmula en dBm con −174 cuando la antena no está a 290 K.', 'Usar el ancho de banda de RF en vez del del filtro más estrecho de la cadena.'] },
+
+  { f: 2, t: 'Compresión e intermodulación de un bloque', tema: 'T4', min: 90,
+    idea: 'Un amplificador real es un polinomio: el término cúbico comprime la señal y crea productos de intermodulación que crecen 3 dB por cada dB de entrada.',
+    obj: ['Sacar compresión, armónicos e IM3 del modelo y = a₁x + a₂x² + a₃x³.', 'Relacionar P_1dB, IIP3 y OIP3.', 'Calcular el nivel de un IM3 o de un armónico a partir del IIP.', 'Ordenar los productos de 2.º y 3.er orden en frecuencia.'],
+    read: ['tema-t4', 'tema-t4-modelo-polinomico', 'tema-t4-ley-cuadratica-y-cubica', 'tema-t4-medida-en-el-laboratorio-compresion-im3-y-armoni'],
+    keys: [String.raw`P_{1dB}\approx IIP_3-9{,}64\,\mathrm{dB}\qquad OIP_3=IIP_3+G\qquad OP_{1dB}=IP_{1dB}+G-1`, String.raw`P_{IM3,o}=3P_i-2IIP_3+G\qquad IM_3[\mathrm{dBc}]=-2(IIP_3-P)\qquad HD_3\approx-\big[2(IIP_3-P)+9{,}5\big]`],
+    train: ['comp', 'ip2', 'prodim'], labs: ['ip', 'spec'],
+    check: [['IIP3 = +10 dBm. ¿P_1dB de entrada aproximado?', '10 − 9,64 ≈ 0,4 dBm.'],
+      ['Dos tonos de −20 dBm por tono en un bloque con IIP3 = 0 dBm. ¿A cuántos dBc están los IM3?', '−2·(0 − (−20)) = −40 dBc.'],
+      ['Si bajas 1 dB los dos tonos, ¿cuánto bajan los IM3 de salida?', '3 dB. Por eso la relación señal/IM3 mejora 2 dB por cada dB que bajas.']],
+    err: ['Confundir IIP3 con OIP3 (están separados por la ganancia).', 'Usar la pendiente 3 para el armónico de 2.º orden (su pendiente es 2).'] },
+
+  { f: 2, t: 'URR e IIP de una cadena', tema: 'T4', min: 90,
+    idea: 'Con dos interferentes fuertes el IM3 cae dentro del canal; el IIP de la cadena lo fija sobre todo la última etapa con mucha ganancia delante.',
+    obj: ['Calcular el URR y el nivel del espurio a la entrada y a la salida.', 'Calcular el IIP3 total en lineal (cada IIP dividido por la ganancia que tiene delante).', 'Ver el compromiso ruido–linealidad: más ganancia de RF mejora la NF y empeora el IIP.', 'Relacionar con las Prácticas 2 y 3.'],
+    read: ['tema-t4-urr-rechazo-entre-senal-y-espurio', 'tema-t4-cascada', 'tema-t4-practicas-2-y-3-amplificador-polinomico-y-cabeza'],
+    keys: [String.raw`URR=(m-1)(IIP-P_{fi})\qquad P_{smi}=m\,P_{fi}-(m-1)\,IIP`, String.raw`\frac{1}{IIP_T}=\frac{1}{IIP_1}+\frac{G_1}{IIP_2}+\frac{G_1G_2}{IIP_3}+\dots`],
+    train: ['urr', 'cascip', 'urrmix', 'lab3ip', 'fmimd'], labs: ['ip', 'chain'],
+    check: [['Interferentes de −30 dBm, IIP3 = +10 dBm. ¿URR?', '(3 − 1)·(10 − (−30)) = 80 dB.'],
+      ['LNA: IIP3 = 0 dBm, G = 15 dB. Mezclador: IIP3 = +5 dBm. ¿IIP3 total?', '1/IIP = 1/1 + 31,6/3,16 = 11 mW⁻¹ → IIP = 0,091 mW ≈ −10,4 dBm. Lo fija el mezclador.'],
+      ['¿Por qué la cascada de IIP se hace en lineal?', 'Porque los espurios de cada etapa se suman (en el peor caso, en tensión y en fase), y eso solo se puede hacer en unidades lineales.']],
+    err: ['Hacer la cascada de IIP en dB.', 'Multiplicar el IIP de una etapa por su propia ganancia en vez de por la de las anteriores.'] },
+
+  { f: 2, t: 'SFDR, filtros y bloqueo', tema: 'T4', min: 90,
+    idea: 'El margen dinámico va del ruido (abajo) al punto donde el IM3 asoma sobre el ruido (arriba). Los filtros y la ganancia mueven los dos extremos.',
+    obj: ['Calcular el SFDR y el IIP necesario para un margen pedido.', 'Distinguir si un filtro atenúa el espurio (caso A) o los interferentes (caso B).', 'Calcular la desensibilización por bloqueo y el margen con CAG.'],
+    read: ['tema-t4-sfdr', 'tema-t4-selectividad-de-un-filtro'],
+    keys: [String.raw`SFDR=\frac{m-1}{m}\big(IIP-N_i\big)\qquad \text{IM3: } SFDR=\tfrac23(IIP_3-N_i)\qquad IIP_{req}=\frac{m\,P_i-N_i}{m-1}`, String.raw`\text{A: } IIP'=IIP+\frac{\Delta-L}{m-1}\qquad \text{B: } IIP'=IIP+\frac{m}{m-1}(\Delta-L)+L`],
+    train: ['sfdr', 'iipreq', 'sfdrnf', 'filtro', 'bloqueo', 'bloqueoA', 'margen'], labs: ['spec'],
+    check: [['IIP3 = −10 dBm, NF = 5 dB, B = 1 MHz. ¿SFDR?', 'N_i = −174 + 5 + 60 = −109 dBm → SFDR = ⅔·(−10 + 109) = 66 dB.'],
+      ['¿Qué filtro mejora más el IIP equivalente, uno que atenúa los interferentes o uno que atenúa el espurio?', 'El que atenúa los interferentes (caso B): cada dB de rechazo baja el IM3 tres veces.'],
+      ['¿Para qué sirve el CAG?', 'Baja la ganancia cuando la señal es fuerte para no saturar: amplía el margen dinámico total a costa de empeorar la NF con señales grandes.']],
+    err: ['Comparar el espurio y el ruido en puntos distintos de la cadena.', 'Integrar el ruido con el ancho de banda de RF y no con el del canal.'] },
+
+  { f: 3, t: 'Modulaciones, PAPR y EVM', tema: 'T5', min: 75,
+    idea: 'Al hardware le importan tres cosas de una modulación: el ancho de banda, los picos (PAPR) y la SNR que pide (EVM máxima).',
+    obj: ['Calcular tasa binaria, ancho de banda y eficiencia espectral.', 'Distinguir factor de cresta, PAPR y PMEPR.', 'Pasar de EVM a MER y a SNR, y de ahí a la sensibilidad.', 'Ancho de banda de AM y FM (Carson).'],
+    read: ['tema-t5', 'tema-t5-factor-de-cresta-papr-y-pmepr', 'tema-t5-modulaciones-lo-que-importa-al-hardware', 'tema-t5-evm-mer-y-snr'],
+    keys: [String.raw`R_b=R_s\log_2M\qquad BW=R_s(1+\alpha)\qquad BW_{FM}\approx2(f_m+\Delta f)`, String.raw`PAPR_{RF}=PMEPR+3{,}01\,\mathrm{dB}\qquad MER_{dB}=-20\log EVM\qquad EVM=\frac{1}{\sqrt{SNR}}`],
+    train: ['mod', 'carson', 'evm'], labs: ['const'],
+    check: [['16-QAM a 1 Msímbolo/s con α = 0,25. ¿R_b y ancho de banda?', 'R_b = 4 Mb/s y BW = 1,25 MHz.'],
+      ['EVM = 3 %. ¿MER?', '−20·log 0,03 ≈ 30,5 dB; si solo hay ruido, es también la SNR.'],
+      ['FM con f_m = 15 kHz y Δf = 75 kHz. ¿Ancho de banda?', 'Carson: 2·(15 + 75) = 180 kHz.']],
+    err: ['Usar 10·log para la EVM (es una relación de amplitudes: 20·log).', 'Confundir el PAPR de la envolvente compleja (PMEPR) con el de la señal de RF (3 dB más).'] },
+
+  { f: 3, t: 'Presupuesto de EVM, I/Q y ruido de fase', tema: 'T5', min: 90,
+    idea: 'Las degradaciones independientes se suman en potencia: los EVM al cuadrado, o las 1/SINR, se suman.',
+    obj: ['Repartir un presupuesto de EVM entre ruido, I/Q, ruido de fase y distorsión.', 'Calcular la EVM por desequilibrio I/Q a partir del IRR.', 'Integrar el ruido de fase y pasarlo a EVM.', 'Calcular la mezcla recíproca de un bloqueador.'],
+    read: ['tema-t5-presupuesto-de-evm', 'tema-t5-desequilibrio-i-q', 'tema-t5-ruido-de-fase'],
+    keys: [String.raw`EVM_{tot}^2=\sum_iEVM_i^2\iff\frac{1}{SINR_{tot}}=\sum_i\frac{1}{SINR_i}`, String.raw`EVM_{IQ}\approx\frac{1}{\sqrt{IRR}}\qquad \sigma_\phi^2=2\int_{f_1}^{f_2}\mathcal L(f)\,df\qquad EVM_\phi\approx\sigma_\phi`, String.raw`P_{rm}=P_{bloq}+\mathcal L(\Delta f)+10\log B`],
+    train: ['budget', 'iq', 'pn', 'rm'], labs: ['const', 'pn'],
+    check: [['Dos contribuciones de EVM: 2 % y 3 %. ¿EVM total?', '√(4 + 9) = 3,6 %. No se suman los porcentajes.'],
+      ['Error de fase rms de 1°. ¿EVM?', 'σ = 0,0175 rad → EVM ≈ 1,75 %.'],
+      ['Bloqueador de −30 dBm, ruido de fase de −130 dBc/Hz a esa separación, canal de 1 MHz. ¿Potencia por mezcla recíproca?', '−30 − 130 + 60 = −100 dBm, que se compara con el ruido del canal.']],
+    err: ['Sumar EVM en porcentaje o en dB.', 'Integrar el ruido de fase solo en una banda lateral (falta el factor 2).'] },
+
+  { f: 3, t: 'Canal adyacente, no linealidad y bañera', tema: 'T5', min: 90,
+    idea: 'El transmisor ensucia el canal de al lado (ACLR) y el receptor deja pasar parte del vecino (ACS); con señal fuerte manda la distorsión, con señal débil el ruido.',
+    obj: ['Combinar ACLR y ACS en ACIR y calcular la interferencia.', 'Estimar ACPR y EVM de un PA con OFDM a partir del OIP3 y el back-off.', 'Calcular la desensibilización del receptor por el ruido del transmisor en FDD.', 'Encontrar el nivel óptimo de la bañera de EVM.'],
+    read: ['tema-t5-interferencia-cocanal-y-de-canal-adyacente', 'tema-t5-aclr-acs-y-acir', 'tema-t5-no-linealidad-con-senales-moduladas', 'tema-t5-ruido-del-transmisor-en-fdd', 'tema-t5-evm-en-funcion-del-nivel-la-banera', 'tema-t5-medida-de-las-metricas-en-un-transmisor'],
+    keys: [String.raw`\frac{1}{ACIR}=\frac{1}{ACLR}+\frac{1}{ACS}\qquad SINR=\frac{P_s}{N+P_{adj}/ACIR}`, String.raw`ACPR\approx2(OIP_3-P_{out})-4{,}8\,\mathrm{dB}\qquad SDR\approx2(OIP_3-P_{out})-1{,}2\,\mathrm{dB}`, String.raw`EVM^2=\frac{N}{P}+K+\frac43\Big(\frac{P}{IIP_3}\Big)^2\qquad P_{opt}=\frac{N+2\,IIP_3-4{,}3}{3}`],
+    train: ['acir', 'ofdm', 'backoff', 'fdd', 'banera', 'cadtx'], labs: ['tub'],
+    check: [['ACLR = 45 dB y ACS = 40 dB. ¿ACIR?', '1/ACIR = 10⁻⁴·⁵ + 10⁻⁴ = 1,32·10⁻⁴ → ACIR ≈ 38,8 dB. Manda el peor de los dos.'],
+      ['PA con OIP3 = 40 dBm a 25 dBm de salida. ¿ACPR?', '2·(40 − 25) − 4,8 ≈ 25,2 dB.'],
+      ['Ruido de −90 dBm e IIP3 = −10 dBm. ¿Nivel óptimo de la bañera?', '(−90 − 20 − 4,3)/3 ≈ −38 dBm.']],
+    err: ['Sumar ACLR y ACS en dB.', 'Olvidar que al subir 1 dB la potencia del PA el ACPR empeora 2 dB.'] },
+
+  { f: 3, t: 'Anexo: PLL y sintetizadores', tema: 'PLL', min: 60,
+    idea: 'Un PLL copia la fase de una referencia limpia; un sintetizador multiplica esa referencia por N para obtener el OL.',
+    obj: ['Calcular N, el paso de canal y el ancho de banda típico del lazo.', 'Calcular el margen de enganche y la desviación de frecuencia a corregir.', 'Calcular el jitter de fase de un PLL con ruido a la entrada.'],
+    read: ['tema-pll', 'tema-pll-que-hace-un-pll', 'tema-pll-desviacion-de-frecuencia-y-margen-de-enganche', 'tema-pll-ruido-y-jitter-de-fase', 'tema-pll-sintetizadores'],
+    keys: [String.raw`f_{out}=N\,f_{ref}\qquad \text{paso}=f_{ref}\qquad f_n\approx\frac{f_{ref}}{10}`, String.raw`\Delta\omega_L=2\zeta\omega_n\qquad \sigma_\phi^2=\frac{B_L}{B_i\,SNR_i}`],
+    train: ['pll', 'sint'], labs: [],
+    check: [['Referencia de 200 kHz y salida de 900 MHz. ¿N, paso y f_n típico?', 'N = 4500, paso de 200 kHz y f_n del orden de 20 kHz.'],
+      ['¿Por qué no se puede hacer el lazo todo lo ancho que se quiera?', 'Porque el filtro del lazo tiene que eliminar los espurios de la frecuencia de referencia; la regla práctica es f_n ≈ f_ref/10.']],
+    err: ['Este anexo viene de exámenes antiguos: confirmad con el profesor si entra este curso.'] },
+
+  { f: 4, t: 'El problema de receptor completo', tema: 'Examen', min: 120,
+    idea: 'El parcial es un único receptor en cadena. Si sigues siempre el mismo orden (frecuencias → tabla → ruido → calidad → linealidad → filtros) no te pierdes.',
+    obj: ['Montar la tabla de etapas en dB y en lineal antes de calcular nada.', 'Resolver un parcial completo con nota y comparar con la solución paso a paso.', 'Resolver variantes: atenuador delante, cambio de ganancia, límite G → ∞.', 'Repasar los errores que más puntos cuestan.'],
+    read: ['tema-metodo', 'tema-metodo-errores-frecuentes', 'tema-ejemplos-parcial-2-de-2017-receptor-superheterodino', 'tema-ejemplos-entrega-2-receptor-de-doble-conversion', 'tema-ejemplos-problema-3-11-medida-de-un-dispositivo', 'tema-t5-problema-integrador-receptor-wi-fi-6-con-1024-qa'],
+    keys: [String.raw`S_{min}=SNR_{req}\,k\big(T_a+T_e\big)B\qquad \frac{1}{IIP_T}=\sum\frac{G_{ant}}{IIP_i}\qquad SFDR=\tfrac23(IIP_3-N_i)`],
+    train: ['examen', 'doble', 'wifi6'], labs: ['chain'],
+    check: [['¿En qué orden se resuelve el problema del parcial?', 'Plan de frecuencias, tabla de etapas, ruido (Friis hasta el demodulador, con T_a), calidad (SNR o P_e), linealidad (IIP total, URR o SFDR) y filtros.'],
+      ['Pones un atenuador de L dB delante de todo. ¿Qué pasa con F e IIP?', 'F se multiplica por L (NF + L dB) y el IIP también sube L dB: ganas linealidad y pierdes sensibilidad.'],
+      ['¿Qué ancho de banda usas para integrar el ruido al final de la cadena?', 'El del filtro más estrecho que hay después del punto que estás mirando (normalmente el de FI o el del canal).']],
+    err: ['Mezclar dB y lineal: Friis y la cascada de IIP van en lineal; URR, SFDR y niveles, en dB.', 'Olvidar la temperatura de antena cuando no es T₀.', 'Creer que más ganancia de RF siempre ayuda.'] },
+
+  { f: 4, t: 'Repaso final y simulacro', tema: 'Examen', min: 150,
+    idea: 'Los últimos días no son para leer teoría nueva: son para hacer problemas cronometrado y repasar solo el formulario y los fallos.',
+    obj: ['Hacer un simulacro de 90 minutos sin mirar los pasos.', 'Hacer dos tandas del test teórico y repasar las que falles.', 'Repasar el formulario completo y marcar las fórmulas que aún no te salen solas.', 'Repetir los tipos de ejercicio con peor porcentaje en tus estadísticas.'],
+    read: [], keys: [], train: [], labs: [], extra: [['Simulacro de examen', '#simulacro'], ['Test teórico', '#test'], ['Formulario', '#formulario'], ['Ejercicio aleatorio', '#entrenar']],
+    check: [['¿Cuándo das por terminada la preparación?', 'Cuando sacas más de un 8 en dos simulacros seguidos y cada tipo de ejercicio tiene al menos un 80 % de aciertos en tus estadísticas.']],
+    err: ['Releer apuntes en lugar de hacer problemas.', 'No cronometrarse: en el examen el tiempo es lo que más falta.'] }
+];
+let guiaDone = store('tirt-p2-guia') || {};
+const guiaPct = () => Math.round(100 * GUIA.filter((_, i) => guiaDone[i]).length / GUIA.length);
+const guiaNext = () => { const i = GUIA.findIndex((_, j) => !guiaDone[j]); return i < 0 ? GUIA.length - 1 : i; };
+const hm = m => m >= 60 ? (Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : '')) : m + ' min';
+function guiaSteps(cur) {
+  return GFASES.map((fz, k) => `<div class="gfase"><h4><span>${k + 1}</span>${fz[0]}</h4>${GUIA.map((s, i) => s.f !== k ? '' : `<a href="#guia-${i + 1}" class="gstep${guiaDone[i] ? ' done' : ''}"${i === cur ? ' aria-current="step"' : ''}><i>${guiaDone[i] ? '✓' : i + 1}</i><b>${esc(s.t)}<small>${s.tema} · ${hm(s.min)}</small></b></a>`).join('')}</div>`).join('');
+}
+function renderGuia(n) {
+  const el = $('#guiaArea'), tot = GUIA.reduce((a, s) => a + s.min, 0);
+  if (n == null) {
+    band($('#gBand'), 'Guía de estudio · desde cero', 'guía de estudio', `La asignatura entera en ${GUIA.length} sesiones cortas, en el orden en que se entiende mejor. Cada sesión dice qué leer, qué fórmulas memorizar, qué ejercicios hacer y cómo comprobar que lo has entendido.`, '', 11);
+    const nx = guiaNext();
+    el.innerHTML = `<div class="gover"><div class="gprog"><div><b>${GUIA.filter((_, i) => guiaDone[i]).length}<small>/${GUIA.length}</small></b><span>sesiones hechas</span></div><div><b>${Math.round(tot / 60)}<small> h</small></b><span>en total</span></div><div class="gbar"><i style="width:${guiaPct()}%"></i></div><a class="pillb fill" href="#guia-${nx + 1}">${Object.keys(guiaDone).length ? 'seguir' : 'empezar'}: ${esc(GUIA[nx].t)}</a></div>
+<div class="ghow"><div><h3>Cómo usarla</h3><ol><li><b>Lee</b> los apartados enlazados: son cortos y tienen las fórmulas clave marcadas.</li><li><b>Copia a mano</b> las fórmulas de la sesión sin mirar. Si no te salen, vuelve a leer.</li><li><b>Haz los ejercicios</b> enlazados hasta acertar dos seguidos de cada tipo.</li><li><b>Contesta la autocomprobación</b> antes de abrir la respuesta.</li><li><b>Marca la sesión</b> como hecha. Tu avance se guarda en este navegador.</li></ol></div><div><h3>Un plan de dos semanas</h3><p>Una sesión al día de lunes a viernes, y el fin de semana para repasar lo que falle. Si tienes menos tiempo, junta las sesiones de cada bloque: base (1 a 4), ruido (5 a 7), no linealidad (8 a 10), métricas (11 a 14) y examen (15 y 16).</p><p class="meta">El parcial es un problema de receptor en cadena, con calculadora. El ruido (tema 3) y la no linealidad (tema 4) son lo que más pesa; el tema 5 suele entrar como cuestiones y apartados cortos.</p></div></div>
+<div class="gmap">${guiaSteps(-1)}</div></div>`;
+    return;
+  }
+  const i = Math.max(0, Math.min(GUIA.length - 1, n)), s = GUIA[i], fz = GFASES[s.f];
+  band($('#gBand'), `Guía de estudio · sesión ${i + 1} de ${GUIA.length} · bloque ${s.f + 1}: ${fz[0].toLowerCase()} · ${hm(s.min)}`, esc(s.t.toLowerCase()), esc(s.idea), '', 11 + i);
+  const apt = id => APTS.find(a => a.id === id);
+  const sec = (k, h, body) => body ? `<section class="gsec"><h2><span>${k}</span>${h}</h2>${body}</section>` : '';
+  let k = 0;
+  const read = s.read.map(apt).filter(Boolean).map(a => `<a class="glink${seen[a.id] ? ' seen' : ''}" href="#${a.id}"><span>${a.num}</span><b>${esc(a.title)}</b><small>${seen[a.id] ? 'leído ✓' : 'apuntes'}</small></a>`).join('');
+  const prac = s.train.map(id => E.gens.find(g => g.id === id)).filter(Boolean).map(g => { const st = stats[g.id]; return `<a class="glink" href="#ej-${g.id}" data-train="${g.id}"><span>Ej</span><b>${esc(g.title)}</b><small>${st && st.tot ? Math.round(100 * st.ok / st.tot) + ' % de aciertos' : 'sin hacer'}</small></a>`; }).join('') + s.labs.map(l => `<a class="glink lab" href="#lab-${l}"><span>Lab</span><b>${LABS[l].name}</b><small>laboratorio</small></a>`).join('') + (s.extra || []).map(x => `<a class="glink" href="${x[1]}"><span>→</span><b>${x[0]}</b><small>practicar</small></a>`).join('');
+  el.innerHTML = `<div class="gwrap"><aside class="gside" aria-label="Sesiones de la guía"><a class="gback" href="#guia">← toda la guía</a><div class="gbar"><i style="width:${guiaPct()}%"></i></div>${guiaSteps(i)}</aside><article class="gbody">
+${sec(++k, 'Objetivos', `<ul class="gobj">${s.obj.map(o => `<li>${o}</li>`).join('')}</ul>`)}
+${read ? sec(++k, 'Lee', `<div class="glinks">${read}</div>`) : ''}
+${s.keys.length ? sec(++k, 'Fórmulas que tienes que saber de memoria', s.keys.map(x => `<div class="key">$$${x}$$</div>`).join('')) : ''}
+${prac ? sec(++k, 'Practica', `<p class="meta">Repite cada tipo hasta acertar dos seguidos: los valores cambian cada vez.</p><div class="glinks">${prac}</div>`) : ''}
+${sec(++k, 'Comprueba que lo has entendido', `<p class="meta">Intenta contestar antes de abrir la respuesta.</p>${s.check.map(c => `<details class="gq"><summary>${c[0]}</summary><p>${c[1]}</p></details>`).join('')}`)}
+${sec(++k, 'Errores típicos', `<ul class="gerr">${s.err.map(e => `<li>${e}</li>`).join('')}</ul>`)}
+<div class="gdone"><button class="btn ${guiaDone[i] ? '' : 'mint'}" id="gMark" data-g="${i}" aria-pressed="${!!guiaDone[i]}">${guiaDone[i] ? '✓ sesión hecha · desmarcar' : 'marcar la sesión como hecha'}</button></div>
+<nav class="pager" aria-label="Sesiones">${i ? `<a href="#guia-${i}"><small>← sesión ${i}</small>${esc(GUIA[i - 1].t)}</a>` : '<a href="#guia"><small>← volver</small>toda la guía</a>'}${i < GUIA.length - 1 ? `<a class="nx" href="#guia-${i + 2}"><small>sesión ${i + 2} →</small>${esc(GUIA[i + 1].t)}</a>` : `<a class="nx" href="#simulacro"><small>y ahora →</small>simulacro de examen</a>`}</nav>
+</article></div>`;
+  math(el);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('#gMark'); if (!b) return;
+  const i = +b.dataset.g; if (guiaDone[i]) delete guiaDone[i]; else guiaDone[i] = 1; store('tirt-p2-guia', guiaDone);
+  renderGuia(i); if (guiaDone[i] && i < GUIA.length - 1) { const nx = $('.gdone'); nx.insertAdjacentHTML('beforeend', `<a class="pillb fill" href="#guia-${i + 2}">siguiente sesión: ${esc(GUIA[i + 1].t)} →</a>`); }
+});
+function guiaHome() {
+  const nd = GUIA.filter((_, i) => guiaDone[i]).length, nx = guiaNext();
+  return `<section class="homesec gut" id="guiaHome"><div class="eyebrow">Empieza aquí</div><h2 class="bigh">de cero al parcial</h2><p class="lead2">Si no sabes por dónde empezar, sigue la guía: ${GUIA.length} sesiones en orden, cada una con lo que hay que leer, las fórmulas que memorizar, los ejercicios que hacer y preguntas para comprobar que lo has entendido.</p><div class="gstrip">${GFASES.map((f, k) => { const ss = GUIA.map((s, i) => [s, i]).filter(x => x[0].f === k), d = ss.filter(x => guiaDone[x[1]]).length; return `<a class="gcard${d === ss.length ? ' done' : ''}" href="#guia-${ss[0][1] + 1}"><span>${k + 1}</span><b>${f[0]}</b><small>${f[1]}</small><em>${d}/${ss.length} sesiones</em></a>`; }).join('')}</div><div class="cta2"><a class="pillb fill" href="#guia-${nx + 1}">${nd ? 'seguir con la sesión ' + (nx + 1) : 'empezar la sesión 1'}</a><a class="pillb line" href="#guia">ver la guía completa</a></div></section>`;
+}
+GUIA.forEach((s, i) => SIDX.push({ num: 'G' + (i + 1), meta: 'Guía de estudio · sesión ' + (i + 1), title: s.t, sub: s.idea, href: 'guia-' + (i + 1), nt: norm(s.t), nb: norm(s.t + ' ' + s.idea + ' ' + s.obj.join(' ') + ' guia estudio') }));
+
 window.__T = { APTS, ALIAS };
 buildMenu(); renderFooter(); renderSide(); route();
 }
