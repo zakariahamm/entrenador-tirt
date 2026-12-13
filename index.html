@@ -430,6 +430,26 @@ svg .tk{fill:var(--mute);font:11.5px var(--mono)}
 .gcard.done em{color:var(--ok)}
 .cta2{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 @media(max-width:1000px){.gwrap{grid-template-columns:minmax(0,1fr)}.gside{position:static;max-height:none;mask-image:none;order:2}}
+
+/* ejemplos resueltos, ideas clave y pistas */
+.ej{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px 10px;margin:16px 0 18px;box-shadow:0 1px 2px rgba(12,42,77,.04)}
+.ejh{font:600 10.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--c3);margin-bottom:6px}
+.ejq{margin:0 0 8px;font-weight:500}
+.ej ol{margin:0 0 8px;padding-left:1.3em;display:grid;gap:6px}.ej li::marker{color:var(--c3);font-weight:600}
+.ejc{margin:6px 0 6px;color:var(--mute);font-size:14px}
+.ik{border-left:3px solid var(--hl);background:color-mix(in srgb,var(--hl) 7%,transparent);border-radius:0 12px 12px 0;padding:10px 14px;margin:14px 0}
+.ik b{color:var(--hlt)}
+.verdict .hint{display:block;margin-top:8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--amber) 10%,transparent);color:var(--ink);font-weight:400}
+.verdict .hint2{display:block;margin-top:4px;color:var(--mute);font-weight:400;font-size:13px}
+.gexbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.gsolved{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+.gst{margin-bottom:10px}
+.gsolved ol{margin:0;padding-left:0;list-style:none;display:grid;gap:12px}
+.gsolved li{border-top:1px solid var(--line);padding-top:10px}
+.gpq{margin:0 0 4px;font-weight:600}.gps{margin:4px 0;color:var(--ink);font-size:14.5px}
+.gans{margin:6px 0 0;color:var(--c3)}
+.gsolved .katex-display{overflow-x:auto;overflow-y:hidden}
+.gsolved p,.ej li{overflow-x:auto;overflow-y:hidden}
 /* estilo Apple: materiales, respuesta al pulsar, tipografía y accesibilidad */
 :root{--ease:cubic-bezier(.32,.72,0,1)}
 body{-webkit-font-smoothing:antialiased;font-optical-sizing:auto;text-rendering:optimizeLegibility}
@@ -496,6 +516,8 @@ p,li{letter-spacing:-.003em}
 <h3>Ganancias en cascada y densidades</h3>
 <p>En serie, las ganancias en dB se suman: $-0{,}7+12-7+23=27{,}3$ dB. Una pérdida $L$ (lineal, mayor que 1) es una ganancia $G=1/L$, y así entra en Friis y en la cascada de IIP.</p>
 <div class="key">$$P[\mathrm{dBm}]=S[\mathrm{dBm/Hz}]+10\log B$$</div>
+<p class="ik"><b>Idea clave.</b> En dB todo se suma y resta porque son logaritmos de productos. Pero dos potencias <b>distintas</b> (dos señales, señal y ruido) se suman en lineal: $-100\,\mathrm{dBm}+(-100\,\mathrm{dBm})=-97\,\mathrm{dBm}$.</p>
+<div class="ej"><div class="ejh">Ejemplo resuelto</div><p class="ejq">Una señal con densidad $S=-130\,\mathrm{dBm/Hz}$ ocupa $5\,\mathrm{MHz}$ y atraviesa un cable de 2 dB, un amplificador de 20 dB y un filtro de 3 dB. ¿Potencia a la salida, en dBm y en vatios?</p><ol><li>Potencia del canal: $P=-130+10\log(5\cdot10^6)=-130+67=-63\,\mathrm{dBm}$.</li><li>Ganancia total: $-2+20-3=15\,\mathrm{dB}$ (en lineal, $0{,}631\cdot100\cdot0{,}501=31{,}6$).</li><li>Salida: $-63+15=-48\,\mathrm{dBm}=10^{-4{,}8}\,\mathrm{mW}\approx1{,}6\cdot10^{-8}\,\mathrm{W}$.</li></ol></div>
 <p class="go"><a href="#entrenar" data-train="db">Practicar decibelios</a></p>
 </article>
 
@@ -515,6 +537,8 @@ p,li{letter-spacing:-.003em}
 <li><b>Estabilidad</b>: $\epsilon=\Delta f_{max}/f_0$ en ppm. 1 ppm a 900 MHz → 900 Hz.</li>
 <li>Ejemplo de canal adyacente: $S=33-140=-107$ dBm; Tx2 de 44 dBm con 70 dB de aislamiento y ACLR de 80 dB da $I=-106$ dBm → CIR = −1 dB.</li>
 </ul>
+<p class="ik"><b>Idea clave.</b> Lo que un transmisor emite <b>fuera</b> de su canal (ACLR, espurios) cae <b>dentro</b> del canal de otro: el receptor víctima no lo puede filtrar. Por eso esas especificaciones son del transmisor.</p>
+<p class="go"><a href="#entrenar" data-train="cir">Practicar interferencia de un transmisor cercano</a> · <a href="#entrenar" data-train="estab">Practicar estabilidad</a></p>
 <h3>Receptor</h3>
 <ul>
 <li><b>Ganancia alta</b>: la señal llega a −120…−100 dBm y hacen falta 100–120 dB, repartidos entre RF, FI y banda base (no más de unos 50 dB por etapa: riesgo de oscilación).</li>
@@ -558,7 +582,7 @@ p,li{letter-spacing:-.003em}
 <li><b>IRM</b> (rechazo de imagen por cancelación de fase, Hartley): mezcla en cuadratura y combinación con híbridos de 90°. Con desequilibrio de amplitud $A$ y de fase $\theta$:</li>
 </ul>
 <div class="key">$$IR=10\log\frac{1+A^2+2A\cos\theta}{1+A^2-2A\cos\theta}$$</div>
-<p class="go"><a href="#entrenar" data-train="iq">Practicar rechazo de imagen</a></p>
+<p class="go"><a href="#entrenar" data-train="iq">Practicar rechazo de imagen</a> · <a href="#entrenar" data-train="adc">Practicar el ADC</a></p>
 <h3>Por dentro de cada componente</h3>
 <p>Lo que pasa físicamente dentro de cada bloque y cómo se traduce en G, NF e IIP3. Pruébalo en el <a href="#lab-chain">simulador de cadena</a>: allí puedes elegir el tipo de cada etapa y ver su peso en Friis.</p>
 <details class="dem" open><summary>LNA (amplificador de bajo ruido)</summary><p>Es un transistor (HEMT, pHEMT, SiGe o CMOS) polarizado para dar ganancia con el mínimo ruido propio. El ruido nace dentro: ruido térmico en las resistencias parásitas de puerta y base, ruido shot de la corriente de colector o drenador y ruido flicker a baja frecuencia.</p><p>La adaptación de entrada no es la de máxima ganancia. Se elige la impedancia de fuente $\Gamma_{opt}$ que minimiza la NF ($F_{min}$), y por eso el LNA suele estar algo desadaptado en potencia. La realimentación inductiva en la fuente o el emisor acerca las dos adaptaciones.</p><p>Necesita ganancia suficiente (de 12 a 25 dB) para que el ruido de las etapas siguientes quede dividido por $G_1$. Si la ganancia es demasiada, las etapas posteriores se saturan antes: es el compromiso entre ruido y linealidad.</p><div class="key">$$F=F_{min}+\frac{R_n}{G_s}|Y_s-Y_{opt}|^2$$</div><p>Va primero porque su $F_1$ entra entero en Friis y su ganancia divide todo lo demás.</p></details>
@@ -578,10 +602,15 @@ p,li{letter-spacing:-.003em}
 <p>Movimiento aleatorio de electrones en cualquier elemento con pérdidas. Con Rayleigh–Jeans ($f&lt;1000$ GHz) es <b>blanco</b>: $G_{e_n}(f)=2kTR$. Integrando en $B$: $\overline{v_n^2}=4kTRB$.</p>
 <div class="key">$$P_a=\frac{v_s^2}{4R}=kTB\qquad kT_0=-174\,\mathrm{dBm/Hz}\ (T_0=290\,\mathrm{K})\qquad k=1{,}38\cdot10^{-23}\,\mathrm{J/K}$$</div>
 <p><b>Ancho de banda equivalente de ruido</b>: el de un filtro rectangular que deja pasar la misma potencia, $B_N=\frac{1}{|H|^2_{max}}\int|H(f)|^2df$.</p>
+<p class="ik"><b>Idea clave.</b> El ruido térmico no depende de la resistencia: la potencia disponible es $kTB$ con 50 Ω o con 1 MΩ. Solo importan la temperatura y el ancho de banda.</p>
+<div class="ej"><div class="ejh">Ejemplo resuelto</div><p class="ejq">Una resistencia de 50 Ω a 290 K, observada en 1 MHz. ¿Potencia de ruido disponible y tensión eficaz de ruido en circuito abierto?</p><ol><li>$P_a=kTB=1{,}38\cdot10^{-23}\cdot290\cdot10^6=4\cdot10^{-15}\,\mathrm{W}=-114\,\mathrm{dBm}$ (o directamente $-174+60$).</li><li>$\overline{v_n^2}=4kTRB=4\cdot1{,}38\cdot10^{-23}\cdot290\cdot50\cdot10^6=8\cdot10^{-13}\,\mathrm{V^2}\Rightarrow v_n\approx0{,}89\,\mu\mathrm{V}$.</li><li>Con carga adaptada solo llega la mitad de la tensión: $P=\frac{(v_n/2)^2}{R}=\frac{v_n^2}{4R}=kTB$.</li></ol></div>
+<p class="go"><a href="#entrenar" data-train="enbw">Practicar ancho de banda equivalente de ruido</a></p>
 <h3>Temperatura equivalente y factor de ruido</h3>
 <p>Un cuadripolo ruidoso se sustituye por uno ideal con una fuente extra a la entrada de temperatura $T_e=N_{a0}/(GkB)$. La antena aporta su <b>temperatura de antena</b> $T_a$ (no es su temperatura física): el ruido a la entrada es $k(T_a+T_e)B$.</p>
 <div class="key">$$F=\left.\frac{SNR_i}{SNR_o}\right|_{T_i=T_0}=1+\frac{T_e}{T_0}\qquad T_e=(F-1)T_0\qquad SNR_o=\frac{SNR_i}{1+T_e/T_i}$$</div>
 <p class="warn">$SNR_o=SNR_i/F$ solo si la fuente está a $T_0$. Con $T_a\neq T_0$ hay que trabajar con temperaturas.</p>
+<div class="ej"><div class="ejh">Ejemplo resuelto</div><p class="ejq">Un LNA con $NF=2\,\mathrm{dB}$ recibe una señal con $SNR_i=20\,\mathrm{dB}$ de una antena que apunta al cielo ($T_a=50\,\mathrm{K}$). ¿Cuánto se degrada la SNR?</p><ol><li>$F=10^{0{,}2}=1{,}585\Rightarrow T_e=(F-1)\,290=170\,\mathrm{K}$.</li><li>$SNR_o=\frac{SNR_i}{1+T_e/T_a}=\frac{100}{1+170/50}=\frac{100}{4{,}39}=22{,}8\Rightarrow13{,}6\,\mathrm{dB}$.</li><li>Se pierden 6,4 dB, no 2 dB: la NF solo da la degradación cuando la fuente está a 290 K.</li></ol><p class="ejc">Con antenas frías (satélite, radioastronomía) se trabaja siempre con temperaturas.</p></div>
+<p class="go"><a href="#entrenar" data-train="gte">Practicar G/T y ruido de antena</a> · <a href="#entrenar" data-train="pasivo">Practicar pasivos</a></p>
 <h3>Fórmula de Friis</h3>
 <div class="key">$$F_T=F_1+\frac{F_2-1}{G_1}+\frac{F_3-1}{G_1G_2}+\dots\qquad T_{eq}=T_{e1}+\frac{T_{e2}}{G_1}+\frac{T_{e3}}{G_1G_2}+\dots$$</div>
 <ul>
@@ -607,6 +636,7 @@ p,li{letter-spacing:-.003em}
 <li>Se supone ganancia × ancho de banda constante entre estados. Si $F\gg ENR$, $Y\to1$ y la medida pierde precisión.</li>
 <li>Con analizador: $Y_1$ del analizador solo, $Y_2$ de DUT + analizador, y Friis a la inversa: $T_{e,DUT}=T_{e2}-T_{e,SA}/G_{DUT}$.</li>
 </ul>
+<div class="ej"><div class="ejh">Ejemplo resuelto</div><p class="ejq">Con una fuente de $ENR=15{,}2\,\mathrm{dB}$ ($T_C=290\,\mathrm{K}$) se mide $Y=6\,\mathrm{dB}$. ¿NF y $T_e$ del dispositivo?</p><ol><li>En lineal: $ENR=33{,}1$ e $Y=3{,}98$.</li><li>$F=\frac{ENR}{Y-1}=\frac{33{,}1}{2{,}98}=11{,}1\Rightarrow NF=10{,}5\,\mathrm{dB}$.</li><li>Comprobación con temperaturas: $T_H=290+290\cdot33{,}1=9892\,\mathrm{K}$ y $T_e=\frac{T_H-Y\,T_C}{Y-1}=\frac{9892-1154}{2{,}98}\approx2930\,\mathrm{K}=(F-1)\,290$.</li></ol></div>
 <p class="go"><a href="#entrenar" data-train="yfac">Practicar factor Y</a></p>
 <h3>Sensibilidad</h3>
 <div class="key">$$S_{min}=SNR_{req}\cdot k(T_a+T_e)B\qquad S_{min}[\mathrm{dBm}]\big|_{T_a=T_0}=-174+NF+10\log B+SNR_{req}$$</div>
@@ -616,9 +646,10 @@ p,li{letter-spacing:-.003em}
 <li>$T_e$ con Friis, más $T_a$ y cables.</li>
 <li>$S_{min}$ y, si se pide, $V=\sqrt{SR}$ o $E=\sqrt{4SR}$.</li>
 </ol>
+<div class="ej"><div class="ejh">Ejemplo resuelto</div><p class="ejq">Receptor con $NF=8\,\mathrm{dB}$, canal de $200\,\mathrm{kHz}$ y demodulador que necesita $SNR=9\,\mathrm{dB}$. ¿Sensibilidad con la antena a 290 K y con la antena a 600 K?</p><ol><li>Antena a $T_0$: $S_{min}=-174+8+10\log(2\cdot10^5)+9=-174+8+53+9=-104\,\mathrm{dBm}$.</li><li>Antena a 600 K: $T_e=(6{,}31-1)\,290=1540\,\mathrm{K}$, así que $N=10\log\big(k\,(600+1540)\,2\cdot10^5\big)=-112{,}3\,\mathrm{dBm}$.</li><li>$S_{min}=-112{,}3+9=-103{,}3\,\mathrm{dBm}$: 0,7 dB peor, porque la antena aporta más ruido que una resistencia a 290 K.</li></ol></div>
 <p><b>Control de ganancia</b>: cambiar una ganancia solo cambia $F_T$ por Friis. Con $G_{RF}\to\infty$, $F_T\to F_{RF}$, nunca menos:</p>
 <div class="key">$$S_{min,abs}=SNR_{req}\cdot k\big(T_a+(F_{RF}-1)T_0\big)B$$</div>
-<p class="go"><a href="#entrenar" data-train="sens">Practicar sensibilidad</a></p>
+<p class="go"><a href="#entrenar" data-train="sens">Practicar sensibilidad</a> · <a href="#entrenar" data-train="pebpsk">De la P<sub>e</sub> a la sensibilidad</a></p>
 <h3>Práctica 1: medida de NF con fuente de ruido (ADS)</h3>
 <p>La práctica simula el método del factor Y. La fuente de ruido es una resistencia de 50 Ω cuya temperatura se barre entre $T_C=290\,\mathrm{K}$ y $T_H$. Detrás van el DUT, el LNA ZKL-2R7 y el analizador de espectros (una resistencia a su $T_e$). Lo que hay que saber calcular:</p>
 <ul>
@@ -656,6 +687,8 @@ p,li{letter-spacing:-.003em}
 <tr><td>IM3 cercanos</td><td>2f₁ − f₂, 2f₂ − f₁</td><td>3</td><td><b>Alta</b>: caen junto a la banda</td></tr>
 <tr><td>IM3 lejanos</td><td>2f₁ + f₂, 2f₂ + f₁</td><td>3</td><td>Baja</td></tr></table></div>
 <p>Interferentes a $\Delta$ y $2\Delta$ del canal producen un IM3 justo en el canal: $2\Delta-2\Delta=0$.</p>
+<div class="ej"><div class="ejh">Ejemplo resuelto</div><p class="ejq">Dos tonos a $f_1=100\,\mathrm{MHz}$ y $f_2=100{,}2\,\mathrm{MHz}$ entran en un amplificador no lineal. ¿Dónde caen los productos de 2.º y 3.er orden?</p><ol><li>IM3 cercanos: $2f_1-f_2=99{,}8\,\mathrm{MHz}$ y $2f_2-f_1=100{,}4\,\mathrm{MHz}$, a solo 200 kHz de los tonos: <b>ningún filtro los separa</b>.</li><li>IM2: $f_2-f_1=0{,}2\,\mathrm{MHz}$ y $f_1+f_2=200{,}2\,\mathrm{MHz}$; armónicos en 200, 200,4, 300 y 300,6 MHz: lejos, un filtro los quita.</li><li>Por eso en receptores de banda estrecha el que manda es el IM3, y en banda ancha (o con conversión directa, donde el IM2 cae en banda base) también importa el IIP2.</li></ol></div>
+<p class="go"><a href="#entrenar" data-train="prodim">Practicar el mapa de productos</a></p>
 <h3>Ley cuadrática y cúbica</h3>
 <p>Con $y=a_1x+a_2x^2$ y un tono: continua + segundo armónico. El fundamental sube 1 dB/dB y el segundo armónico 2 dB/dB. Con $y=a_1x+a_3x^3$:</p>
 <div class="key">$$y=a_1A\Big(1+\frac{3a_3A^2}{4a_1}\Big)\cos\omega_0t+\frac{a_3A^3}{4}\cos3\omega_0t$$</div>
@@ -670,7 +703,7 @@ p,li{letter-spacing:-.003em}
 <p>Con $d=IIP-P_{fi}$: el fundamental (pendiente 1) está $d$ por debajo del OIP a la salida y el espurio de orden $m$ (pendiente $m$), $md$.</p>
 <div class="key">$$URR=(m-1)(IIP-P_{fi})=(m-1)(OIP-P_{f0})\qquad P_{sm0}=m\,P_{f0}-(m-1)\,OIP\qquad P_{smi}=m\,P_{fi}-(m-1)\,IIP$$</div>
 <p>Para IM3: $URR=2(IIP_3-P_i)$, $P_{IM3,o}=3P_o-2\,OIP_3$. Todo en dBm y dB, <b>nunca en lineal</b>. El $urr=URR/m$ referido a la entrada es la diferencia de potencias de entrada para el mismo nivel de salida.</p>
-<p class="go"><a href="#entrenar" data-train="urr">Practicar URR</a></p>
+<p class="go"><a href="#entrenar" data-train="urr">Practicar URR</a> · <a href="#entrenar" data-train="ordm">Punto de intercepción de orden m</a></p>
 <details class="dem"><summary>¿De dónde sale el URR = (m − 1)(IIP − P)?</summary>
 <p>En dB, el fundamental de salida es la recta $P_{f0}=P_{fi}+G$ y el espurio $P_{sm0}=mP_{fi}+G_m$. Las dos pasan por el punto de intercepción $(IIP,OIP)$. Si la entrada está $d=IIP-P_{fi}$ dB por debajo del IIP, el fundamental está $d$ dB por debajo del OIP y el espurio $m\cdot d$ dB por debajo (pendiente $m$).</p>
 <p>Su diferencia es $URR=md-d=(m-1)d$. Para IM3, $URR=2(IIP_3-P_i)$: cada dB que bajas la entrada ganas 2 dB de rechazo.</p></details>
@@ -689,7 +722,7 @@ p,li{letter-spacing:-.003em}
 <p>Máxima diferencia entre señal y ruido a la entrada con el espurio aún bajo el ruido (en el límite, iguales):</p>
 <div class="key">$$SFDR=\frac{m-1}{m}\big(IIP-N_i\big)\qquad \text{IM3: } SFDR=\tfrac23(IIP_3-N_i)\qquad IIP_{req}=\frac{m\,P_i-N_i}{m-1}$$</div>
 <p>Ruido y espurio se comparan en el <b>mismo punto</b> de la cadena. Ejemplo 3.11: $IIP=6$ dBm, $N_i=-93$ dBm → SFDR = 66 dB.</p>
-<p class="go"><a href="#entrenar" data-train="sfdr">Practicar SFDR</a> · <a href="#entrenar" data-train="iipreq">IIP necesario</a></p>
+<p class="go"><a href="#entrenar" data-train="sfdr">Practicar SFDR</a> · <a href="#entrenar" data-train="iipreq">IIP necesario</a> · <a href="#entrenar" data-train="sfdrnf">NF para un SFDR</a></p>
 <details class="dem"><summary>¿De dónde sale el SFDR?</summary>
 <p>Referido a la entrada, el espurio es $P_{smi}=mP_{fi}-(m-1)IIP$. Se busca la mayor señal con el espurio todavía igual al ruido: $mP_{fi}-(m-1)IIP=N_i\Rightarrow P_{fi}=\frac{N_i+(m-1)IIP}{m}$.</p>
 <p>El margen respecto al ruido es $SFDR=P_{fi}-N_i=\frac{m-1}{m}(IIP-N_i)$. Por debajo de ese nivel el sistema está limitado por el ruido; por encima, por la distorsión.</p></details>
@@ -697,6 +730,7 @@ p,li{letter-spacing:-.003em}
 <p>Primero, ver qué hace el filtro según el plan de frecuencias. $\Delta$ es el rechazo y $L$ las pérdidas de inserción.</p>
 <div class="key">$$\text{A (detrás, atenúa el espurio): } IIP'=IIP+\frac{\Delta-L}{m-1}\qquad \text{B (delante, atenúa los interferentes): } IIP'=IIP+\frac{m}{m-1}(\Delta-L)+L$$</div>
 <p>El caso B es el de la <b>selectividad necesaria del filtro de FI</b> (problema 3.12, parcial 2017).</p>
+<div class="ej"><div class="ejh">Ejemplo resuelto</div><p class="ejq">Un bloque tiene $IIP_3=-10\,\mathrm{dBm}$. Se dispone de un filtro con rechazo $\Delta=20\,\mathrm{dB}$ a la frecuencia de los interferentes y pérdidas $L=2\,\mathrm{dB}$. ¿Qué IIP equivalente se consigue poniéndolo detrás (A) o delante (B)?</p><ol><li>Caso A (atenúa el espurio ya generado): $IIP'=-10+\frac{20-2}{2}=-1\,\mathrm{dBm}$.</li><li>Caso B (atenúa los interferentes antes de que se mezclen): $IIP'=-10+\frac32(20-2)+2=19\,\mathrm{dBm}$.</li><li>El mismo filtro da 20 dB más de IIP delante: cada dB menos de interferente son 3 dB menos de IM3.</li></ol></div>
 <p class="go"><a href="#entrenar" data-train="filtro">Practicar filtros</a></p>
 <h3>Prácticas 2 y 3: amplificador polinómico y cabezal de recepción (ADS)</h3>
 <ul>
@@ -751,7 +785,7 @@ p,li{letter-spacing:-.003em}
 <div class="key">$$BW_{FM}\approx2(f_m+\Delta f)\ \text{(Carson)}\qquad \beta=\frac{\Delta f}{f_m}\qquad BW_{AM}=2f_m$$</div>
 <div class="key">$$R_b=R_s\log_2M\qquad BW=R_s(1+\alpha)\qquad \eta_c=\frac{R_b}{BW}$$</div>
 <p>Con pulsos rectangulares el espectro sería una sinc con el primer lóbulo lateral solo 13 dB por debajo: por eso se filtra con coseno alzado ($\alpha$ = 0,2–0,35), a costa de sobreoscilaciones que suben la PMEPR.</p>
-<p class="go"><a href="#entrenar" data-train="carson">Practicar anchos de banda</a> · <a href="#entrenar" data-train="mod">Practicar tasa de símbolo y PAPR</a></p>
+<p class="go"><a href="#entrenar" data-train="carson">Practicar anchos de banda</a> · <a href="#entrenar" data-train="am">Practicar AM: índice y potencia</a> · <a href="#entrenar" data-train="mod">Practicar tasa de símbolo y PAPR</a></p>
 <h3>EVM, MER y SNR</h3>
 <div class="key">$$EVM_{rms}=\sqrt{\frac{\frac1N\sum|e_k|^2}{P_{ref}}}\qquad MER_{dB}=-20\log EVM_{rms}\qquad \text{solo AWGN: } EVM=\frac{1}{\sqrt{SNR}}$$</div>
 <ul>
@@ -770,6 +804,7 @@ p,li{letter-spacing:-.003em}
 <tr><td>Desequilibrio I/Q</td><td>1/IRR</td><td>constante</td></tr>
 <tr><td>Fuga del OL</td><td>P_OL/P (dBc)</td><td>constante</td></tr>
 <tr><td>Distorsión 3.er orden (OFDM)</td><td>4/3 (P/IP3)²</td><td>sube 2 dB/dB</td></tr></table></div>
+<div class="ej"><div class="ejh">Ejemplo resuelto</div><p class="ejq">Un receptor tiene $SNR=30\,\mathrm{dB}$, ruido de fase de $1^\circ$ rms, $IRR=35\,\mathrm{dB}$ y $SDR=33\,\mathrm{dB}$. ¿EVM total y MER?</p><ol><li>Cada término en lineal: $10^{-3}$; $(0{,}01745)^2=3{,}05\cdot10^{-4}$; $10^{-3{,}5}=3{,}16\cdot10^{-4}$; $10^{-3{,}3}=5{,}01\cdot10^{-4}$.</li><li>Suma: $EVM^2=2{,}12\cdot10^{-3}\Rightarrow EVM=4{,}6\,\%$.</li><li>$MER=-20\log0{,}046=26{,}7\,\mathrm{dB}$: 3,3 dB peor que la SNR sola. Ninguna contribución domina, así que mejorar solo una ayuda poco.</li></ol><p class="ejc">Truco de examen: el término mayor marca el orden de magnitud; si es diez veces mayor que el resto, la EVM total casi coincide con él.</p></div>
 <p class="go"><a href="#lab-const">Abrir el laboratorio de constelación</a> · <a href="#entrenar" data-train="budget">Practicar presupuesto</a></p>
 <h3>Interferencia cocanal y de canal adyacente</h3>
 <ul>
@@ -780,6 +815,8 @@ p,li{letter-spacing:-.003em}
 <h3>ACLR, ACS y ACIR</h3>
 <div class="key">$$\frac{1}{ACIR}=\frac{1}{ACLR}+\frac{1}{ACS}\qquad I=\frac{P_{adj}}{ACIR}\qquad SINR=\frac{P_s}{N+I}$$</div>
 <p>ACLR es del transmisor (su emisión cae dentro del canal útil: ningún filtro del Rx la quita); ACS es del receptor. La ACIR la domina el peor. LTE: 45 y 33 dB → 32,7 dB.</p>
+<div class="ej"><div class="ejh">Ejemplo resuelto</div><p class="ejq">LTE: ACLR del móvil vecino 45 dB y ACS de nuestro receptor 33 dB. La señal útil llega a $-70\,\mathrm{dBm}$, el ruido es $-100\,\mathrm{dBm}$ y el canal adyacente llega a $-50\,\mathrm{dBm}$. ¿SINR?</p><ol><li>$\frac1{ACIR}=10^{-4{,}5}+10^{-3{,}3}=5{,}33\cdot10^{-4}\Rightarrow ACIR=32{,}7\,\mathrm{dB}$ (manda el ACS, el peor).</li><li>$I=-50-32{,}7=-82{,}7\,\mathrm{dBm}$, 17 dB por encima del ruido.</li><li>$N+I=10\log(10^{-10}+10^{-8{,}27})=-82{,}6\,\mathrm{dBm}\Rightarrow SINR=-70+82{,}6=12{,}6\,\mathrm{dB}$.</li></ol></div>
+<p class="go"><a href="#entrenar" data-train="acir">Practicar ACLR, ACS y ACIR</a> · <a href="#entrenar" data-train="cir">Interferencia de un transmisor cercano</a></p>
 <h3>Desequilibrio I/Q</h3>
 <div class="key">$$r=K_1s+K_2s^*\qquad IRR=\frac{1+2g\cos\varphi+g^2}{1-2g\cos\varphi+g^2}\approx\frac{4}{\varepsilon^2+\varphi^2}\qquad EVM_{IQ}\approx\frac{1}{\sqrt{IRR}}$$</div>
 <ul>
@@ -812,13 +849,14 @@ p,li{letter-spacing:-.003em}
 </ul>
 <div class="key">$$\eta_A=50\,\%\cdot\frac{P_{out}}{P_{max}}\qquad \eta_B=78{,}5\,\%\cdot\sqrt{\frac{P_{out}}{P_{max}}}$$</div>
 <p>Con 17 dB de back-off: 1 % en clase A y 11 % en clase B. Soluciones: CFR y DPD (mejora la ACLR 10–20 dB).</p>
-<p class="go"><a href="#entrenar" data-train="ofdm">Practicar OFDM</a> · <a href="#entrenar" data-train="backoff">Practicar back-off y rendimiento</a></p>
+<p class="go"><a href="#entrenar" data-train="ofdm">Practicar OFDM</a> · <a href="#entrenar" data-train="backoff">Practicar back-off y rendimiento</a> · <a href="#entrenar" data-train="efpa">Rendimiento clase A y B</a></p>
 <details class="dem"><summary>¿De dónde salen el −4,8 dB y el −1,2 dB?</summary>
 <p>Para una envolvente gaussiana compleja de potencia $\sigma^2$: $E|\tilde x|^4=2\sigma^4$ y $E|\tilde x|^6=6\sigma^6$. Bussgang separa $|\tilde x|^2\tilde x=2\sigma^2\tilde x+w$, donde $w$ está incorrelada con la señal y tiene potencia $E|\tilde x|^6-4\sigma^6=2\sigma^6$.</p>
 <p>Con $|c|=|a_1|/A_{IP}^2$, la distorsión relativa a la señal es $2(P/IP_3)^2$. Su espectro es la triple convolución del de la señal (ancho $3B$): 2/3 caen en el canal y 1/6 en cada adyacente. $10\log(1/3)=-4{,}8$ dB y $10\log(4/3)=+1{,}2$ dB. Por eso $ACPR\approx2(OIP_3-P)-4{,}8$ y $SDR\approx2(OIP_3-P)-1{,}2$.</p></details>
 <h3>Ruido del transmisor en FDD</h3>
 <div class="key">$$N_{out}=G\big(N_{in}+kT_0(F-1)\big)\qquad \Delta S=10\log\Big(1+\frac{N_{TX}}{N_{RX}}\Big)$$</div>
 <p>Para perder menos de 0,5 dB, el ruido del Tx en el LNA debe estar unos 9 dB por debajo del ruido propio. El duplexor importa en la banda de Rx (ruido del Tx) y en la de Tx (la portadora como bloqueador).</p>
+<div class="ej"><div class="ejh">Ejemplo resuelto</div><p class="ejq">A la salida del PA, el ruido en la banda de recepción es $-130\,\mathrm{dBm/Hz}$ y el duplexor aísla 45 dB. El receptor tiene $NF=3\,\mathrm{dB}$. ¿Cuánta sensibilidad se pierde y qué aislamiento haría falta para perder solo 0,5 dB?</p><ol><li>Ruido del Tx en el LNA: $-130-45=-175\,\mathrm{dBm/Hz}$. Ruido propio: $-174+3=-171\,\mathrm{dBm/Hz}$.</li><li>$\Delta S=10\log\big(1+10^{(-175+171)/10}\big)=10\log1{,}40=1{,}46\,\mathrm{dB}$.</li><li>Para 0,5 dB: $\frac{N_{TX}}{N_{RX}}=10^{0{,}05}-1=0{,}122$ (−9,1 dB), así que $N_{TX}\le-180{,}1\,\mathrm{dBm/Hz}$ y el aislamiento debe ser de unos 50 dB.</li></ol></div>
 <p class="go"><a href="#entrenar" data-train="fdd">Practicar</a></p>
 <h3>EVM en función del nivel: la bañera</h3>
 <div class="key">$$EVM^2=\frac{N}{P}+K+\frac43\Big(\frac{P}{IIP_3}\Big)^2\qquad P_{opt}=\frac{N+2\,IIP_3-4{,}3}{3}\ [\mathrm{dBm}]$$</div>
@@ -1925,6 +1963,103 @@ var TIRT = (function () {
     };
   });
 
+  add({ id: 'am', tema: 'T5', title: 'Modulación AM: índice, potencia y picos', level: 1 }, function (r) {
+    var Pc = r.range(20, 40, 1), m = r.pick([0.3, 0.5, 0.6, 0.8, 1]), fm = r.pick([3, 4.5, 5, 10]);
+    var Psb = Pc + 20 * log10(m / 2), Ptot = Pc + db(1 + m * m / 2), eta = 100 * (m * m / 2) / (1 + m * m / 2), papr = db((1 + m) * (1 + m) / (1 + m * m / 2));
+    return {
+      st: T`Un transmisor AM de doble banda lateral con portadora emite una portadora de $P_c=${Pc}\,\mathrm{dBm}$ modulada por un tono de $f_m=${L(fm, 1)}\,\mathrm{kHz}$ con índice $m=${L(m, 1)}$: $x(t)=A_c[1+m\cos\omega_mt]\cos\omega_ct$.`,
+      parts: [
+        { q: 'Ancho de banda ocupado', unit: 'kHz', ans: 2 * fm, tol: 0.01, steps: [T`Portadora y dos bandas laterales en $f_c\pm f_m$: $BW=2f_m=${L(2 * fm, 1)}\,\mathrm{kHz}$.`] },
+        { q: 'Potencia de cada banda lateral', unit: 'dBm', ans: Psb, tol: 0.1, steps: [T`Al desarrollar el producto, cada banda lateral tiene amplitud $\frac{m}{2}A_c$, así que su potencia es $\left(\frac m2\right)^2P_c$.`, T`$P_{BL}=P_c+20\log\frac m2=${Pc}+20\log${L(m / 2, 2)}=${L(Psb)}\,\mathrm{dBm}$`] },
+        { q: 'Potencia total transmitida', unit: 'dBm', ans: Ptot, tol: 0.1, steps: [T`$P_{tot}=P_c\Big(1+\frac{m^2}{2}\Big)=${Pc}+10\log${L(1 + m * m / 2, 3)}=${L(Ptot)}\,\mathrm{dBm}$`] },
+        { q: 'Porcentaje de la potencia que lleva información (las dos bandas laterales)', unit: '%', ans: eta, tol: 0.5, steps: [T`$\eta=\frac{m^2/2}{1+m^2/2}=${L(eta, 1)}\,\%$. Incluso con $m=1$ solo es un 33 %: la portadora no lleva información.`] },
+        { q: 'Relación pico/media de la potencia de la envolvente (PMEPR)', unit: 'dB', ans: papr, tol: 0.1, steps: [T`La envolvente vale $A_c(1+m\cos\omega_mt)$: el pico de potencia es $(1+m)^2$ veces el de la portadora y la media, $1+m^2/2$.`, T`$PMEPR=10\log\frac{(1+m)^2}{1+m^2/2}=${L(papr)}\,\mathrm{dB}$. El amplificador tiene que ser lineal hasta ese pico (la PAPR de RF es 3 dB más).`] }
+      ]
+    };
+  });
+
+  add({ id: 'adc', tema: 'T2', title: 'Conversor A/D: bits, sobremuestreo y SNR', level: 1 }, function (r) {
+    var N = r.pick([8, 10, 12, 14]), fs = r.pick([20, 40, 61.44, 100]), B = r.pick([1, 2, 5, 10]), req = r.range(60, 80, 2);
+    var snrN = 6.02 * N + 1.76, og = db(fs / (2 * B)), snr = snrN + og, Nreq = Math.ceil((req - 1.76 - og) / 6.02);
+    return {
+      st: T`Un receptor digitaliza la FI con un ADC de $N=${N}$ bits a $f_s=${L(fs, 2)}\,\mathrm{MHz}$. El canal útil ocupa $B=${B}\,\mathrm{MHz}$ y la señal llena el fondo de escala (seno).`,
+      parts: [
+        { q: 'SNR de cuantificación en toda la banda de Nyquist', unit: 'dB', ans: snrN, tol: 0.1, steps: [T`$SNR=6{,}02N+1{,}76=6{,}02\cdot${N}+1{,}76=${L(snrN)}\,\mathrm{dB}$. Cada bit añade unos 6 dB.`] },
+        { q: 'Ganancia de procesado por sobremuestreo al filtrar el canal', unit: 'dB', ans: og, tol: 0.1, steps: [T`El ruido de cuantificación se reparte uniformemente en $f_s/2$; al quedarte solo con $B$ eliminas el resto:`, T`$10\log\frac{f_s}{2B}=10\log\frac{${L(fs, 2)}}{2\cdot${B}}=${L(og)}\,\mathrm{dB}$`] },
+        { q: 'SNR de cuantificación dentro del canal', unit: 'dB', ans: snr, tol: 0.15, steps: [T`$SNR_{ADC}=${L(snrN)}+${L(og)}=${L(snr)}\,\mathrm{dB}$`] },
+        { q: T`Bits mínimos para tener al menos $${req}\,\mathrm{dB}$ en el canal con la misma $f_s$`, unit: 'bits', ans: Nreq, tol: 0, steps: [T`$N\ge\frac{${req}-1{,}76-${L(og)}}{6{,}02}=${L((req - 1.76 - og) / 6.02)}\Rightarrow N=${Nreq}$ (se redondea hacia arriba).`] }
+      ]
+    };
+  });
+
+  add({ id: 'enbw', tema: 'T3', title: 'Ancho de banda equivalente de ruido', level: 2 }, function (r) {
+    var n = r.pick([1, 2, 3]), B3 = r.pick([25, 30, 200, 270, 1000]), NF = r.range(3, 10, 0.5);
+    var k = (PI / (2 * n)) / Math.sin(PI / (2 * n)), Bn = k * B3, N = -174 + NF + db(Bn * 1e3), err = db(k);
+    return {
+      st: T`El filtro de canal de un receptor es un Butterworth de orden ${n} con ancho de banda a −3 dB de $${B3}\,\mathrm{kHz}$. El receptor tiene $NF=${L(NF, 1)}\,\mathrm{dB}$ y la antena está a $T_0$.`,
+      parts: [
+        { q: 'Ancho de banda equivalente de ruido B<sub>n</sub>', unit: 'kHz', ans: Bn, tol: { rel: 0.01 }, steps: [T`$B_n$ es el ancho de un filtro ideal rectangular que deja pasar la misma potencia de ruido blanco: $B_n=\frac{1}{|H_0|^2}\int_0^\infty|H(f)|^2df$.`, T`Para un Butterworth de orden $n$: $\frac{B_n}{B_{3dB}}=\frac{\pi/2n}{\sin(\pi/2n)}=${L(k, 3)}$ (1,571 para $n=1$; 1,111 para $n=2$; 1,047 para $n=3$).`, T`$B_n=${L(k, 3)}\cdot${B3}=${L(Bn, 1)}\,\mathrm{kHz}$`] },
+        { q: 'Potencia de ruido a la salida, referida a la entrada', unit: 'dBm', ans: N, tol: 0.1, steps: [T`$N=-174+NF+10\log B_n=-174+${L(NF, 1)}+10\log(${L(Bn * 1e3, 0)})=${L(N)}\,\mathrm{dBm}$`] },
+        { q: 'Error que cometes si usas el ancho a −3 dB en lugar de B<sub>n</sub>', unit: 'dB', ans: err, tol: 0.05, steps: [T`$10\log\frac{B_n}{B_{3dB}}=${L(err)}\,\mathrm{dB}$: subestimas el ruido. Cuanto más abrupto es el filtro, más se parecen los dos anchos.`] }
+      ]
+    };
+  });
+
+  add({ id: 'cir', tema: 'T2', title: 'Interferencia de un transmisor cercano (ACLR y CIR)', level: 2 }, function (r) {
+    var Pt = r.range(30, 36, 1), Lp = r.range(130, 145, 1), Pi = r.range(40, 46, 1), Li = r.range(65, 80, 1), aclr = r.range(60, 80, 5), cirReq = r.pick([9, 12, 15]);
+    var S = Pt - Lp, I = Pi - Li - aclr, cir = S - I, aclrReq = Pi - Li - (S - cirReq);
+    return {
+      st: T`Un receptor recibe la señal de su estación ($P_T=${Pt}\,\mathrm{dBm}$, pérdidas de $${Lp}\,\mathrm{dB}$). A poca distancia hay otro transmisor en el canal adyacente con $P_{T2}=${Pi}\,\mathrm{dBm}$ y pérdidas hasta el receptor de $${Li}\,\mathrm{dB}$. Su ACLR es $${aclr}\,\mathrm{dB}$.`,
+      parts: [
+        { q: 'Potencia de la señal útil en el receptor', unit: 'dBm', ans: S, tol: 0.05, steps: [T`$S=${Pt}-${Lp}=${S}\,\mathrm{dBm}$`] },
+        { q: 'Potencia interferente que cae dentro del canal útil', unit: 'dBm', ans: I, tol: 0.05, steps: [T`El transmisor 2 «fuga» en nuestro canal su potencia menos el ACLR: $I=P_{T2}-L_2-ACLR=${Pi}-${Li}-${aclr}=${I}\,\mathrm{dBm}$.`, 'Este residuo está dentro de nuestro canal: ningún filtro del receptor lo puede quitar. Solo se arregla en el transmisor que interfiere.'] },
+        { q: 'Relación portadora/interferencia (CIR)', unit: 'dB', ans: cir, tol: 0.05, steps: [T`$CIR=S-I=${S}-(${I})=${cir}\,\mathrm{dB}$`] },
+        { q: T`ACLR mínimo del transmisor 2 para tener $CIR\ge${cirReq}\,\mathrm{dB}$`, unit: 'dB', ans: aclrReq, tol: 0.05, steps: [T`Hace falta $I\le S-${cirReq}=${S - cirReq}\,\mathrm{dBm}$.`, T`$ACLR\ge P_{T2}-L_2-(S-CIR)=${Pi}-${Li}-(${S - cirReq})=${aclrReq}\,\mathrm{dB}$`] }
+      ]
+    };
+  });
+
+  add({ id: 'efpa', tema: 'T5', title: 'Rendimiento del PA: clase A frente a clase B', level: 2 }, function (r) {
+    var Pmax = r.pick([30, 33, 37, 40]), bo = r.pick([3, 6, 8, 10]), P = Pmax - bo;
+    var x = un(-bo), eA = 50 * x, eB = 78.54 * Math.sqrt(x), PmW = un(P), dcA = PmW / (eA / 100), dcB = PmW / (eB / 100);
+    return {
+      st: T`Un PA puede dar como máximo $P_{max}=${Pmax}\,\mathrm{dBm}$. Para cumplir el ACLR con una señal de envolvente variable se trabaja con un back-off de $${bo}\,\mathrm{dB}$.`,
+      parts: [
+        { q: 'Rendimiento en clase A', unit: '%', ans: eA, tol: 0.3, steps: [T`En clase A el consumo de continua es fijo, así que el rendimiento es proporcional a la potencia de salida: $\eta_A=50\,\%\cdot\frac{P}{P_{max}}=50\cdot10^{-${bo}/10}=${L(eA, 1)}\,\%$`] },
+        { q: 'Rendimiento en clase B', unit: '%', ans: eB, tol: 0.3, steps: [T`En clase B la corriente sigue a la amplitud: $\eta_B=78{,}5\,\%\cdot\sqrt{\frac{P}{P_{max}}}=78{,}5\cdot10^{-${bo}/20}=${L(eB, 1)}\,\%$`] },
+        { q: 'Potencia de continua consumida en clase A', unit: 'W', ans: dcA / 1000, tol: { rel: 0.02 }, steps: [T`$P_{out}=${P}\,\mathrm{dBm}=${L(PmW / 1000, 3)}\,\mathrm{W}$; $P_{DC}=\frac{P_{out}}{\eta_A}=${L(dcA / 1000, 3)}\,\mathrm{W}$`] },
+        { q: 'Potencia disipada en calor en clase B', unit: 'W', ans: (dcB - PmW) / 1000, tol: { rel: 0.02 }, steps: [T`$P_{DC}=\frac{P_{out}}{\eta_B}=${L(dcB / 1000, 3)}\,\mathrm{W}$ y $P_{dis}=P_{DC}-P_{out}=${L((dcB - PmW) / 1000, 3)}\,\mathrm{W}$.`, 'Por eso las señales con mucha PAPR (OFDM) castigan tanto el rendimiento: obligan a trabajar lejos de la saturación.'] }
+      ]
+    };
+  });
+
+  add({ id: 'ordm', tema: 'T4', title: 'Punto de intercepción de orden m (IM5, IM2…)', level: 2 }, function (r) {
+    var m = r.pick([2, 3, 5]), G = r.range(10, 20, 1), Pi = r.range(-40, -20, 2), Ps = Pi + G - r.range(30, 60, 2);
+    var Po = Pi + G, OIP = (m * Po - Ps) / (m - 1), IIP = OIP - G, urr = Po - Ps, Pi2 = Pi - 5, Ps2 = m * (Pi2 + G) - (m - 1) * OIP;
+    return {
+      st: T`Se mide un amplificador de $G=${G}\,\mathrm{dB}$ con dos tonos de $${Pi}\,\mathrm{dBm}$ cada uno a la entrada. A la salida, el producto de intermodulación de orden $m=${m}$ está a $${Ps}\,\mathrm{dBm}$.`,
+      parts: [
+        { q: 'Rechazo señal/espurio a la salida (URR)', unit: 'dB', ans: urr, tol: 0.05, steps: [T`$P_{f0}=${Pi}+${G}=${Po}\,\mathrm{dBm}$; $URR=P_{f0}-P_{sm0}=${Po}-(${Ps})=${urr}\,\mathrm{dB}$`] },
+        { q: T`Punto de intercepción de orden ${m} a la salida (OIP${m})`, unit: 'dBm', ans: OIP, tol: 0.1, steps: [T`El fundamental crece con pendiente 1 y el producto de orden $m$ con pendiente $m$; se cortan en el OIP: $URR=(m-1)(OIP-P_{f0})$.`, T`$OIP_${m}=P_{f0}+\frac{URR}{m-1}=${Po}+\frac{${urr}}{${m - 1}}=${L(OIP)}\,\mathrm{dBm}$`] },
+        { q: T`IIP${m} (referido a la entrada)`, unit: 'dBm', ans: IIP, tol: 0.1, steps: [T`$IIP_${m}=OIP_${m}-G=${L(IIP)}\,\mathrm{dBm}$`] },
+        { q: 'Nivel del producto si los dos tonos bajan 5 dB', unit: 'dBm', ans: Ps2, tol: 0.1, steps: [T`El producto de orden ${m} baja $${m}\cdot5=${5 * m}\,\mathrm{dB}$: $P_{sm0}=m\,P_{f0}-(m-1)\,OIP=${L(Ps2)}\,\mathrm{dBm}$`, T`El URR mejora $(m-1)\cdot5=${5 * (m - 1)}\,\mathrm{dB}$.`] }
+      ]
+    };
+  });
+
+  add({ id: 'pebpsk', tema: 'T3', title: 'De la probabilidad de error a la sensibilidad', level: 2 }, function (r) {
+    var e = r.pick([3, 4, 5, 6]), Pe = Math.pow(10, -e), NF = r.range(4, 10, 0.5), Bk = r.pick([25, 100, 200, 1000]), Ta = r.pick([290, 150, 600]);
+    var x = erfcinv(2 * Pe), snr = x * x, SNRd = db(snr), Te = (un(NF) - 1) * T0, Smin = db(K * (Ta + Te) * Bk * 1e3 * 1000) + SNRd;
+    return {
+      st: T`El demodulador de un receptor cumple $P_e=\tfrac12\,\mathrm{erfc}\sqrt{SNR}$ y se pide $P_e=10^{-${e}}$. El receptor tiene $NF=${L(NF, 1)}\,\mathrm{dB}$, el ancho de banda de ruido es $${Bk}\,\mathrm{kHz}$ y la antena está a $T_a=${Ta}\,\mathrm{K}$.`,
+      parts: [
+        { q: 'SNR mínima en el demodulador', unit: 'dB', ans: SNRd, tol: 0.1, steps: [T`$\mathrm{erfc}\sqrt{SNR}=2P_e=2\cdot10^{-${e}}\Rightarrow\sqrt{SNR}=${L(x, 3)}$ (con la tabla de erfc o la calculadora).`, T`$SNR=${L(snr, 2)}\Rightarrow ${L(SNRd)}\,\mathrm{dB}$`] },
+        { q: 'Temperatura equivalente del receptor', unit: 'K', ans: Te, tol: { rel: 0.01 }, steps: [T`$T_e=(F-1)T_0=(${L(un(NF), 3)}-1)\cdot290=${L(Te, 1)}\,\mathrm{K}$`] },
+        { q: 'Sensibilidad (señal mínima a la entrada)', unit: 'dBm', ans: Smin, tol: 0.15, steps: [T`Como la antena ${Ta === 290 ? 'está a $T_0$, daría igual usar $-174+NF$' : 'no está a $T_0$, se trabaja con temperaturas'}: $N=10\log\big(k(T_a+T_e)B\big)=${L(Smin - SNRd)}\,\mathrm{dBm}$`, T`$S_{min}=N+SNR=${L(Smin - SNRd)}+${L(SNRd)}=${L(Smin)}\,\mathrm{dBm}$`] }
+      ]
+    };
+  });
+
   function make(id, seed) {
     var g = gens.filter(function (x) { return x.id === id; })[0];
     var r = rng(seed); var ex = g.make(r); ex.id = id; ex.seed = seed; ex.title = g.title; ex.tema = g.tema; ex.level = g.level; return ex;
@@ -1991,11 +2126,24 @@ const INTRO = {
   mixlab: ['La FI es |f_RF − f_OL|, la imagen está al otro lado del OL a 2·f_FI de la RF, y un OL cuadrado añade armónicos impares a 20·log(1/n) dBc que también convierten.', 'Confundir la ganancia de conversión con la de un amplificador, o pensar que bajar un poco la potencia del OL cambia la FI: con el OL saturado casi no la cambia.'],
   lab1y: ['La práctica 1 en números: T_hot a partir de la ENR, Friis en temperaturas para todo el banco, el factor Y y la corrección de segunda etapa para despejar el DUT.', 'Olvidar restar la contribución del LNA y del analizador, o tratar un atenuador caliente como si estuviera a 290 K (F = L solo vale a T0).'],
   lab3ip: ['El IIP3 de la cadena se acumula de delante hacia atrás. Un atenuador delante lo sube tantos dB como atenúa, y más ganancia de RF lo baja porque la última etapa recibe más señal.', 'Sumar los IIP3 en dBm, o dividir el término de la etapa k por su propia ganancia en vez de por la ganancia acumulada delante de ella.'],
+  am: ['La portadora se lleva la mayor parte de la potencia y no lleva información; cada banda lateral está 20·log(m/2) dB por debajo de ella.', 'Usar 10·log(m/2) para la banda lateral (es una amplitud: 20·log) u olvidar que la PAPR de la AM crece con m.'],
+  adc: ['Cada bit son 6 dB de SNR y filtrar el canal dentro de la banda de Nyquist suma 10·log(fs/2B) gratis.', 'Olvidar la ganancia de sobremuestreo o redondear los bits hacia abajo.'],
+  enbw: ['El ruido se integra con el ancho de banda equivalente de ruido, que siempre es algo mayor que el ancho a −3 dB.', 'Usar el ancho a −3 dB de un filtro suave: con un polo te equivocas casi 2 dB.'],
+  cir: ['Lo que el transmisor vecino fuga en tu canal (su ACLR) es interferencia que ningún filtro de tu receptor puede quitar.', 'Restar el ACLR dos veces o confundir las pérdidas del enlace útil con las del interferente.'],
+  efpa: ['En clase A el consumo es fijo y el rendimiento cae 1 dB por dB de back-off; en clase B solo cae 0,5 dB por dB.', 'Usar √(P/Pmax) en clase A o olvidar que la potencia disipada es P_DC − P_out.'],
+  ordm: ['El producto de orden m crece m dB por dB de entrada; el punto de intercepción es donde cortaría al fundamental.', 'Dividir el URR entre m en vez de entre m − 1.'],
+  pebpsk: ['La P_e fija la SNR del demodulador; el ruido lo fijan la antena, el receptor y el ancho de banda.', 'Usar −174 + NF con la antena lejos de 290 K, o despejar mal la erfc (es 2·P_e, no P_e).'],
   prodim: ['Los productos se ordenan por |m|+|n|: los de orden 3 que restan (2f₁−f₂, 2f₂−f₁) caen junto a la banda; armónicos y sumas caen lejos.', 'Calcular el IM3 con pendiente 1 o 2: su nivel sube 3 dB por dB de los tonos.'],
 };
 
 // Test teórico: [tema, pregunta, opciones, índice correcto, explicación]
 const QUIZ = [
+  ['T5', 'Una AM con índice m = 1, ¿qué fracción de la potencia transmitida lleva la información?', ['100 %', '50 %', 'un 33 %', 'un 10 %'], 2, 'Las bandas laterales suman m²/2 = 0,5 frente a 1 + m²/2 = 1,5: un 33 %. El resto es la portadora.'],
+  ['T2', 'Un ADC de 12 bits muestrea a 100 MHz un canal de 5 MHz. ¿SNR de cuantificación en el canal?', ['74 dB', 'unos 84 dB', '62 dB', '100 dB'], 1, '6,02·12 + 1,76 = 74 dB, más 10·log(100/10) = 10 dB de sobremuestreo: unos 84 dB.'],
+  ['T3', '¿Por qué se usa el ancho de banda equivalente de ruido y no el de −3 dB?', ['porque es más pequeño', 'porque el ruido blanco que deja pasar un filtro real es el de un filtro ideal de ancho B_n, algo mayor que B₃dB', 'porque así lo pide la norma', 'da igual cuál se use'], 1, 'B_n integra |H(f)|² entero; las colas del filtro dejan pasar ruido. Con un polo, B_n = 1,57·B₃dB (casi 2 dB más).'],
+  ['T5', 'Un PA trabaja con 6 dB de back-off. Respecto al máximo, su rendimiento…', ['no cambia', 'cae a la mitad en clase B y a la cuarta parte en clase A', 'cae a la cuarta parte en los dos casos', 'sube'], 1, 'Clase A: η ∝ P/Pmax (×0,25). Clase B: η ∝ √(P/Pmax) (×0,5).'],
+  ['T4', 'Para un producto de orden 5, si los tonos de entrada bajan 2 dB, el URR…', ['mejora 2 dB', 'mejora 8 dB', 'mejora 10 dB', 'empeora'], 1, 'URR = (m − 1)(IIP − P): con m = 5 mejora 4 dB por cada dB que bajan los tonos, 8 dB en total.'],
+  ['T2', 'Un transmisor vecino con ACLR insuficiente te interfiere. ¿Qué lo arregla?', ['un filtro de canal más estrecho en tu receptor', 'más ganancia en tu LNA', 'mejorar el ACLR (la linealidad o el filtrado) del transmisor vecino o alejarlo', 'subir tu NF'], 2, 'Su fuga cae dentro de tu canal: tu receptor no la puede separar de la señal útil.'],
   ['T4', 'Con una no linealidad cúbica y la misma potencia por tono, el 3.er armónico (un tono) frente al IM3 (dos tonos)…', ['son iguales', 'el armónico es 9,5 dB más débil (1/4 frente a 3/4 de a₃A³)', 'el armónico es 6 dB más fuerte', 'el armónico tiene pendiente 2'], 1, 'Un tono da a₃A³/4 en 3f; dos tonos dan 3a₃A³/4 en 2f₁−f₂. La relación es 3, es decir, 9,5 dB.'],
   ['T3', 'Una fuente de ruido con ENR = 15 dB y T_C = 290 K tiene una T_hot aproximada de…', ['3000 K', '4600 K', '9460 K', '29 000 K'], 2, 'T_H = T_C + T0·10^(ENR/10) = 290 + 290·31,6 ≈ 9460 K (el valor de la HP346C en la Práctica 1).'],
   ['T3', 'En la medida por factor Y se pone un atenuador de 60 dB entre el DUT y el LNA. ¿Qué pasa?', ['Y aumenta y la medida mejora', 'Y tiende a 1 y la medida pierde precisión: domina la segunda etapa', 'la NF del DUT baja', 'no cambia nada'], 1, 'Con 60 dB de pérdidas la segunda etapa enmascara al DUT y apenas se distingue la fuente encendida de la apagada.'],
@@ -2629,13 +2777,29 @@ function figParams(ex) {
   return base;
 }
 function parseIn(s) { s = String(s).trim().replace(/\s/g, '').replace(',', '.'); if (s === '') return null; const v = Number(s); return isFinite(v) ? v : NaN; }
+function diagnose(p, v) {
+  const a = p.ans, near = (x, y) => Math.abs(x - y) <= Math.max(Math.abs(y) * 0.02, 0.06), dB = p.unit.indexOf('dB') >= 0;
+  if (a !== 0 && near(-v, a)) return 'Casi: tienes el signo cambiado.';
+  if (dB && v > 0 && near(10 * Math.log10(v), a)) return 'Parece que has dado el valor en lineal: aquí la respuesta va en ' + p.unit + '.';
+  if (!dB && a > 0 && near(Math.pow(10, v / 10), a)) return 'Parece que has dado el valor en dB: aquí va en lineal (' + p.unit + ').';
+  if (dB && a !== 0 && (near(v, 2 * a) || near(2 * v, a))) return 'Te sale el doble o la mitad: ¿has usado 20·log en vez de 10·log, o al revés?';
+  if (a !== 0) for (const k of [1e3, 1e-3, 1e6, 1e-6, 10, 0.1]) if (near(v, a * k)) return 'El número es bueno salvo un factor ' + (k >= 1 ? k : '1/' + Math.round(1 / k)) + ': revisa las unidades (kHz/MHz, mW/W, %).';
+  if (dB && Math.abs(Math.abs(v - a) - 3) < 0.2) return 'Te desvías 3 dB: ¿un factor 2 (dos bandas laterales, dos tonos, integración en una sola banda)?';
+  if (dB && Math.abs(Math.abs(v - a) - 6) < 0.2) return 'Te desvías 6 dB: ¿FEM frente a tensión en bornes?';
+  return 'No. Revisa el planteamiento o abre los pasos.';
+}
 function checkPart(ex, k, i, count) {
   const p = ex.parts[i], el = $(`#in${k}-${i}`), v = parseIn(el.value), box = $(`#p${k}-${i}`), vd = $(`#v${k}-${i}`);
   if (v === null) { vd.className = 'verdict'; vd.textContent = 'Escribe un valor (admite coma decimal).'; return null; }
   if (Number.isNaN(v)) { vd.className = 'verdict bad'; vd.textContent = 'No es un número.'; return null; }
   const ok = E.check(p, v); box.classList.toggle('ok', ok); box.classList.toggle('bad', !ok);
   vd.className = 'verdict ' + (ok ? 'ok' : 'bad');
-  vd.textContent = ok ? `Correcto (tolerancia ${tolTxt(p)}).` : (Math.abs(v - p.ans) > 0 && p.unit.indexOf('dB') >= 0 && Math.abs(Math.abs(v - p.ans) - 3) < 0.2 ? 'No. Te desvías 3 dB: ¿un factor 2 (dos bandas, FEM)?' : 'No. Revisa los pasos.');
+  if (ok) vd.textContent = `Correcto (tolerancia ${tolTxt(p)}).`;
+  else {
+    const tr = ex.tries || (ex.tries = {}); tr[i] = (tr[i] || 0) + 1;
+    const hint = ex.sim ? '' : tr[i] >= 2 && p.steps && p.steps.length ? `<span class="hint"><b>Pista:</b> ${p.steps[0]}</span>` : (tr[i] === 1 && !ex.sim ? '<span class="hint2">Si vuelves a fallar te doy una pista.</span>' : '');
+    vd.innerHTML = esc(diagnose(p, v)) + hint; if (hint) math(vd);
+  }
   if (count && !ex.done[i]) { ex.done[i] = 1; const s = stats[ex.id] || { ok: 0, tot: 0 }; s.tot++; if (ok) s.ok++; stats[ex.id] = s; store('tirt-p2-stats', stats); renderSide(); }
   return ok;
 }
@@ -2667,7 +2831,7 @@ function startSim() {
   unmount('ex'); clearInterval(simT); cur = null; renderSide();
   const pool = t => E.gens.filter(g => g.tema === t).map(g => g.id), pick = a => a[Math.floor(Math.random() * a.length)];
   const ids = ['examen', pick(pool('T3')), pick(pool('T4')), pick(pool('T5'))];
-  const exs = ids.map(id => E.make(id, seedNew()));
+  const exs = ids.map(id => E.make(id, seedNew())); exs.forEach(x => { x.sim = 1; });
   let end = Date.now() + 90 * 60e3;
   $('#exArea').innerHTML = `<div class="sim"><div class="card" style="padding:16px 20px"><div class="prow" style="justify-content:space-between"><div><h2 style="margin:0">Simulacro de examen</h2><p class="meta" style="margin:4px 0 0">Un problema de receptor tipo parcial y tres ejercicios de los temas 3, 4 y 5. Sin pasos hasta entregar. 90 minutos.</p></div><div class="prow"><span class="timer" id="simTimer">90:00</span><button class="btn pri" id="simEnd">Entregar</button><button class="btn" id="simExit">Salir</button></div></div><div id="simScore"></div></div>${exs.map((ex, k) => exCard(ex, k, true)).join('')}</div>`;
   exs.forEach((ex, k) => bindCard(ex, k, true));
@@ -2876,7 +3040,7 @@ function renderHomeRest() {
 }
 function renderFooter() {
   const T = TINFO.filter(isTema);
-  $('#foot').innerHTML = `<div class="fin gut"><div><a class="logo" href="#inicio"><span class="pixl">${pixLogo('TIRT')}</span></a><p>Entrenador del segundo parcial de TIRT: apuntes con las fórmulas clave, ejercicios corregidos, laboratorios y simulacros.</p><div class="fstats"><div><b>${APTS.length}</b><span>apartados</span></div><div><b>${Object.keys(LABS).length}</b><span>laboratorios</span></div><div><b>${E.gens.length}</b><span>ejercicios</span></div><div><b>${QUIZ.length}</b><span>test</span></div></div></div><div><h4>Temas</h4><ul>${T.map(i => `<li><a href="#${aptsOf(i)[0].id}">Tema ${i.n}: ${i.full}</a></li>`).join('')}<li><a href="#${aptsOf(TI['tema-pll'])[0].id}">Anexo: PLL</a></li></ul></div><div><h4>Recursos</h4><ul><li><a href="#guia">Guía de estudio desde cero</a></li><li><a href="#indice">Índice de los apuntes</a></li><li><a href="#entrenar">Ejercicios</a></li><li><a href="#simulacro">Simulacro de examen</a></li><li><a href="#test">Test teórico</a></li><li><a href="#formulario">Formulario</a></li><li><a href="#lab-surf">Laboratorios en 3D</a></li></ul></div><div><h4>Uso</h4><ul><li><kbd>Ctrl</kbd> <kbd>K</kbd> o <kbd>/</kbd> para buscar</li><li>Arrastra las escenas 3D para girarlas; rueda para el zoom.</li><li>Admite coma decimal en las respuestas.</li><li>Tu progreso se guarda solo en este navegador.</li></ul></div></div><div class="fbot gut"><span>Basado en los apuntes de TIRT (temas 1 a 5), las entregas y la colección de problemas de la asignatura.</span><span>Versión 7 · diciembre de 2026</span></div>`;
+  $('#foot').innerHTML = `<div class="fin gut"><div><a class="logo" href="#inicio"><span class="pixl">${pixLogo('TIRT')}</span></a><p>Entrenador del segundo parcial de TIRT: apuntes con las fórmulas clave, ejercicios corregidos, laboratorios y simulacros.</p><div class="fstats"><div><b>${APTS.length}</b><span>apartados</span></div><div><b>${Object.keys(LABS).length}</b><span>laboratorios</span></div><div><b>${E.gens.length}</b><span>ejercicios</span></div><div><b>${QUIZ.length}</b><span>test</span></div></div></div><div><h4>Temas</h4><ul>${T.map(i => `<li><a href="#${aptsOf(i)[0].id}">Tema ${i.n}: ${i.full}</a></li>`).join('')}<li><a href="#${aptsOf(TI['tema-pll'])[0].id}">Anexo: PLL</a></li></ul></div><div><h4>Recursos</h4><ul><li><a href="#guia">Guía de estudio desde cero</a></li><li><a href="#indice">Índice de los apuntes</a></li><li><a href="#entrenar">Ejercicios</a></li><li><a href="#simulacro">Simulacro de examen</a></li><li><a href="#test">Test teórico</a></li><li><a href="#formulario">Formulario</a></li><li><a href="#lab-surf">Laboratorios en 3D</a></li></ul></div><div><h4>Uso</h4><ul><li><kbd>Ctrl</kbd> <kbd>K</kbd> o <kbd>/</kbd> para buscar</li><li>Arrastra las escenas 3D para girarlas; rueda para el zoom.</li><li>Admite coma decimal en las respuestas.</li><li>Tu progreso se guarda solo en este navegador.</li></ul></div></div><div class="fbot gut"><span>Basado en los apuntes de TIRT (temas 1 a 5), las entregas y la colección de problemas de la asignatura.</span><span>Versión 8 · diciembre de 2026</span></div>`;
 }
 
 // ---------- apartado ----------
@@ -3027,7 +3191,7 @@ const GUIA = [
     obj: ['Dibujar los bloques de un transmisor y de un receptor y decir para qué sirve cada uno.', 'Calcular las pérdidas en espacio libre y la potencia recibida.', 'Relacionar sensibilidad y cobertura: cuánto alcance da cada dB.', 'Sumar errores de frecuencia (osciladores en ppm y Doppler).'],
     read: ['tema-t2-sistema-y-cobertura', 'tema-t2-transmisor', 'tema-t2-receptor'],
     keys: [String.raw`P_R=P_T\,G_T\,G_R\left(\frac{\lambda}{4\pi d}\right)^2\qquad L_{el}[\mathrm{dB}]=92{,}45+20\log f_{\mathrm{GHz}}+20\log d_{\mathrm{km}}`, String.raw`\Delta f=f_0(\epsilon_{Tx}+\epsilon_{Rx})+\frac{v}{\lambda}`],
-    train: ['enlace', 'cobertura', 'estab'], labs: [],
+    train: ['enlace', 'cir', 'cobertura', 'estab'], labs: [],
     check: [['¿Pérdidas en espacio libre a 1 GHz y 1 km?', 'L = 92,45 + 0 + 0 ≈ 92,4 dB. Al doblar la distancia se suman 6 dB.'],
       ['Si el receptor gana 6 dB de sensibilidad, ¿cuánto crece el alcance en espacio libre?', 'Las pérdidas crecen con 20·log d, así que 6 dB permiten doblar la distancia.'],
       ['Portadora de 2 GHz, osciladores de ±2 ppm en TX y en RX. ¿Error máximo de frecuencia?', '2·10⁹ · (2 + 2)·10⁻⁶ = 8 kHz. Un móvil a 30 m/s añade v/λ = 30/0,15 = 200 Hz de Doppler.']],
@@ -3049,7 +3213,7 @@ const GUIA = [
     obj: ['Comparar superheterodino, doble conversión, FI cero y FI baja: ventajas y problemas.', 'Calcular el rechazo de imagen de un mezclador I/Q con desequilibrio de ganancia y fase.', 'Saber qué hace cada componente de la cadena por dentro (LNA, filtro, mezclador, FI, ADC).'],
     read: ['tema-t2-arquitecturas', 'tema-t2-por-dentro-de-cada-componente'],
     keys: [String.raw`IR=10\log\frac{1+A^2+2A\cos\theta}{1+A^2-2A\cos\theta}\approx10\log\frac{4}{\varepsilon^2+\theta^2}`, String.raw`SNR_{ADC}=6{,}02N+1{,}76+10\log\frac{f_s}{2B}`],
-    train: ['iq'], labs: ['chain'],
+    train: ['iq', 'adc'], labs: ['chain'],
     check: [['Mezclador I/Q con ganancias iguales y 1° de error de fase. ¿Rechazo de imagen?', 'θ = 0,0175 rad: IR ≈ 4/θ² ≈ 13 100 → unos 41 dB. Con 1° ya no se llega a 50 dB.'],
       ['¿Qué problemas son típicos de la conversión directa (FI cero)?', 'Offset de continua (fuga del OL que se mezcla consigo mismo), ruido 1/f cerca de 0 Hz y desequilibrio I/Q.'],
       ['¿Cuántos dB de SNR gana un ADC por cada bit?', 'Unos 6 dB por bit (6,02·N), más la ganancia de sobremuestreo 10·log(f_s/2B).']],
@@ -3060,7 +3224,7 @@ const GUIA = [
     obj: ['Calcular la potencia de ruido kTB de una resistencia.', 'Pasar de NF a F y a T_e en los dos sentidos.', 'Calcular F y T_e de un pasivo con pérdidas a cualquier temperatura.', 'Calcular la temperatura de antena vista tras un cable.'],
     read: ['tema-t3', 'tema-t3-ruido-termico', 'tema-t3-temperatura-equivalente-y-factor-de-ruido', 'tema-t3-pasivos'],
     keys: [String.raw`P_a=kTB\qquad F=1+\frac{T_e}{T_0}\qquad T_e=(F-1)T_0`, String.raw`T_e=(L-1)T_f\qquad F=1+(L-1)\frac{T_f}{T_0}\xrightarrow{T_f=T_0}F=L\qquad T_a'=\frac{T_a}{L}+T_f\Big(1-\frac1L\Big)`],
-    train: ['pasivo', 'pasivoT', 'gte', 'atenhf'], labs: [],
+    train: ['pasivo', 'enbw', 'pasivoT', 'gte', 'atenhf'], labs: [],
     check: [['Un amplificador tiene NF = 3 dB. ¿Cuál es su T_e?', 'F = 2 → T_e = (2 − 1)·290 = 290 K.'],
       ['Un cable de 2 dB a temperatura ambiente (290 K), ¿qué NF tiene?', 'Para un pasivo a T₀, F = L: NF = 2 dB.'],
       ['Antena de 50 K seguida de un cable de 3 dB (L ≈ 2) a 290 K. ¿Temperatura a la salida del cable?', 'T_a′ = 50/2 + 290·(1 − 1/2) = 25 + 145 = 170 K. El cable atenúa la antena y añade su propio ruido.']],
@@ -3082,7 +3246,7 @@ const GUIA = [
     obj: ['Calcular T_H a partir del ENR y la NF a partir del factor Y.', 'Corregir la medida por la contribución de la segunda etapa.', 'Calcular la sensibilidad con la fórmula en dBm y con temperaturas.', 'Relacionar todo con la Práctica 1 (fuente HP346C en ADS).'],
     read: ['tema-t3-medida-metodo-del-factor-y', 'tema-t3-sensibilidad', 'tema-t3-practica-1-medida-de-nf-con-fuente-de-ruido-ads', 'tema-t3-medida-en-el-laboratorio-nf-y-ruido-del-sistema'],
     keys: [String.raw`Y=\frac{P_H}{P_C}=\frac{T_H+T_N}{T_C+T_N}\qquad T_N=\frac{T_H-Y\,T_C}{Y-1}\qquad F\xrightarrow{T_C=T_0}\frac{ENR}{Y-1}`, String.raw`S_{min}[\mathrm{dBm}]=-174+NF+10\log B+SNR_{req}\qquad S_{min}=SNR_{req}\,k(T_a+T_e)B`],
-    train: ['yfac', 'lab1y', 'sens', 'cobertura'], labs: [],
+    train: ['sens', 'pebpsk', 'yfac', 'lab1y', 'cobertura'], labs: [],
     check: [['ENR = 15 dB, T_C = T₀ y se mide Y = 10 dB. ¿NF?', 'F = ENR/(Y − 1) = 31,6/9 = 3,51 → NF ≈ 5,5 dB.'],
       ['NF = 6 dB, B = 200 kHz y SNR necesaria de 10 dB. ¿Sensibilidad?', '−174 + 6 + 53 + 10 = −105 dBm.'],
       ['¿Qué pasa con la medida por factor Y si el DUT tiene mucha pérdida?', 'Y tiende a 1 y la medida pierde precisión: domina el ruido del instrumento (segunda etapa).']],
@@ -3104,7 +3268,7 @@ const GUIA = [
     obj: ['Calcular el URR y el nivel del espurio a la entrada y a la salida.', 'Calcular el IIP3 total en lineal (cada IIP dividido por la ganancia que tiene delante).', 'Ver el compromiso ruido–linealidad: más ganancia de RF mejora la NF y empeora el IIP.', 'Relacionar con las Prácticas 2 y 3.'],
     read: ['tema-t4-urr-rechazo-entre-senal-y-espurio', 'tema-t4-cascada', 'tema-t4-practicas-2-y-3-amplificador-polinomico-y-cabeza'],
     keys: [String.raw`URR=(m-1)(IIP-P_{fi})\qquad P_{smi}=m\,P_{fi}-(m-1)\,IIP`, String.raw`\frac{1}{IIP_T}=\frac{1}{IIP_1}+\frac{G_1}{IIP_2}+\frac{G_1G_2}{IIP_3}+\dots`],
-    train: ['urr', 'cascip', 'urrmix', 'lab3ip', 'fmimd'], labs: ['ip', 'chain'],
+    train: ['urr', 'cascip', 'ordm', 'urrmix', 'lab3ip', 'fmimd'], labs: ['ip', 'chain'],
     check: [['Interferentes de −30 dBm, IIP3 = +10 dBm. ¿URR?', '(3 − 1)·(10 − (−30)) = 80 dB.'],
       ['LNA: IIP3 = 0 dBm, G = 15 dB. Mezclador: IIP3 = +5 dBm. ¿IIP3 total?', '1/IIP = 1/1 + 31,6/3,16 = 11 mW⁻¹ → IIP = 0,091 mW ≈ −10,4 dBm. Lo fija el mezclador.'],
       ['¿Por qué la cascada de IIP se hace en lineal?', 'Porque los espurios de cada etapa se suman (en el peor caso, en tensión y en fase), y eso solo se puede hacer en unidades lineales.']],
@@ -3126,7 +3290,7 @@ const GUIA = [
     obj: ['Calcular tasa binaria, ancho de banda y eficiencia espectral.', 'Distinguir factor de cresta, PAPR y PMEPR.', 'Pasar de EVM a MER y a SNR, y de ahí a la sensibilidad.', 'Ancho de banda de AM y FM (Carson).'],
     read: ['tema-t5', 'tema-t5-factor-de-cresta-papr-y-pmepr', 'tema-t5-modulaciones-lo-que-importa-al-hardware', 'tema-t5-evm-mer-y-snr'],
     keys: [String.raw`R_b=R_s\log_2M\qquad BW=R_s(1+\alpha)\qquad BW_{FM}\approx2(f_m+\Delta f)`, String.raw`PAPR_{RF}=PMEPR+3{,}01\,\mathrm{dB}\qquad MER_{dB}=-20\log EVM\qquad EVM=\frac{1}{\sqrt{SNR}}`],
-    train: ['mod', 'carson', 'evm'], labs: ['const'],
+    train: ['mod', 'evm', 'carson', 'am'], labs: ['const'],
     check: [['16-QAM a 1 Msímbolo/s con α = 0,25. ¿R_b y ancho de banda?', 'R_b = 4 Mb/s y BW = 1,25 MHz.'],
       ['EVM = 3 %. ¿MER?', '−20·log 0,03 ≈ 30,5 dB; si solo hay ruido, es también la SNR.'],
       ['FM con f_m = 15 kHz y Δf = 75 kHz. ¿Ancho de banda?', 'Carson: 2·(15 + 75) = 180 kHz.']],
@@ -3148,7 +3312,7 @@ const GUIA = [
     obj: ['Combinar ACLR y ACS en ACIR y calcular la interferencia.', 'Estimar ACPR y EVM de un PA con OFDM a partir del OIP3 y el back-off.', 'Calcular la desensibilización del receptor por el ruido del transmisor en FDD.', 'Encontrar el nivel óptimo de la bañera de EVM.'],
     read: ['tema-t5-interferencia-cocanal-y-de-canal-adyacente', 'tema-t5-aclr-acs-y-acir', 'tema-t5-no-linealidad-con-senales-moduladas', 'tema-t5-ruido-del-transmisor-en-fdd', 'tema-t5-evm-en-funcion-del-nivel-la-banera', 'tema-t5-medida-de-las-metricas-en-un-transmisor'],
     keys: [String.raw`\frac{1}{ACIR}=\frac{1}{ACLR}+\frac{1}{ACS}\qquad SINR=\frac{P_s}{N+P_{adj}/ACIR}`, String.raw`ACPR\approx2(OIP_3-P_{out})-4{,}8\,\mathrm{dB}\qquad SDR\approx2(OIP_3-P_{out})-1{,}2\,\mathrm{dB}`, String.raw`EVM^2=\frac{N}{P}+K+\frac43\Big(\frac{P}{IIP_3}\Big)^2\qquad P_{opt}=\frac{N+2\,IIP_3-4{,}3}{3}`],
-    train: ['acir', 'ofdm', 'backoff', 'fdd', 'banera', 'cadtx'], labs: ['tub'],
+    train: ['acir', 'ofdm', 'backoff', 'efpa', 'fdd', 'banera', 'cadtx'], labs: ['tub'],
     check: [['ACLR = 45 dB y ACS = 40 dB. ¿ACIR?', '1/ACIR = 10⁻⁴·⁵ + 10⁻⁴ = 1,32·10⁻⁴ → ACIR ≈ 38,8 dB. Manda el peor de los dos.'],
       ['PA con OIP3 = 40 dBm a 25 dBm de salida. ¿ACPR?', '2·(40 − 25) − 4,8 ≈ 25,2 dB.'],
       ['Ruido de −90 dBm e IIP3 = −10 dBm. ¿Nivel óptimo de la bañera?', '(−90 − 20 − 4,3)/3 ≈ −38 dBm.']],
@@ -3185,6 +3349,10 @@ const GUIA = [
 let guiaDone = store('tirt-p2-guia') || {};
 const guiaPct = () => Math.round(100 * GUIA.filter((_, i) => guiaDone[i]).length / GUIA.length);
 const guiaNext = () => { const i = GUIA.findIndex((_, j) => !guiaDone[j]); return i < 0 ? GUIA.length - 1 : i; };
+function solvedHTML(id) {
+  const ex = E.make(id, seedNew()), d = x => Math.abs(x) >= 1000 ? 0 : Math.abs(x) >= 100 ? 1 : 2;
+  return `<div class="gsolved"><div class="gst">${ex.st}</div><ol>${ex.parts.map((p, i) => `<li><p class="gpq"><b>${String.fromCharCode(97 + i)})</b> ${p.q}</p>${p.steps.map(x => `<p class="gps">${x}</p>`).join('')}<p class="gans">Resultado: <b>${f(p.ans, d(p.ans))}</b> ${p.unit}</p></li>`).join('')}</ol><div class="gdone"><button class="btn" data-gex="${id}">otro con datos nuevos</button><a class="btn mint" href="#ej-${id}" data-train="${id}">ahora hazlo tú →</a></div></div>`;
+}
 const hm = m => m >= 60 ? (Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : '')) : m + ' min';
 function guiaSteps(cur) {
   return GFASES.map((fz, k) => `<div class="gfase"><h4><span>${k + 1}</span>${fz[0]}</h4>${GUIA.map((s, i) => s.f !== k ? '' : `<a href="#guia-${i + 1}" class="gstep${guiaDone[i] ? ' done' : ''}"${i === cur ? ' aria-current="step"' : ''}><i>${guiaDone[i] ? '✓' : i + 1}</i><b>${esc(s.t)}<small>${s.tema} · ${hm(s.min)}</small></b></a>`).join('')}</div>`).join('');
@@ -3211,6 +3379,7 @@ ${sec(++k, 'Objetivos', `<ul class="gobj">${s.obj.map(o => `<li>${o}</li>`).join
 ${read ? sec(++k, 'Lee', `<div class="glinks">${read}</div>`) : ''}
 ${s.keys.length ? sec(++k, 'Fórmulas que tienes que saber de memoria', s.keys.map(x => `<div class="key">$$${x}$$</div>`).join('')) : ''}
 ${prac ? sec(++k, 'Practica', `<p class="meta">Repite cada tipo hasta acertar dos seguidos: los valores cambian cada vez.</p><div class="glinks">${prac}</div>`) : ''}
+${s.train.length ? sec(++k, 'Mira un ejercicio resuelto', `<p class="meta">Antes de practicar, mira cómo se resuelve uno entero. Los datos cambian cada vez.</p><div class="gexbar">${s.train.map(id => E.gens.find(g => g.id === id)).filter(Boolean).map((g, j) => `<button class="chip${j ? '' : ' on'}" data-gex="${g.id}">${esc(g.title.replace(/\s*\(.*\)/, ''))}</button>`).join('')}</div><div id="gEx">${solvedHTML(s.train[0])}</div>`) : ''}
 ${sec(++k, 'Comprueba que lo has entendido', `<p class="meta">Intenta contestar antes de abrir la respuesta.</p>${s.check.map(c => `<details class="gq"><summary>${c[0]}</summary><p>${c[1]}</p></details>`).join('')}`)}
 ${sec(++k, 'Errores típicos', `<ul class="gerr">${s.err.map(e => `<li>${e}</li>`).join('')}</ul>`)}
 <div class="gdone"><button class="btn ${guiaDone[i] ? '' : 'mint'}" id="gMark" data-g="${i}" aria-pressed="${!!guiaDone[i]}">${guiaDone[i] ? '✓ sesión hecha · desmarcar' : 'marcar la sesión como hecha'}</button></div>
@@ -3219,6 +3388,8 @@ ${sec(++k, 'Errores típicos', `<ul class="gerr">${s.err.map(e => `<li>${e}</li>
   math(el);
 }
 document.addEventListener('click', e => {
+  const gx = e.target.closest('[data-gex]');
+  if (gx) { const box = $('#gEx'); box.innerHTML = solvedHTML(gx.dataset.gex); math(box); document.querySelectorAll('.gexbar .chip').forEach(c => c.classList.toggle('on', c.dataset.gex === gx.dataset.gex)); if (gx.closest('#gEx')) box.scrollIntoView({ block: 'start' }); return; }
   const b = e.target.closest('#gMark'); if (!b) return;
   const i = +b.dataset.g; if (guiaDone[i]) delete guiaDone[i]; else guiaDone[i] = 1; store('tirt-p2-guia', guiaDone);
   renderGuia(i); if (guiaDone[i] && i < GUIA.length - 1) { const nx = $('.gdone'); nx.insertAdjacentHTML('beforeend', `<a class="pillb fill" href="#guia-${i + 2}">siguiente sesión: ${esc(GUIA[i + 1].t)} →</a>`); }
