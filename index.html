@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entrenador TIRT Parcial 2</title>
-<meta name="claude:search" content="Entrenador interactivo para el segundo parcial de Transmisores y Receptores de Telecomunicaciones: ejercicios tipo examen generados al azar con corrección y solución paso a paso, laboratorios con gráficas en vivo y teoría completa con las fórmulas clave. Cubre decibelios, plan de frecuencias, ruido y Friis, intermodulación, IIP3, SFDR, EVM, ruido de fase y ACLR. Parecido a un banco de problemas con simulador de cadena de RF.">
+<meta name="claude:search" content="Entrenador interactivo para el segundo parcial de Transmisores y Receptores de Telecomunicaciones: ejercicios tipo examen generados al azar con corrección y solución paso a paso, laboratorios con gráficas en vivo y teoría completa con las fórmulas clave. Cubre decibelios, plan de frecuencias, ruido y Friis, intermodulación, IIP3, SFDR, EVM, ruido de fase y ACLR. Incluye una guía de estudio por sesiones con dibujos, simuladores y ejercicios por bloque. Parecido a un banco de problemas con simulador de cadena de RF.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,700;0,800;1,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@1,400;1,500&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -542,11 +542,42 @@ abbr.sg:hover,abbr.sg:focus-visible{background:color-mix(in srgb,var(--hl) 14%,t
 .gwleg{font-size:12.5px;color:var(--mute);margin:4px 0 6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.gwleg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-left:8px}.gwleg i.hl{background:color-mix(in srgb,var(--hl) 35%,transparent);border:1px solid var(--hl)}.gwleg i.ok{background:color-mix(in srgb,var(--ok) 35%,transparent);border:1px solid var(--ok)}
 .gwr{font-size:14px;color:var(--ink);margin:6px 0 0}.gwr small{color:var(--mute)}
 .gwr b.ok{color:var(--ok)}.gwr b.amber{color:var(--amber)}.gwr b.red{color:var(--red)}
+.grow{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:center}.grow>div{flex:0 1 260px}
+.gtbl{overflow-x:auto;margin:10px 0 16px}.gtbl table{width:100%;border-collapse:collapse;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.gtbl th{text-align:left;font:600 12px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--mute);background:var(--soft);padding:8px 12px}
+.gtbl td{padding:8px 12px;border-top:1px solid var(--line);vertical-align:top}.gtbl b.ok{color:var(--ok)}.gtbl b.red{color:var(--red)}
+.gtoc{margin:0 0 18px}.gtoc details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 18px}
+.gtoc summary{cursor:pointer;font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.gtoc ol{list-style:none;margin:10px 0 0;padding:0;columns:2 260px;column-gap:24px}
+.gtoc li{break-inside:avoid;margin:0}.gtoc li.sub{padding-left:16px}
+.gtoc button{all:unset;cursor:pointer;display:block;padding:4px 6px;border-radius:8px;font-size:14px;line-height:1.35;color:var(--ink)}
+.gtoc li:not(.sub)>button{font-weight:600;color:var(--acc)}
+.gtoc button:hover,.gtoc button:focus-visible{background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.gidxh{font-size:clamp(26px,3vw,36px);margin:8px 0 -8px}
+.gidx{display:grid;gap:18px}
+.gblk{background:var(--panel);border-radius:20px;padding:20px 24px;box-shadow:0 1px 2px rgba(12,42,77,.05)}
+.gblk header{display:flex;gap:16px;align-items:flex-start;margin-bottom:10px}
+.gblk h3{font-size:24px;margin:0}.gblk header p{margin:2px 0 0}
+.gbn{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;font:700 17px var(--mono)}
+.gblk.done .gbn{background:var(--ok)}
+.gses{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.gses a{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:14px;border:1px solid var(--line);color:var(--ink);text-decoration:none;height:100%;box-sizing:border-box;transition:border-color .25s var(--ease),background .25s var(--ease)}
+.gses a:hover{border-color:color-mix(in srgb,var(--acc) 50%,var(--line));background:color-mix(in srgb,var(--acc) 4%,transparent)}
+.gses i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);font:600 12.5px var(--mono);font-style:normal;color:var(--mute);background:var(--panel)}
+.gses a.done i{background:var(--ok);border-color:var(--ok);color:#fff}
+.gses a.grep{background:color-mix(in srgb,var(--amber) 8%,transparent);border-style:dashed}.gses a.grep i,.gstep.grep i{color:var(--amber);border-color:var(--amber)}
+.gses span{display:grid;gap:2px}.gses b{font-weight:600;font-size:15px;line-height:1.3}.gses small{font:400 12px var(--mono);color:var(--mute)}
+.gses em{font-style:normal;font-size:12.5px;color:var(--mute);line-height:1.4;margin-top:2px}
+.gses.mini{grid-template-columns:minmax(0,1fr)}
+.gpr{margin:12px 0 16px}.gpr .card{box-shadow:0 1px 2px rgba(12,42,77,.04)}
+.gmore{margin-top:8px}.gmore summary{cursor:pointer;font-size:14px;color:var(--acc);margin-bottom:8px}
+.gquiz{display:grid;gap:10px;margin:10px 0}
+.gsub{font-size:17px;margin:16px 0 6px}
 @media(max-width:600px){.gdef div{grid-template-columns:minmax(0,1fr);gap:2px}.gfig{padding:8px 6px 6px;margin-left:-4px;margin-right:-4px}.gvars td:last-child{white-space:normal}.sgc{grid-template-columns:54px minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<a class="annc gut" href="#guia">novedad: <span>nueva <b>guía de estudio desde cero</b>: la asignatura en 16 sesiones, con lo que leer, memorizar y practicar →</span></a>
+<a class="annc gut" href="#guia">novedad: <span><b>guía de estudio</b> renovada: los temas 3, 4 y 5 explicados desde cero con dibujos, y ejercicios en cada sesión y en cada bloque →</span></a>
 <header class="hdr gut">
 <a class="logo" href="#inicio" aria-label="TIRT, inicio"><span class="pixl"></span><small>Receptores y<br>métricas de RF</small></a>
 <nav class="mainnav" id="mainnav" aria-label="Principal"></nav>
@@ -1281,7 +1312,7 @@ var TIRT = (function () {
     return {
       st: T`Un cable de pérdidas $L=${L(Ld, 1)}\,\mathrm{dB}$ está a una temperatura física $T_f=${Tf}\,\mathrm{K}$ y conecta una antena de temperatura de ruido $T_a=${Ta}\,\mathrm{K}$ con el receptor.`,
       parts: [
-        { q: 'Factor de ruido del cable', unit: 'dB', ans: db(F), tol: 0.05, steps: [T`$L=10^{${L(Ld, 1)}/10}=${L(Lx, 3)}$. Por equilibrio termodinámico, $T_e=(L-1)T_f$ y $F=1+(L-1)\frac{T_f}{T_0}$.`, T`$F=1+${L(Lx - 1, 3)}\cdot\frac{${Tf}}{290}=${L(F, 3)}\Rightarrow ${L(db(F))}\,\mathrm{dB}$`, Tf === 290 ? 'A T<sub>0</sub> se cumple F = L, como debe ser.' : T`Ojo: solo a $T_f=T_0$ se cumple $F=L$ (${L(Ld, 1)}\,\mathrm{dB}$).`] },
+        { q: 'Factor de ruido del cable', unit: 'dB', ans: db(F), tol: 0.05, steps: [T`$L=10^{${L(Ld, 1)}/10}=${L(Lx, 3)}$. Por equilibrio termodinámico, $T_e=(L-1)T_f$ y $F=1+(L-1)\frac{T_f}{T_0}$.`, T`$F=1+${L(Lx - 1, 3)}\cdot\frac{${Tf}}{290}=${L(F, 3)}\Rightarrow ${L(db(F))}\,\mathrm{dB}$`, Tf === 290 ? 'A T<sub>0</sub> se cumple F = L, como debe ser.' : T`Ojo: solo a $T_f=T_0$ se cumple $F=L$ ($${L(Ld, 1)}\,\mathrm{dB}$).`] },
         { q: 'Temperatura equivalente del cable', unit: 'K', ans: Te, tol: { rel: 0.01 }, steps: [T`$T_e=(L-1)T_f=${L(Lx - 1, 3)}\cdot${Tf}=${L(Te, 1)}\,\mathrm{K}$`] },
         { q: 'Temperatura de antena vista a la salida del cable', unit: 'K', ans: Tap, tol: { rel: 0.01 }, steps: [T`$T_a'=\frac{T_a}{L}+T_f\left(1-\frac1L\right)=\frac{${Ta}}{${L(Lx, 3)}}+${Tf}\cdot${L(1 - 1 / Lx, 4)}=${L(Tap, 1)}\,\mathrm{K}$`] },
         { q: 'Degradación de la SNR que introduce el cable', unit: 'dB', ans: dS, tol: 0.05, steps: [T`La señal se atenúa $L$ y el ruido de salida es $k\big(\frac{T_a}{L}+T_f(1-\frac1L)\big)B$, así que $\frac{SNR_i}{SNR_o}=\frac{T_a+(L-1)T_f}{T_a}$.`, T`$\Delta SNR=10\log\left(1+\frac{${L(Te, 1)}}{${Ta}}\right)=${L(dS)}\,\mathrm{dB}$`, Ta < 290 ? 'Con una antena fría cualquier pérdida delante del LNA penaliza mucho.' : 'Con una antena caliente el cable penaliza menos: su ruido se compara con un ruido de antena ya grande.'] }
@@ -3107,7 +3138,7 @@ function renderHomeRest() {
 }
 function renderFooter() {
   const T = TINFO.filter(isTema);
-  $('#foot').innerHTML = `<div class="fin gut"><div><a class="logo" href="#inicio"><span class="pixl">${pixLogo('TIRT')}</span></a><p>Entrenador del segundo parcial de TIRT: apuntes con las fórmulas clave, ejercicios corregidos, laboratorios y simulacros.</p><div class="fstats"><div><b>${APTS.length}</b><span>apartados</span></div><div><b>${Object.keys(LABS).length}</b><span>laboratorios</span></div><div><b>${E.gens.length}</b><span>ejercicios</span></div><div><b>${QUIZ.length}</b><span>test</span></div></div></div><div><h4>Temas</h4><ul>${T.map(i => `<li><a href="#${aptsOf(i)[0].id}">Tema ${i.n}: ${i.full}</a></li>`).join('')}<li><a href="#${aptsOf(TI['tema-pll'])[0].id}">Anexo: PLL</a></li></ul></div><div><h4>Recursos</h4><ul><li><a href="#guia">Guía de estudio desde cero</a></li><li><a href="#indice">Índice de los apuntes</a></li><li><a href="#entrenar">Ejercicios</a></li><li><a href="#simulacro">Simulacro de examen</a></li><li><a href="#test">Test teórico</a></li><li><a href="#formulario">Formulario</a></li><li><a href="#lab-surf">Laboratorios en 3D</a></li></ul></div><div><h4>Uso</h4><ul><li><kbd>Ctrl</kbd> <kbd>K</kbd> o <kbd>/</kbd> para buscar</li><li>Arrastra las escenas 3D para girarlas; rueda para el zoom.</li><li>Admite coma decimal en las respuestas.</li><li>Tu progreso se guarda solo en este navegador.</li></ul></div></div><div class="fbot gut"><span>Basado en los apuntes de TIRT (temas 1 a 5), las entregas y la colección de problemas de la asignatura.</span><span>Versión 8 · diciembre de 2026</span></div>`;
+  $('#foot').innerHTML = `<div class="fin gut"><div><a class="logo" href="#inicio"><span class="pixl">${pixLogo('TIRT')}</span></a><p>Entrenador del segundo parcial de TIRT: apuntes con las fórmulas clave, ejercicios corregidos, laboratorios y simulacros.</p><div class="fstats"><div><b>${APTS.length}</b><span>apartados</span></div><div><b>${Object.keys(LABS).length}</b><span>laboratorios</span></div><div><b>${E.gens.length}</b><span>ejercicios</span></div><div><b>${QUIZ.length}</b><span>test</span></div></div></div><div><h4>Temas</h4><ul>${T.map(i => `<li><a href="#${aptsOf(i)[0].id}">Tema ${i.n}: ${i.full}</a></li>`).join('')}<li><a href="#${aptsOf(TI['tema-pll'])[0].id}">Anexo: PLL</a></li></ul></div><div><h4>Recursos</h4><ul><li><a href="#guia">Guía de estudio desde cero</a></li><li><a href="#indice">Índice de los apuntes</a></li><li><a href="#entrenar">Ejercicios</a></li><li><a href="#simulacro">Simulacro de examen</a></li><li><a href="#test">Test teórico</a></li><li><a href="#formulario">Formulario</a></li><li><a href="#lab-surf">Laboratorios en 3D</a></li></ul></div><div><h4>Uso</h4><ul><li><kbd>Ctrl</kbd> <kbd>K</kbd> o <kbd>/</kbd> para buscar</li><li>Arrastra las escenas 3D para girarlas; rueda para el zoom.</li><li>Admite coma decimal en las respuestas.</li><li>Tu progreso se guarda solo en este navegador.</li></ul></div></div><div class="fbot gut"><span>Basado en los apuntes de TIRT (temas 1 a 5), las entregas y la colección de problemas de la asignatura.</span><span>Versión 10 · diciembre de 2026</span></div>`;
 }
 
 // ---------- apartado ----------
@@ -3192,6 +3223,7 @@ function route(force) {
   if (aid) { v = 'tema'; setView(v); showApt(aid); }
   else if (h.startsWith('lab-') || h === 'laboratorios') { v = 'laboratorios'; setView(v); renderLab(h === 'laboratorios' ? curLab : h.slice(4), 1); window.scrollTo(0, 0); }
   else if (h === 'guia' || /^guia-\d+$/.test(h)) { v = 'guia'; setView(v); renderGuia(h === 'guia' ? null : +h.slice(5) - 1); window.scrollTo(0, 0); }
+  else if (/^guia-bloque-\d+$/.test(h)) { v = 'guia'; setView(v); renderBloque(+h.slice(12) - 1); window.scrollTo(0, 0); }
   else if (h === 'formulario') { v = h; setView(v); if (!formDone) { band($('#fBand'), 'Resumen · todas las fórmulas clave', 'formulario', 'Las fórmulas marcadas en los apuntes, agrupadas por tema. Pulsa el nombre de un apartado para ir a su explicación.', '', 5); buildForm(); math($('#formGrid')); formDone = true; } window.scrollTo(0, 0); }
   else if (h === 'entrenar' || h.startsWith('ej-') || h === 'simulacro' || h === 'test') {
     v = 'entrenar'; setView(v); const mode = h === 'simulacro' || h === 'test' ? h : 'ej', b = EB[mode];
@@ -3308,7 +3340,25 @@ const GLOS = {
   'GSM': ['Global System for Mobile communications', 'Telefonía móvil 2G, canales de 200 kHz.'],
   'LTE': ['Long Term Evolution', 'Telefonía móvil 4G, basada en OFDM.'],
   'BER': ['Bit Error Rate', 'Proporción de bits recibidos con error.'],
-  'P1dB': ['Punto de compresión de 1 dB', 'Potencia a la que la ganancia de un bloque ha caído 1 dB respecto a la de pequeña señal.']
+  'P1dB': ['Punto de compresión de 1 dB', 'Potencia a la que la ganancia de un bloque ha caído 1 dB respecto a la de pequeña señal.'],
+  'IP1dB': ['Punto de compresión de 1 dB a la entrada', 'Potencia de entrada a la que la ganancia ha caído 1 dB.'],
+  'OP1dB': ['Punto de compresión de 1 dB a la salida', 'Potencia de salida en el punto de 1 dB: OP1dB = IP1dB + G − 1.'],
+  'IIP2': ['Input second-order Intercept Point', 'Punto de intercepción de 2.º orden a la entrada. Importa en conversión directa, donde el IM2 cae en banda base.'],
+  'IM2': ['Intermodulación de 2.º orden', 'Productos en f₂ − f₁ y f₁ + f₂. Suben 2 dB por cada dB de los tonos.'],
+  'OIP': ['Output Intercept Point', 'Punto de intercepción referido a la salida: OIP = IIP + G.'],
+  'HD3': ['Distorsión del 3.er armónico', 'Nivel del armónico 3f respecto al fundamental, en dBc.'],
+  'SDR': ['Signal-to-Distortion Ratio, relación señal/distorsión', 'Potencia de la señal entre la de la distorsión que cae dentro de su propio canal. Con OFDM: SDR ≈ 2(OIP3 − P) − 1,2 dB.'],
+  'CF': ['Crest Factor, factor de cresta', 'Valor de pico de la señal dividido por su valor eficaz. En dB coincide con la PAPR.'],
+  'CCDF': ['Función de distribución acumulada complementaria', 'Probabilidad de que la potencia instantánea supere la media en X dB. Se usa para describir la PAPR de OFDM.'],
+  'CFR': ['Crest Factor Reduction', 'Técnicas que recortan los picos de la señal para bajar su PAPR y poder trabajar con menos back-off.'],
+  'DPD': ['Digital Predistortion, predistorsión digital', 'Deforma la señal antes del PA con la distorsión inversa: mejora la ACLR 10–20 dB.'],
+  'AWGN': ['Additive White Gaussian Noise', 'Ruido blanco gaussiano aditivo: el modelo del ruido térmico.'],
+  'FSK': ['Frequency Shift Keying', 'Modulación digital que cambia la frecuencia de la portadora. Envolvente constante.'],
+  'GMSK': ['Gaussian Minimum Shift Keying', 'FSK con filtro gaussiano (la de GSM). Envolvente constante, PA saturado.'],
+  'PSK': ['Phase Shift Keying', 'Modulación digital que cambia la fase de la portadora (BPSK, QPSK, 8-PSK).'],
+  'G/T': ['Ganancia entre temperatura de ruido', 'Figura de mérito de una estación receptora: G − 10·log(T_a + T_e), en dB/K.'],
+  'TOI': ['Third-Order Intercept', 'Otro nombre del punto de intercepción de 3.er orden (así lo llama ADS).'],
+  'SOI': ['Second-Order Intercept', 'Punto de intercepción de 2.º orden (así lo llama ADS).']
 };
 const GLOS_KEYS = Object.keys(GLOS).sort((a, b) => b.length - a.length);
 const GLOS_RE = new RegExp('(?<![\\wÀ-ÿµ/])(' + GLOS_KEYS.map(k => k.replace(/[/]/g, '\\/')).join('|') + ')(?![\\wÀ-ÿµ/])', 'g');
@@ -3583,6 +3633,444 @@ const GBASE = [
   ] }
 ];
 
+// ---------- bloques Ruido, No linealidad, Métricas, PLL y Examen: explicación desde cero ----------
+// Mismo formato que guia-base.js (sesiones 1-4). Se añade a GBASE para las sesiones 5-16.
+
+// ---------- figuras nuevas ----------
+let gClipN = 0;
+// Diagrama de intercepción: P_out frente a P_in, fundamental (pendiente 1) y espurio de orden m
+function gIP(o) {
+  const W = 640, L = 62, Rr = 600, top = 24, base = 262, m = o.m || 3, a = o.a, b = o.b, c = o.c, d = o.d, G = o.G, I = o.IIP;
+  const X = p => L + (p - a) / (b - a) * (Rr - L), Y = p => top + (d - p) / (d - c) * (base - top), cid = 'gipc' + (++gClipN);
+  let s = `<defs><clipPath id="${cid}"><rect x="${L}" y="${top}" width="${Rr - L}" height="${base - top}"/></clipPath></defs>`;
+  const st = o.step || 20;
+  for (let v = Math.ceil(c / st) * st; v <= d; v += st) s += `<path class="grid" d="M${L} ${Y(v)}H${Rr}"/>` + gTxt(L - 6, Y(v) + 4, String(v).replace('-', '−'), 'gs', 'end');
+  for (let v = Math.ceil(a / st) * st; v <= b; v += st) s += `<path class="grid" d="M${X(v)} ${top}V${base}"/>` + gTxt(X(v), base + 16, String(v).replace('-', '−'), 'gs');
+  s += gTxt(L - 40, top - 8, 'P salida (dBm)', 'gs', 'start') + gTxt(Rr, base + 34, 'P entrada (dBm)', 'gs', 'end');
+  if (o.only1) {
+    s += `<g clip-path="url(#${cid})"><path class="tone acc dash" d="M${X(a)} ${Y(a + G)}L${X(b)} ${Y(b + G)}"/>`;
+    let d1 = ''; for (let p = a; p <= b; p += (b - a) / 160) { const r = Math.min(10 ** ((p - I) / 10), 1 / 3), v = G + 10 * Math.log10(r) + I + 20 * Math.log10(1 - r); d1 += (d1 ? 'L' : 'M') + X(p).toFixed(1) + ' ' + Y(v).toFixed(1); }
+    const p1 = I - 9.64, y1 = Y(p1 + G - 1), y0 = Y(p1 + G);
+    s += `<path class="lvl" d="${d1}"/></g><path class="ln thin dash" d="M${X(p1)} ${base}V${y1}H${L}"/><circle class="dot red" cx="${X(p1)}" cy="${y1}" r="5"/><path class="ln red" d="M${X(p1) + 12} ${y0}V${y1}"/>`;
+    s += gTxt(X(p1) + 10, y1 + 20, '1 dB por debajo de la recta', 'gs red', 'start') + gTxt(X(p1), base - 6, 'IP1dB', 'gt red') + gTxt(L + 6, y1 - 6, 'OP1dB', 'gt red', 'start');
+    s += gTxt(X(a + 8), Y(a + 8 + G) - 10, 'zona lineal: sale G dB más', 'gs acc', 'start') + gTxt(X(b) - 4, Y(I + G - 2) + 18, 'saturación', 'gs', 'end');
+    return gSvg(W, base + 40, s, o.aria || 'compresión de un amplificador', 480);
+  }
+  s += `<g clip-path="url(#${cid})">`;
+  // fundamental con compresión suave (modelo cúbico) y su asíntota
+  s += `<path class="tone acc dash" d="M${X(a)} ${Y(a + G)}L${X(b)} ${Y(b + G)}"/>`;
+  let dd = ''; for (let p = a; p <= b; p += (b - a) / 160) { const r = Math.min(10 ** ((p - I) / 10), 1 / 3), v = G + 10 * Math.log10(r) + I + 20 * Math.log10(1 - r); dd += (dd ? 'L' : 'M') + X(p).toFixed(1) + ' ' + Y(v).toFixed(1); }
+  s += `<path class="lvl" d="${dd}"/>`;
+  s += `<path class="tone red" d="M${X(a)} ${Y(m * a - (m - 1) * I + G)}L${X(b)} ${Y(m * b - (m - 1) * I + G)}"/>`;
+  if (o.N !== undefined) s += `<path class="tone ok dash" d="M${L} ${Y(o.N + G)}H${Rr}"/>`;
+  s += '</g>';
+  s += `<path class="ln thin dash" d="M${X(I)} ${base}V${Y(I + G)}H${L}"/><circle class="dot" cx="${X(I)}" cy="${Y(I + G)}" r="5"/>`;
+  s += gTxt(X(I) - 12, Y(I + G) - 12, 'punto de intercepción', 'gs', 'end') + gTxt(X(I), base - 6, (o.mlab || 'IIP3'), 'gt acc') + gTxt(L + 6, Y(I + G) - 6, (o.olab || 'OIP3'), 'gt acc', 'start');
+  const xf = a + (o.fx || 0.3) * (b - a); s += gTxt(X(xf), Y(xf + G) + (o.fdy || 18), 'fundamental (pendiente 1)', 'gs acc', 'end');
+  const xr = Math.min(b, (d - G + (m - 1) * I) / m) - 1;
+  s += gTxt(X(xr) - 8, Y(m * xr - (m - 1) * I + G) + 4, `IM${m} (pendiente ${m})`, 'gs red', 'end');
+  if (o.N !== undefined) s += gTxt(Rr - 4, Y(o.N + G) - 6, o.nlab || 'ruido a la salida', 'gs ok', 'end');
+  if (o.P !== undefined) {
+    const P = o.P, yf = Y(P + G), yi = Y(m * P - (m - 1) * I + G);
+    s += `<path class="ln thin dash" d="M${X(P)} ${base}V${Math.min(yf, yi)}"/><circle class="dot" cx="${X(P)}" cy="${yf}" r="4"/><circle class="dot red" cx="${X(P)}" cy="${yi}" r="4"/>`;
+    s += `<path class="ln" d="M${X(P) - 14} ${yf}V${yi}"/>` + gHead(X(P) - 14, yf + 10, X(P) - 14, yf, '') + gHead(X(P) - 14, yi - 10, X(P) - 14, yi, '');
+    s += gTxt(X(P) - 20, (yf + yi) / 2 + 4, o.plab || ('URR = ' + f((m - 1) * (I - P), 0) + ' dB'), 'gt', 'end');
+  }
+  if (o.sfdr) {
+    const Ni = o.N, Pm = (Ni + (m - 1) * I) / m, x1 = X(Ni), x2 = X(Pm), y = Y(Ni + G);
+    s += `<path class="ln ok" d="M${x1} ${y + 16}H${x2}M${x1} ${y + 10}v12M${x2} ${y + 10}v12"/>` + gTxt((x1 + x2) / 2, y + 32, 'SFDR = ' + f((m - 1) / m * (I - Ni), 0) + ' dB', 'gt ok');
+    s += `<circle class="dot" cx="${x2}" cy="${y}" r="4"/><path class="ln thin dash" d="M${x2} ${y}V${base}"/>`;
+  }
+  return gSvg(W, base + 40, s, o.aria || 'diagrama de intercepción', 480);
+}
+// Barras horizontales (presupuestos: contribuciones de ruido, EVM, sensibilidad)
+function gBars(items, o = {}) {
+  const W = 640, L = o.lw || 180, Rr = o.rr || 560, h = 30, H = items.length * h + 26, mx = o.max || Math.max(...items.map(i => Math.abs(i.v))) * 1.05;
+  let s = '';
+  items.forEach((it, j) => {
+    const y = 8 + j * h, w = Math.max(2, Math.abs(it.v) / mx * (Rr - L));
+    s += gTxt(L - 8, y + 17, it.l, 'gs', 'end') + `<rect class="gband ${it.c || 'acc'}" x="${L}" y="${y + 4}" width="${w.toFixed(1)}" height="${h - 10}" rx="5" style="fill-opacity:${it.op || .35}"/>` + gTxt(L + w + 6, y + 18, it.t !== undefined ? it.t : f(it.v, 2), 'gt' + (it.c ? ' ' + it.c : ''), 'start');
+  });
+  if (o.cap) s += gTxt(L, H - 2, o.cap, 'gs', 'start');
+  return gSvg(W, H, s, o.aria || 'contribuciones', o.min || 460);
+}
+// Pila de dB (sensibilidad): suma de términos en una regla vertical
+function gStack(items, o = {}) {
+  const W = 640, L = 90, Rr = 340, top = 20, base = 240, lo = o.lo, hi = o.hi, Y = v => top + (hi - v) / (hi - lo) * (base - top);
+  let s = '';
+  for (let v = Math.ceil(lo / 20) * 20; v <= hi; v += 20) s += `<path class="grid" d="M${L} ${Y(v)}H${Rr}"/>` + gTxt(L - 6, Y(v) + 4, String(v).replace('-', '−'), 'gs', 'end');
+  s += gTxt(L - 40, top - 6, 'dBm', 'gs', 'start');
+  let acc = items[0].v, x = L + 20;
+  s += `<path class="tone mute" d="M${L} ${Y(acc)}H${x + 30}"/>` + gTxt(L + 4, Y(acc) + 16, items[0].l, 'gt', 'start');
+  items.slice(1).forEach((it, j) => {
+    const y1 = Y(acc), y2 = Y(acc + it.v), cx = x + 50 + j * 50;
+    s += `<rect class="gband ${it.c || 'acc'}" x="${cx - 14}" y="${Math.min(y1, y2)}" width="28" height="${Math.max(2, Math.abs(y2 - y1))}" rx="4" style="fill-opacity:.35"/>`;
+    acc += it.v;
+    s += `<path class="ln thin dash" d="M${cx + 14} ${y2}H${cx + 36}"/>`;
+    s += gTxt(Rr + 20, 40 + j * 40, it.l, 'gt' + (it.c ? ' ' + it.c : ''), 'start') + gTxt(Rr + 20, 54 + j * 40, it.s || '', 'gs', 'start');
+    s += gTxt(cx, Math.min(y1, y2) - 5, (it.v >= 0 ? '+' : '−') + f(Math.abs(it.v), 0), 'gs');
+  });
+  s += `<path class="tone red" d="M${L} ${Y(acc)}H${Rr}"/>` + gTxt(L + 6, Y(acc) - 6, o.res || ('resultado: ' + f(acc, 0) + ' dBm'), 'gt red', 'start');
+  return gSvg(W, base + 20, s, o.aria || 'suma en dB', 520);
+}
+// Constelación con puntos ideales y recibidos
+function gConst(o) {
+  const n = o.n || 4, S = 240, pad = 22, lv = [], seed = { v: o.seed || 7 };
+  for (let i = 0; i < n; i++) lv.push(-1 + 2 * i / (n - 1));
+  const rnd = () => { seed.v = (seed.v * 16807) % 2147483647; return seed.v / 2147483647; }, gau = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(2 * Math.PI * rnd());
+  const X = v => pad + (v + 1.35) / 2.7 * (S - 2 * pad), Y = v => pad + (1.35 - v) / 2.7 * (S - 2 * pad);
+  let s = `<path class="grid" d="M${X(-1.35)} ${Y(0)}H${X(1.35)}M${X(0)} ${Y(-1.35)}V${Y(1.35)}"/>` + gTxt(X(1.35), Y(0) - 5, 'I', 'gs', 'end') + gTxt(X(0) + 6, Y(1.35) + 8, 'Q', 'gs', 'start');
+  const tr = o.tr || ((x, y) => [x, y]);
+  lv.forEach(i => lv.forEach(q => {
+    s += `<circle cx="${X(i)}" cy="${Y(q)}" r="6" class="gb mute" style="fill:none;stroke-width:1.2"/>`;
+    for (let k = 0; k < (o.pts || 14); k++) { const [a, b] = tr(i, q, k); const x = a + (o.sig || 0) * gau(), y = b + (o.sig || 0) * gau(); s += `<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="1.8" class="dot ${o.c || 'acc'}" style="stroke-width:0;fill:var(--${o.c === 'red' ? 'red' : 'acc'})"/>`; }
+  }));
+  if (o.ev) { const [i, q] = o.ev, [a, b] = tr(i, q, 0); s += gArrow(X(i), Y(q), X(a + (o.evd || [0, 0])[0]), Y(b + (o.evd || [0, 0])[1]), 'ln red') + gTxt(X(i) + 8, Y(q) - 10, 'error', 'gs red', 'start'); }
+  return `<svg class="gsvg" viewBox="0 0 ${S} ${S + 18}" role="img" aria-label="${o.aria || 'constelación'}" style="min-width:200px;max-width:${S + 40}px">${s}${gTxt(S / 2, S + 12, o.cap || '', 'gt')}</svg>`;
+}
+const gRow = (...svgs) => `<div class="grow">${svgs.map(x => `<div>${x}</div>`).join('')}</div>`;
+// Máscara de ruido de fase ℒ(f) en escala logarítmica
+function gPNmask(o) {
+  const W = 640, L = 66, Rr = 600, top = 24, base = 220, f1 = 3, f2 = 7, lo = -150, hi = -60;
+  const X = lf => L + (lf - f1) / (f2 - f1) * (Rr - L), Y = v => top + (hi - v) / (hi - lo) * (base - top);
+  const Lf = lf => lf <= o.fc ? o.L0 : o.L0 - 20 * (lf - o.fc);
+  let s = '';
+  for (let v = lo; v <= hi; v += 15) s += `<path class="grid" d="M${L} ${Y(v)}H${Rr}"/>` + gTxt(L - 6, Y(v) + 4, String(v).replace('-', '−'), 'gs', 'end');
+  ['1k', '10k', '100k', '1M', '10M'].forEach((t, i) => { s += `<path class="grid" d="M${X(f1 + i)} ${top}V${base}"/>` + gTxt(X(f1 + i), base + 16, t, 'gs'); });
+  s += gTxt(L - 50, top - 8, 'ℒ(f) dBc/Hz', 'gs', 'start') + gTxt(Rr, base + 32, 'distancia a la portadora (Hz, escala log)', 'gs', 'end');
+  let area = `M${X(o.a)} ${base}`, line = '';
+  for (let lf = f1; lf <= f2 + 1e-9; lf += 0.02) { line += (line ? 'L' : 'M') + X(lf).toFixed(1) + ' ' + Y(Lf(lf)).toFixed(1); if (lf >= o.a - 1e-9 && lf <= o.b + 1e-9) area += 'L' + X(lf).toFixed(1) + ' ' + Y(Lf(lf)).toFixed(1); }
+  area += `L${X(o.b)} ${base}Z`;
+  s += `<path class="gband amber" d="${area}"/><path class="lvl" d="${line}"/>`;
+  s += gTxt(X(o.fc) + 6, Y(o.L0) - 8, 'plano hasta ' + o.fcl, 'gs acc', 'start') + gTxt(X(o.fc + 1.4), Y(Lf(o.fc + 1.4)) - 10, '−20 dB/década', 'gs acc', 'start');
+  s += gTxt((X(o.a) + X(o.b)) / 2, base - 10, o.al || 'área = σφ² / 2 (se integra en lineal)', 'gt amber');
+  return gSvg(W, base + 40, s, 'máscara de ruido de fase', 480);
+}
+// Bañera de EVM frente al nivel de entrada
+function gTubSvg(N, IIP3, KdB, mark) {
+  const W = 640, L = 62, Rr = 600, top = 22, base = 230, a = -110, b = 0, c = -60, d = 0, cid = 'gtbc' + (++gClipN);
+  const X = p => L + (p - a) / (b - a) * (Rr - L), Y = v => top + (d - v) / (d - c) * (base - top);
+  const tn = P => N - P, tk = KdB, td = P => 10 * Math.log10(4 / 3) + 2 * (P - IIP3), tot = P => 10 * Math.log10(10 ** (tn(P) / 10) + 10 ** (tk / 10) + 10 ** (td(P) / 10));
+  let s = `<defs><clipPath id="${cid}"><rect x="${L}" y="${top}" width="${Rr - L}" height="${base - top}"/></clipPath></defs>`;
+  for (let v = c; v <= d; v += 10) s += `<path class="grid" d="M${L} ${Y(v)}H${Rr}"/>` + gTxt(L - 6, Y(v) + 4, String(v).replace('-', '−'), 'gs', 'end');
+  for (let v = a; v <= b; v += 10) s += gTxt(X(v), base + 16, String(v).replace('-', '−'), 'gs');
+  s += gTxt(L - 44, top - 8, 'EVM² (dB)', 'gs', 'start') + gTxt(Rr, base + 32, 'nivel de la señal P (dBm)', 'gs', 'end');
+  const path = fn => { let p = ''; for (let P = a; P <= b; P += 0.5) p += (p ? 'L' : 'M') + X(P).toFixed(1) + ' ' + Y(Math.max(c - 30, Math.min(d + 30, fn(P)))).toFixed(1); return p; };
+  s += `<g clip-path="url(#${cid})"><path class="tone mute dash" d="${path(tn)}"/><path class="tone amber dash" d="${path(() => tk)}"/><path class="tone red dash" d="${path(td)}"/><path class="lvl" d="${path(tot)}"/></g>`;
+  const Po = (N + 2 * IIP3 - 10 * Math.log10(8 / 3)) / 3, yo = Y(Math.max(c, tot(Po)));
+  s += `<path class="ln thin dash" d="M${X(Po)} ${base}V${yo}"/><circle class="dot" cx="${X(Po)}" cy="${yo}" r="5"/>`;
+  const Pn = N + 15, Pd = IIP3 + (-15 - 1.25) / 2;
+  if (Pn > a && Pn < b) s += gTxt(X(Pn) + 10, Y(-15) + 12, 'ruido: N/P', 'gs', 'start');
+  if (Pd > a && Pd < b) s += gTxt(X(Pd) + 8, Y(-15) + 4, 'distorsión ∝ P²', 'gs red', 'start');
+  s += gTxt(Rr - 4, Y(tk) - 6, 'suelo fijo K (fase, I/Q)', 'gs amber', 'end');
+  s += gTxt(X(Po), yo + 22, 'óptimo ' + f(Po, 1).replace('-', '−') + ' dBm', 'gt');
+  if (mark) s += gTxt(X(Po), top + 10, mark, 'gs');
+  return { svg: gSvg(W, base + 40, s, 'bañera de EVM', 480), Po, min: tot(Po) };
+}
+// ---------- widgets nuevos ----------
+function gwFriisR(g) {
+  const st = [{ n: 'LNA', G: g('g1'), NF: g('n1') }, { n: 'mezclador', G: g('g2'), NF: g('n2') }, { n: 'ampl. FI', G: 30, NF: g('n3') }];
+  let G = 1, F = 0; const parts = st.map((s, i) => { const c = (10 ** (s.NF / 10) - (i ? 1 : 0)) / G; G *= 10 ** (s.G / 10); F += c; return c; });
+  const NF = 10 * Math.log10(F), Te = (F - 1) * 290;
+  const bars = gBars(st.map((s, i) => ({ l: (i ? '(F' + (i + 1) + ' − 1)/G antes · ' : 'F1 · ') + s.n, v: parts[i], c: ['acc', 'amber', 'red'][i], t: f(parts[i], 2) + '  (' + f(100 * parts[i] / F, 0) + ' %)' })), { lw: 230, rr: 520, aria: 'contribución de cada etapa al factor de ruido' });
+  const big = parts.indexOf(Math.max(...parts));
+  return `<div class="gfsc">${bars}</div><div class="gwout"><div><small>F total (lineal)</small><b>${f(F, 2)}</b></div><div><small>NF total</small><b>${f(NF, 2)} dB</b></div><div><small>T<sub>e</sub> total</small><b>${f(Te, 0)} K</b></div></div><p class="gwr">Manda ${['el LNA', 'el mezclador', 'el amplificador de FI'][big]}. ${big ? 'El LNA no tiene ganancia suficiente para «esconder» lo que viene detrás: súbela y mira cómo baja su barra.' : 'Con la ganancia del LNA, el ruido del resto casi no se nota: NF total ≈ NF del LNA.'}</p>`;
+}
+function gwIPR(g) {
+  const I = g('iip'), G = g('g'), P = g('p'), urr = 2 * (I - P), Po = P + G, Pim = 3 * P - 2 * I + G;
+  const svg = gIP({ a: -70, b: 20, c: -110, d: 50, G, IIP: I, P, aria: 'diagrama de intercepción interactivo' });
+  return `<div class="gfsc">${svg}</div><div class="gwout"><div><small>cada tono a la salida</small><b>${f(Po, 1)} dBm</b></div><div><small>IM3 a la salida = 3P − 2·IIP3 + G</small><b>${f(Pim, 1)} dBm</b></div><div><small>URR = 2(IIP3 − P)</small><b>${f(urr, 1)} dB</b></div><div><small>OIP3 = IIP3 + G</small><b>${f(I + G, 1)} dBm</b></div></div><p class="gwr">Baja la potencia de entrada 1 dB: el tono baja 1 dB, el IM3 baja 3 dB y el URR mejora 2 dB.${P > I - 10 ? ' <b class="red">Cuidado:</b> estás cerca del punto de intercepción; el amplificador ya comprime y las fórmulas (rectas) dejan de valer.' : ''}</p>`;
+}
+function gwTubR(g) {
+  const NF = g('nf'), I = g('iip'), K = g('k'), N = -174 + NF + 73, r = gTubSvg(N, I, K), evm = 100 * 10 ** (r.min / 20);
+  const fits = [['QPSK', 17.5], ['16-QAM', 12.5], ['64-QAM', 8], ['256-QAM', 3.5], ['1024-QAM', 1.78]].filter(x => evm <= x[1]).map(x => x[0]);
+  return `<div class="gfsc">${r.svg}</div><div class="gwout"><div><small>ruido N en 20 MHz</small><b>${f(N, 1)} dBm</b></div><div><small>nivel óptimo</small><b>${f(r.Po, 1)} dBm</b></div><div><small>EVM mínima</small><b>${f(evm, 2)} %</b></div><div><small>MER máxima</small><b>${f(-r.min, 1)} dB</b></div></div><p class="gwr">En el mejor punto admite: <b class="${fits.length ? 'ok' : 'red'}">${fits.length ? fits.join(', ') : 'ninguna modulación de la tabla'}</b>. Sube el IIP3 o baja la NF y mira cómo se ensancha la bañera; sube el suelo K y verás que ya no importa lo bueno que sea lo demás.</p>`;
+}
+function gwEvmR(g) {
+  const snr = g('snr'), ph = g('ph'), irr = g('irr'), sdr = g('sdr');
+  const t = [['ruido térmico (1/SNR)', 10 ** (-snr / 10), 'mute'], ['ruido de fase (σφ²)', (ph * Math.PI / 180) ** 2, 'amber'], ['desequilibrio I/Q (1/IRR)', 10 ** (-irr / 10), 'acc'], ['distorsión (1/SDR)', 10 ** (-sdr / 10), 'red']];
+  const tot = t.reduce((a, x) => a + x[1], 0), evm = 100 * Math.sqrt(tot), mer = -10 * Math.log10(tot);
+  const bars = gBars(t.map(x => ({ l: x[0], v: x[1] * 1e4, c: x[2], t: f(x[1] * 1e4, 2) + '·10⁻⁴  (' + f(100 * x[1] / tot, 0) + ' %)' })), { lw: 210, rr: 470, aria: 'presupuesto de EVM' });
+  const fits = [['QPSK', 17.5], ['16-QAM', 12.5], ['64-QAM', 8], ['256-QAM', 3.5], ['1024-QAM', 1.78]].filter(x => evm <= x[1]).map(x => x[0]);
+  return `<div class="gfsc">${bars}</div><div class="gwout"><div><small>EVM² total</small><b>${f(tot * 1e4, 2)}·10⁻⁴</b></div><div><small>EVM total</small><b>${f(evm, 2)} %</b></div><div><small>MER = −10·log EVM²</small><b>${f(mer, 1)} dB</b></div></div><p class="gwr">Admite: <b class="${fits.length ? 'ok' : 'red'}">${fits.length ? fits.join(', ') : 'ninguna modulación de la tabla'}</b>. Fíjate en que mejorar un término que ya es pequeño casi no cambia el total: hay que atacar la barra más larga.</p>`;
+}
+Object.assign(GW, {
+  friis: el => { const g = n => +el.querySelector(`[name=${n}]`).value; el.querySelectorAll('output').forEach(o => { o.textContent = f(g(o.dataset.o), 1) + ' dB'; }); el.querySelector('.gwres').innerHTML = gwFriisR(g); },
+  ip: el => { const g = n => +el.querySelector(`[name=${n}]`).value; el.querySelectorAll('output').forEach(o => { o.textContent = f(g(o.dataset.o), 0) + (o.dataset.o === 'g' ? ' dB' : ' dBm'); }); el.querySelector('.gwres').innerHTML = gwIPR(g); },
+  tub: el => { const g = n => +el.querySelector(`[name=${n}]`).value; el.querySelectorAll('output').forEach(o => { o.textContent = f(g(o.dataset.o), o.dataset.o === 'nf' ? 1 : 0) + (o.dataset.o === 'iip' ? ' dBm' : ' dB'); }); el.querySelector('.gwres').innerHTML = gwTubR(g); },
+  evmb: el => { const g = n => +el.querySelector(`[name=${n}]`).value; el.querySelectorAll('output').forEach(o => { o.textContent = f(g(o.dataset.o), o.dataset.o === 'ph' ? 1 : 0) + (o.dataset.o === 'ph' ? '° rms' : ' dB'); }); el.querySelector('.gwres').innerHTML = gwEvmR(g); }
+});
+const gRange = (name, label, min, max, step, val) => `<label>${label} <input name="${name}" type="range" min="${min}" max="${max}" step="${step}" value="${val}"><output data-o="${name}"></output></label>`;
+const gWidget = (kind, inputs, intro) => `${intro ? `<p>${intro}</p>` : ''}<div class="gw" data-gw="${kind}" data-noglos><div class="gwin">${inputs}</div><div class="gwres"></div></div>`;
+// Tabla sencilla
+const gTable = (head, rows) => `<div class="gtbl"><table><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`;
+
+// =====================================================================
+// Contenido de las sesiones 5 a 16 (índices 4 a 15 de GUIA)
+// =====================================================================
+const gNoiseWave = (() => { let s = 7, p = ''; for (let i = 0; i <= 120; i++) { s = (s * 16807) % 2147483647; const v = (s / 2147483647 - .5) * 2; p += (i ? 'L' : 'M') + (200 + i * 1.6).toFixed(1) + ' ' + (80 + v * 26 * (0.6 + 0.4 * Math.sin(i * 1.7))).toFixed(1); } return p; })();
+GBASE.push(
+// ===== Sesión 5: ruido térmico, T_e y NF =====
+{ sg: ['NF', 'SNR', 'LNA', 'dBm', 'RF', 'G/T'],
+  vars: [[R`k`, 'constante de Boltzmann', '1,38·10⁻²³ J/K'], [R`T`, 'temperatura (física o de ruido)', 'K'], [R`T_0`, 'temperatura de referencia', '290 K'], [R`B,\ B_n`, 'ancho de banda; B_n es el equivalente de ruido del filtro', 'Hz'], [R`T_a`, 'temperatura de antena: el ruido que entra por la antena, expresado como temperatura', 'K'], [R`T_e`, 'temperatura equivalente de ruido de un bloque: su ruido propio, referido a su entrada', 'K'], [R`F`, 'factor de ruido (lineal, ≥ 1)', '—'], [R`NF`, 'figura de ruido: NF = 10·log F', 'dB'], [R`L,\ T_f`, 'pérdidas de un pasivo (lineal, ≥ 1) y su temperatura física', '—, K'], [R`G/T`, 'figura de mérito de una estación receptora', 'dB/K']],
+  learn: [
+  gStep(1, 'De dónde sale el ruido', R`<p>Cualquier resistencia (y cualquier cosa con pérdidas: un cable, un filtro, la propia antena) tiene electrones que se mueven al azar por la temperatura. Ese movimiento produce una tensión aleatoria: el <b>ruido térmico</b>. No se puede eliminar; solo se puede no añadir más del necesario.</p>`
+  + gFig(gSvg(640, 160, `<path class="gw acc" d="M40 80H60l6 -14l12 28l12 -28l12 28l12 -28l12 28l6 -14H160"/>` + gTxt(110, 50, 'resistencia a T kelvin', 'gt') + gTxt(110, 120, 'electrones agitados', 'gs') + gArrow(166, 80, 194, 80) + `<path class="gw red" d="${gNoiseWave}"/>` + gTxt(296, 140, 'tensión de ruido (aleatoria)', 'gs') + gArrow(404, 80, 432, 80) + gArrow(450, 130, 620, 130) + gArrow(450, 130, 450, 30) + `<path class="tone red" d="M452 72H612"/>` + gTxt(530, 64, 'densidad kT: plana', 'gt red') + gTxt(530, 100, '«ruido blanco»', 'gs') + gTxt(620, 148, 'f', 'gs', 'end'), 'ruido térmico de una resistencia'), 'El ruido de una resistencia tiene la misma densidad en todas las frecuencias (hasta unos 1000 GHz): por eso se llama blanco.')
+  + R`<p>La potencia que una resistencia a temperatura $T$ puede entregar a una carga adaptada <b>no depende del valor de la resistencia</b>, solo de la temperatura y del ancho de banda que mires:</p><div class="key">$$N=k\,T\,B\qquad kT_0=-174\ \mathrm{dBm/Hz}\ \ (T_0=290\ \mathrm{K})$$</div>`
+  + gEj('Una resistencia de 50 Ω a 290 K, mirada en 1 MHz. ¿Potencia de ruido?', [R`En dB, directamente: $-174+10\log(10^6)=-174+60=-114\,\mathrm{dBm}$.`, R`En vatios: $kTB=1{,}38\cdot10^{-23}\cdot290\cdot10^6=4\cdot10^{-15}\,\mathrm{W}$, que es lo mismo.`, R`Si la resistencia estuviera a 2900 K (10 veces más caliente) serían 10 dB más: $-104\,\mathrm{dBm}$.`], 'Sea de 50 Ω o de 1 MΩ, la potencia disponible es la misma. Lo único que importa es T y B.')),
+  gStep(2, 'El ancho de banda «de ruido» de un filtro', R`<p>Un filtro real no es un rectángulo: tiene faldas por las que también se cuela ruido. Por eso se usa el <b>ancho de banda equivalente de ruido</b> $B_n$: el de un filtro rectangular ideal que dejaría pasar la <b>misma potencia</b> de ruido blanco (misma área).</p>`
+  + gFig(gSvg(640, 170, `<path class="gband hl" d="M200 140V48H440V140Z"/><path class="gband red" style="fill-opacity:.12" d="M60 140C170 138 210 50 320 48C430 50 470 138 580 140Z"/><path class="tone red" d="M60 140C170 138 210 50 320 48C430 50 470 138 580 140"/>` + gArrow(40, 140, 620, 140) + gTxt(320, 70, 'misma área', 'gt hlt') + gTxt(130, 112, 'filtro real |H(f)|²', 'gs red') + gTxt(446, 42, 'rectángulo de ancho Bₙ', 'gs hl', 'start') + `<path class="ln" d="M200 152v8M440 152v8M200 156H440"/>` + gTxt(320, 168, 'Bₙ', 'gt') + gTxt(620, 160, 'f', 'gs', 'end'), 'ancho de banda equivalente de ruido'), '')
+  + R`<div class="key">$$B_n=\frac{1}{|H|^2_{max}}\int_0^\infty|H(f)|^2\,df$$</div><p>Para un filtro de un polo (RC) sale $B_n=\frac{\pi}{2}B_{3dB}\approx1{,}57\,B_{3dB}$: unos 2 dB más de ruido que si usaras el ancho a −3 dB. Cuanto más abrupto es el filtro, más se parecen los dos (Butterworth de orden 3: 1,047).</p>`
+  + gIk(R`En el parcial, salvo que te den la forma del filtro, usa el ancho de banda de FI que dé el enunciado como $B$.`)),
+  gStep(3, 'Un bloque ruidoso = un bloque ideal + una resistencia caliente', R`<p>Un amplificador real añade su propio ruido. Para hacer cuentas, se sustituye por un <b>amplificador ideal (sin ruido)</b> con una resistencia imaginaria a su entrada, a una temperatura $T_e$: la <b>temperatura equivalente de ruido</b>. Cuanto más ruidoso el bloque, más «caliente» esa resistencia.</p>`
+  + gFig(gChain([{ k: 'ant', t: 'antena', s: 'aporta T_a', c: 'acc' }, { k: 'box', t: 'ruido propio', s: 'resistencia a T_e', in: '⊕ T_e', c: 'red' }, { k: 'amp', t: 'bloque ideal', s: 'ganancia G, sin ruido' }, { k: 'box', t: 'salida', s: ['N = G·k(T_a + T_e)·B'], in: 'N' }], 'modelo de un bloque ruidoso', { bw: 120, gap: 34 }), 'El ruido a la salida es el de la antena más el del bloque, los dos multiplicados por la ganancia. Se suman las temperaturas porque son ruidos independientes (se suman potencias).')
+  + R`<div class="key">$$N_{sal}=G\,k\,(T_a+T_e)\,B$$</div><p><b>Ojo con $T_a$</b>: la temperatura de antena no es la temperatura física de la antena, sino el ruido que «ve». Una antena que apunta al cielo despejado ve unos 10–50 K; una que apunta al suelo, unos 290 K; una antena de onda corta (HF) ve muchísimo ruido atmosférico (millones de K).</p>`),
+  gStep(4, 'La figura de ruido: cuánto empeora la SNR', R`<p>El <b>factor de ruido</b> $F$ dice cuántas veces empeora la SNR al pasar por un bloque, <b>cuando la fuente está a $T_0$ = 290 K</b>. En dB se llama <b>figura de ruido</b> (NF). Es la misma información que $T_e$ en otro formato:</p><div class="key">$$F=\frac{SNR_{ent}}{SNR_{sal}}\bigg|_{T_a=T_0}=1+\frac{T_e}{T_0}\qquad T_e=(F-1)\,T_0\qquad NF=10\log F$$</div>`
+  + gFig(gSvg(640, 200, `<path class="grid" d="M60 170H600"/>` + `<rect class="gband acc" x="120" y="40" width="60" height="130" rx="4"/><rect class="gband red" x="190" y="130" width="60" height="40" rx="4"/>` + `<rect class="gband acc" x="390" y="40" width="60" height="130" rx="4"/><rect class="gband red" x="460" y="105" width="60" height="65" rx="4"/>` + gTxt(150, 34, 'señal S', 'gs acc') + gTxt(220, 124, 'ruido N', 'gs red') + gTxt(420, 34, 'señal G·S', 'gs acc') + gTxt(490, 99, 'ruido + el suyo', 'gs red') + `<path class="ln" d="M270 40V130"/>` + gHead(270, 60, 270, 40, '') + gHead(270, 110, 270, 130, '') + gTxt(276, 90, 'SNR entrada', 'gs', 'start') + `<path class="ln" d="M540 40V105"/>` + gHead(540, 60, 540, 40, '') + gHead(540, 85, 540, 105, '') + gTxt(546, 76, 'SNR salida', 'gs', 'start') + gTxt(546, 92, '(NF dB menor)', 'gs red', 'start') + gTxt(185, 192, 'entrada del bloque', 'gt') + gTxt(455, 192, 'salida del bloque', 'gt') + gArrow(290, 150, 370, 150), 'degradación de la SNR por el ruido del bloque'), 'Las barras están dibujadas en dB y referidas a la entrada. El bloque sube el «suelo» de ruido: la SNR baja exactamente NF dB si la fuente está a 290 K.')
+  + R`<p>Tabla para tener a mano (con $T_0$ = 290 K):</p><div class="gtab"><div><b>NF 0,5 dB</b><span>T_e ≈ 35 K</span></div><div><b>NF 1 dB</b><span>T_e ≈ 75 K</span></div><div><b>NF 2 dB</b><span>T_e ≈ 170 K</span></div><div><b>NF 3 dB</b><span>T_e ≈ 290 K</span></div><div><b>NF 6 dB</b><span>T_e ≈ 865 K</span></div><div><b>NF 10 dB</b><span>T_e = 2610 K</span></div></div>`
+  + gIk(R`NF = 3 dB significa que el bloque añade tanto ruido como el que trae una fuente a 290 K: duplica el ruido. Un LNA bueno tiene 0,5–2 dB; un mezclador, 7–10 dB; un analizador de espectros, 20–30 dB.`)),
+  gStep(5, 'Cuidado: si la antena no está a 290 K, trabaja con temperaturas', R`<p>La regla «la SNR empeora NF dB» solo vale si la fuente está a $T_0$. Con cualquier otra $T_a$ hay que usar temperaturas:</p><div class="key">$$SNR_{sal}=\frac{SNR_{ent}}{1+T_e/T_a}$$</div>`
+  + gEj('Un LNA con NF = 2 dB recibe una señal con SNR = 20 dB de una antena que apunta al cielo (T_a = 50 K). ¿Cuánto empeora la SNR?', [R`Pasa la NF a temperatura: $F=10^{0{,}2}=1{,}585\Rightarrow T_e=(1{,}585-1)\cdot290=170\,\mathrm{K}$.`, R`$SNR_{sal}=\frac{100}{1+170/50}=\frac{100}{4{,}4}=22{,}8\Rightarrow13{,}6\,\mathrm{dB}$.`, R`Se pierden 6,4 dB, no 2 dB: con una antena fría el ruido del receptor pesa mucho más.`], 'Al revés, con una antena muy ruidosa (HF, T_a enorme) el ruido del receptor casi no importa.')),
+  gStep(6, 'Pasivos con pérdidas: cables, filtros, atenuadores', R`<p>Un cable o un filtro con pérdidas $L$ hace dos cosas: <b>atenúa</b> la señal y, como tiene resistencia, <b>genera ruido</b> según su temperatura física $T_f$:</p><div class="key">$$G=\frac1L\qquad T_e=(L-1)\,T_f\qquad F=1+(L-1)\frac{T_f}{T_0}\ \xrightarrow{T_f=T_0}\ F=L$$</div><p>A temperatura ambiente la regla es facilísima: <b>un pasivo de 3 dB tiene NF = 3 dB</b>. Si está más caliente (o más frío), usa la fórmula con $T_f$.</p>`
+  + gFig(gChain([{ k: 'ant', t: 'antena', s: 'T_a = 50 K' }, { k: 'lp', t: 'cable 1 dB', s: ['a 290 K', 'atenúa y añade ruido'], c: 'mute' }, { k: 'box', t: 'lo que ve el RX', s: 'T_a′ ≈ 99 K', in: 'RX' }], 'antena con cable', { bw: 140, gap: 46 }), 'Un cable de solo 1 dB entre la antena y el receptor casi duplica la temperatura de antena «vista»: por eso el LNA se pone lo más cerca posible de la antena.')
+  + R`<div class="key">$$T_a'=\frac{T_a}{L}+T_f\Big(1-\frac1L\Big)$$</div>`
+  + gEj('Antena a 50 K, cable de 1 dB a 290 K. ¿Qué temperatura de antena ve el receptor?', [R`$L=10^{0{,}1}=1{,}259$, así que $1/L=0{,}794$.`, R`$T_a'=50\cdot0{,}794+290\cdot(1-0{,}794)=39{,}7+59{,}6=99{,}4\,\mathrm{K}$.`], 'Otro ejemplo de los apuntes: un cable de 15 dB a 580 K (el doble de T₀) tiene F = 1 + (31,6 − 1)·2 = 62,2 → 17,9 dB, no 15 dB.')),
+  gStep(7, 'G/T: la nota de una estación receptora', R`<p>En satélites se resume todo en un número: la ganancia de la antena dividida por la temperatura de ruido del sistema ($T_{sis}=T_a+T_e$). Cuanto mayor, mejor recibe:</p><div class="key">$$\frac GT\,[\mathrm{dB/K}]=G\,[\mathrm{dBi}]-10\log\big(T_a+T_e\big)$$</div>`
+  + gEj('Antena de 40 dBi mirando al cielo (T_a = 50 K) y LNA con T_e = 40 K. ¿G/T?', [R`$T_{sis}=50+40=90\,\mathrm{K}\Rightarrow10\log90=19{,}5\,\mathrm{dB}$.`, R`$G/T=40-19{,}5=20{,}5\,\mathrm{dB/K}$.`], 'Bajar 10 K la T_e del LNA (de 40 a 30) sube el G/T 0,5 dB: lo mismo que una antena un 12 % mayor en ganancia.'))
+  ] },
+// ===== Sesión 6: Friis =====
+{ sg: ['NF', 'LNA', 'FI', 'RF', 'SNR'],
+  vars: [[R`F_i,\ G_i`, 'factor de ruido y ganancia de la etapa i, en lineal', '—'], [R`F_T`, 'factor de ruido total de la cadena', '—'], [R`T_{e,i}`, 'temperatura equivalente de la etapa i', 'K'], [R`T_{eq}`, 'temperatura equivalente de toda la cadena, referida a su entrada', 'K'], [R`L`, 'pérdidas de un pasivo: G = 1/L y, a 290 K, F = L', '—']],
+  learn: [
+  gStep(1, 'La idea: el ruido de cada etapa se divide por la ganancia que tiene delante', R`<p>En una cadena (LNA → mezclador → amplificador de FI) cada etapa añade su ruido. Para compararlos hay que llevarlos todos al mismo sitio: la <b>entrada</b>. El ruido que añade la etapa 2 aparece a su entrada; visto desde la entrada de la cadena, hay que dividirlo por la ganancia de la etapa 1. El de la etapa 3, por $G_1G_2$, y así.</p>`
+  + gFig(gChain([{ k: 'ant', t: 'antena' }, { k: 'amp', t: 'LNA', s: ['G₁ = 15 dB', 'NF₁ = 2 dB'] }, { k: 'mix', t: 'mezclador', s: ['G₂ = −6 dB', 'NF₂ = 8 dB'], ol: 'OL' }, { k: 'amp', t: 'ampl. FI', s: ['G₃ = 30 dB', 'NF₃ = 10 dB'] }, { k: 'box', t: 'demod.', in: 'ADC' }], 'cadena de recepción del ejemplo', { bw: 96, gap: 34 }), 'La cadena del ejemplo de esta sesión.')
+  + R`<div class="key">$$F_T=F_1+\frac{F_2-1}{G_1}+\frac{F_3-1}{G_1G_2}+\dots\qquad T_{eq}=T_{e1}+\frac{T_{e2}}{G_1}+\frac{T_{e3}}{G_1G_2}+\dots$$</div><p>Son la misma fórmula: una con factores de ruido y otra con temperaturas. <b>Todo en lineal</b>: nunca sumes NF en dB.</p>`),
+  gStep(2, 'Un ejemplo con números, paso a paso', R`<p>Primero, <b>la tabla</b>: pasa cada etapa a lineal antes de calcular. Así no te equivocas:</p>`
+  + gTable(['etapa', 'G (dB)', 'G lineal', 'NF (dB)', 'F lineal'], [['LNA', '15', '31,62', '2', '1,585'], ['mezclador', '−6', '0,251', '8', '6,31'], ['ampl. FI', '30', '1000', '10', '10']])
+  + gEj('NF total de la cadena', [R`Etapa 1: $F_1=1{,}585$.`, R`Etapa 2: $\frac{F_2-1}{G_1}=\frac{5{,}31}{31{,}62}=0{,}168$.`, R`Etapa 3: $\frac{F_3-1}{G_1G_2}=\frac{9}{31{,}62\cdot0{,}251}=\frac{9}{7{,}94}=1{,}133$.`, R`Suma: $F_T=1{,}585+0{,}168+1{,}133=2{,}886\Rightarrow NF_T=10\log2{,}886=4{,}6\,\mathrm{dB}$.`, R`En temperatura: $T_{eq}=(2{,}886-1)\cdot290=547\,\mathrm{K}$.`])
+  + gFig(gBars([{ l: 'F₁ · LNA', v: 1.585, c: 'acc' }, { l: '(F₂ − 1)/G₁ · mezclador', v: 0.168, c: 'amber' }, { l: '(F₃ − 1)/(G₁G₂) · ampl. FI', v: 1.133, c: 'red' }], { lw: 230, aria: 'contribuciones al factor de ruido' }), 'Contribución de cada etapa a F_T = 2,89. El amplificador de FI pesa casi tanto como el LNA: el mezclador pasivo se «come» 6 dB de la ganancia del LNA.')
+  + gIk(R`Si el resultado te da una NF total <b>menor</b> que la de la primera etapa, te has equivocado: $F_T\ge F_1$ siempre.`)),
+  gStep(3, 'El orden importa: el LNA va primero', R`<p>Mismos bloques, pero con el mezclador delante del LNA:</p>`
+  + gEj('Cadena mezclador → LNA → ampl. FI', [R`$F_T=6{,}31+\frac{1{,}585-1}{0{,}251}+\frac{9}{0{,}251\cdot31{,}62}=6{,}31+2{,}33+1{,}13=9{,}77$.`, R`$NF_T=9{,}9\,\mathrm{dB}$: 5,3 dB peor que antes.`], 'Lo que va delante del todo entra «entero» en la NF, y si pierde (G < 1) además agranda el ruido de todo lo que viene detrás.')
+  + R`<p>Por eso un receptor siempre empieza por un <b>LNA</b> (poco ruido y bastante ganancia). Su ganancia «esconde» el ruido de lo que va detrás: si $G_1$ es grande, $F_T\approx F_1$.</p>`),
+  gStep(4, 'Un pasivo delante del LNA: su pérdida se suma a la NF', R`<p>Un filtro de RF (preselector) o un cable delante del LNA tiene $F=L$ y $G=1/L$. Aplicando Friis con él como primera etapa:</p><div class="key">$$F_T=L+\frac{F_{resto}-1}{1/L}=L\cdot F_{resto}\quad\Longrightarrow\quad NF_T=L_{dB}+NF_{resto}$$</div>`
+  + gEj('Pones un filtro de 2 dB delante de la cadena anterior (NF = 4,6 dB). ¿Nueva NF?', [R`$NF_T=2+4{,}6=6{,}6\,\mathrm{dB}$. Cada dB de pérdidas delante del LNA es un dB más de NF.`])
+  + gIk(R`Es la regla más útil del tema: <b>delante del LNA, pérdidas = NF</b>. Detrás, su efecto queda dividido por la ganancia del LNA.`)),
+  gStep(5, 'Si los anchos de banda son distintos (doble conversión)', R`<p>Friis supone que todas las etapas ven el mismo ancho de banda. En un receptor de doble conversión, la primera FI es ancha y la segunda estrecha. Regla: <b>el ruido de cada etapa se integra con el ancho de banda más estrecho que queda detrás de ella</b>. Si el filtro más estrecho es el último, todas comparten ese $B$ y vuelve a valer Friis tal cual.</p>`
+  + gFig(gChain([{ k: 'amp', t: 'RF', s: 've B₁' }, { k: 'mix', t: 'mezcl. 1', s: 've B₁', ol: 'OL1' }, { k: 'filt', t: 'FI1', s: 'B₁ = 25 kHz', c: 'ok' }, { k: 'mix', t: 'mezcl. 2', s: 've B₂', ol: 'OL2' }, { k: 'filt', t: 'FI2', s: 'B₂ = 200 kHz', c: 'ok' }, { k: 'box', t: 'demod.', in: '…' }], 'receptor de doble conversión con anchos de banda distintos', { bw: 86, gap: 26 }), 'Aquí el filtro estrecho es el primero (25 kHz). Las etapas que van delante de él solo ven 25 kHz; las que van detrás, 200 kHz. Es el caso de la Entrega 2.')),
+  gStep(6, 'Pruébalo tú: Friis con barras', gWidget('friis', gRange('g1', 'G del LNA', 0, 30, 1, 15) + gRange('n1', 'NF del LNA', 0.5, 6, 0.1, 2) + gRange('g2', 'G del mezclador', -10, 10, 1, -6) + gRange('n2', 'NF del mezclador', 3, 15, 0.5, 8) + gRange('n3', 'NF del ampl. FI', 3, 15, 0.5, 10), 'Mueve la ganancia del LNA y mira cómo cambia el peso de cada etapa. Busca el valor de G₁ a partir del cual subirla ya casi no mejora nada.')
+  + R`<p class="meta">Para cadenas más largas, con IIP y diagrama de niveles, abre el <a href="#lab-chain">laboratorio de la cadena</a>.</p>`)
+  ] },
+// ===== Sesión 7: medir el ruido y la sensibilidad =====
+{ sg: ['ENR', 'DUT', 'NF', 'SNR', 'ADS', 'BPSK', 'FM', 'BER'],
+  vars: [[R`T_H,\ T_C`, 'temperatura de la fuente de ruido encendida (hot) y apagada (cold)', 'K'], [R`ENR`, 'exceso de ruido de la fuente: (T_H − T_C)/T_0', 'dB'], [R`Y`, 'cociente de potencias de ruido a la salida, fuente encendida / apagada', 'dB o lineal'], [R`T_N`, 'temperatura de ruido de lo que se mide', 'K'], [R`S_{min}`, 'sensibilidad: señal mínima a la entrada para la calidad pedida', 'dBm'], [R`SNR_{req}`, 'SNR que necesita el demodulador', 'dB'], [R`P_e`, 'probabilidad de error de bit pedida', '—'], [R`V,\ E`, 'tensión en bornes y FEM correspondientes a S_min', 'V']],
+  learn: [
+  gStep(1, 'Cómo se mide el ruido: el método del factor Y', R`<p>No se puede medir $T_e$ directamente, pero sí aprovechar que <b>el ruido a la salida crece en línea recta con la temperatura de la fuente</b>: $N=Gk(T_{fuente}+T_e)B$. Con dos medidas (fuente «fría» y fuente «caliente») tienes dos puntos de la recta, y donde corta el eje sale $-T_e$.</p>`
+  + gFig(gSvg(640, 230, `<path class="grid" d="M80 190H600"/>` + gArrow(40, 190, 620, 190) + gArrow(140, 210, 140, 20) + `<path class="lvl" d="M60 190L560 40"/><circle class="dot" cx="227" cy="146" r="5"/><circle class="dot red" cx="520" cy="52" r="5"/><circle class="dot" cx="60" cy="190" r="4"/>` + `<path class="ln thin dash" d="M227 190V146H140M520 190V52H140"/>` + gTxt(227, 206, 'T_C', 'gt') + gTxt(520, 206, 'T_H', 'gt red') + gTxt(60, 208, '−T_e', 'gt acc') + gTxt(136, 150, 'N_C', 'gs', 'end') + gTxt(136, 56, 'N_H', 'gs red', 'end') + gTxt(620, 220, 'temperatura de la fuente (K)', 'gs', 'end') + gTxt(146, 28, 'ruido a la salida', 'gs', 'start') + gTxt(380, 70, 'pendiente = k·G·B', 'gs acc', 'start') + gTxt(380, 130, 'Y = N_H / N_C', 'gt', 'start'), 'recta del método del factor Y'), 'Fuente apagada (T_C, normalmente 290 K) y encendida (T_H, miles de K). El cociente Y entre las dos potencias de salida basta para sacar T_e: no hace falta conocer G ni B.')
+  + R`<div class="key">$$ENR=\frac{T_H-T_C}{T_0}\qquad Y=\frac{N_H}{N_C}=\frac{T_H+T_N}{T_C+T_N}\qquad T_N=\frac{T_H-Y\,T_C}{Y-1}\qquad F\xrightarrow{T_C=T_0}\frac{ENR}{Y-1}$$</div>`
+  + gEj('Fuente de ENR = 15,2 dB (T_C = 290 K). Se mide Y = 6 dB. ¿NF del dispositivo?', [R`A lineal: $ENR=10^{1{,}52}=33{,}1$ e $Y=10^{0{,}6}=3{,}98$.`, R`$F=\frac{33{,}1}{3{,}98-1}=\frac{33{,}1}{2{,}98}=11{,}1\Rightarrow NF=10{,}5\,\mathrm{dB}$.`, R`Comprobación: $T_H=290+290\cdot33{,}1=9892\,\mathrm{K}$; $T_e=\frac{9892-3{,}98\cdot290}{2{,}98}\approx2930\,\mathrm{K}=(11{,}1-1)\cdot290$. ✓`], 'Si el dispositivo es mucho más ruidoso que la fuente (NF ≫ ENR), Y se acerca a 1 y la medida pierde precisión.')),
+  gStep(2, 'Quitar el ruido del medidor (corrección de 2.ª etapa)', R`<p>Lo que mides es el dispositivo (<b>DUT</b>) <b>más</b> el preamplificador y el analizador que van detrás. Se mide primero la «segunda etapa» sola ($F_2$) y luego se despeja el DUT con Friis al revés:</p>`
+  + gFig(gChain([{ k: 'box', t: 'fuente de ruido', s: 'ENR ≈ 15 dB', in: 'HP346C', c: 'amber' }, { k: 'amp', t: 'DUT', s: ['lo que quieres medir', 'F_DUT, G_DUT'] }, { k: 'amp', t: 'preamplificador', s: 'ZKL-2R7', c: 'mute' }, { k: 'box', t: 'analizador', s: 'NF muy alta', in: 'SA', c: 'mute' }], 'montaje de medida de ruido', { bw: 112, gap: 36 }), 'Montaje de la Práctica 1 y del laboratorio. El preamplificador y el analizador forman la «segunda etapa».')
+  + R`<div class="key">$$F_{DUT}=F_{sis}-\frac{F_2-1}{G_{DUT}}$$</div>`
+  + gEj('Mides F_sis = 3 dB con un DUT de 20 dB de ganancia; la segunda etapa sola tiene F₂ = 10 dB. ¿NF real del DUT?', [R`$F_{sis}=1{,}995$, $F_2=10$, $G_{DUT}=100$.`, R`$F_{DUT}=1{,}995-\frac{9}{100}=1{,}905\Rightarrow NF_{DUT}=2{,}8\,\mathrm{dB}$.`], 'Con mucha ganancia en el DUT la corrección es pequeña; con poca ganancia (o con pérdidas) es enorme.')),
+  gStep(3, 'La sensibilidad: la señal más débil que se puede recibir', R`<p>El receptor necesita que la señal supere al ruido por una cierta SNR. La <b>sensibilidad</b> es la señal mínima a la entrada que la consigue. Con la antena a 290 K, se monta <b>sumando en dB</b> cuatro trozos:</p>`
+  + gFig(gStack([{ l: 'kT₀ = −174 dBm/Hz', v: -174 }, { l: '+ 10·log B', v: 53, s: 'canal de 200 kHz', c: 'acc' }, { l: '+ NF', v: 8, s: 'ruido del receptor', c: 'red' }, { l: '+ SNR requerida', v: 9, s: 'lo que pide el demodulador', c: 'ok' }], { lo: -180, hi: -90, res: 'S_min = −104 dBm', aria: 'cálculo de la sensibilidad en dB' }), 'Sensibilidad = suelo de ruido térmico + ancho de banda + NF + SNR que necesita el demodulador.')
+  + R`<div class="key">$$S_{min}=SNR_{req}\cdot k\,(T_a+T_e)\,B\qquad S_{min}\,[\mathrm{dBm}]\big|_{T_a=T_0}=-174+10\log B+NF+SNR_{req}$$</div>`
+  + gEj('Receptor con NF = 8 dB, canal de 200 kHz y demodulador que pide SNR = 9 dB. ¿Sensibilidad con la antena a 290 K y a 600 K?', [R`Con $T_a=T_0$: $S_{min}=-174+53+8+9=-104\,\mathrm{dBm}$.`, R`Con $T_a=600\,\mathrm{K}$ hay que usar temperaturas: $T_e=(6{,}31-1)\cdot290=1540\,\mathrm{K}$.`, R`$N=10\log\big(k\,(600+1540)\cdot2\cdot10^5\big)+30=-112{,}3\,\mathrm{dBm}$; $S_{min}=-112{,}3+9=-103{,}3\,\mathrm{dBm}$.`], 'Más ruido de antena, peor sensibilidad (0,7 dB aquí).')),
+  gStep(4, 'De la calidad que pide el enunciado a la SNR', R`<p>El enunciado casi nunca da la SNR directamente: da una calidad (una $P_e$, una SNR de salida en FM…) y tienes que traducirla.</p><div class="gdef"><div><b>Digital (BPSK)</b><span>$P_e=\frac12\,\mathrm{erfc}\sqrt{SNR}$: despeja la SNR. Para $P_e=10^{-6}$ sale $SNR\approx11{,}3$ (10,5 dB).</span></div><div><b>FM</b><span>$SNR_o=3\big(\frac{f_d}{f_m}\big)^2SNR_i$ (o la expresión que dé el enunciado): despeja $SNR_i$.</span></div><div><b>Por EVM (tema 5)</b><span>$SNR_{min}=-20\log EVM_{max}$.</span></div></div>`
+  + gEj('Enlace FM con f_d = 5 kHz y f_m = 3 kHz que necesita SNR de salida de 20 dB. ¿SNR a la entrada del demodulador?', [R`$3\,(5/3)^2=8{,}33\Rightarrow10\log8{,}33=9{,}2\,\mathrm{dB}$ de mejora del demodulador.`, R`$SNR_i=20-9{,}2=10{,}8\,\mathrm{dB}$.`], 'Este es el paso de la Entrega 2.')),
+  gStep(5, 'Sensibilidad en tensión y el límite con G → ∞', R`<p>Si te piden la sensibilidad en voltios, recuerda la sesión 1: $V=\sqrt{S\,R}$ en bornes y $E=2V$ si es FEM.</p>`
+  + gEj('S_min = −104 dBm en 50 Ω. ¿Tensión en bornes y FEM?', [R`$S=10^{-10{,}4}\,\mathrm{mW}=3{,}98\cdot10^{-14}\,\mathrm{W}$.`, R`$V=\sqrt{3{,}98\cdot10^{-14}\cdot50}=1{,}41\,\mu\mathrm{V}$; $E=2{,}82\,\mu\mathrm{V}$.`])
+  + R`<p>Otra pregunta clásica: «¿y si la ganancia de RF fuera infinita?». Por Friis, todo lo que va detrás del primer amplificador desaparece, pero <b>lo que va delante y el propio amplificador no</b>:</p><div class="key">$$S_{min,abs}=SNR_{req}\cdot k\big(T_a+(F_{RF}-1)T_0\big)B$$</div>`
+  + gIk(R`Más ganancia de RF nunca te deja por debajo de $F_{RF}$. Y, como verás en el tema 4, empeora la linealidad.`))
+  ] },
+// ===== Sesión 8: compresión e intermodulación de un bloque =====
+{ sg: ['IIP3', 'OIP3', 'IM3', 'P1dB', 'dBc', 'IIP2', 'IM2', 'ADS'],
+  vars: [[R`a_1,\ a_2,\ a_3`, 'coeficientes del polinomio: ganancia lineal, término cuadrático y cúbico', '—'], [R`G`, 'ganancia en pequeña señal: G = 20·log a₁', 'dB'], [R`P_{1dB}`, 'potencia a la que la ganancia ha caído 1 dB (IP1dB a la entrada, OP1dB a la salida)', 'dBm'], [R`IIP_3,\ OIP_3`, 'punto de intercepción de 3.er orden, a la entrada y a la salida (OIP3 = IIP3 + G)', 'dBm'], [R`P_i,\ P_o`, 'potencia de cada tono a la entrada y a la salida', 'dBm'], [R`P_{IM3}`, 'potencia de cada producto de intermodulación de 3.er orden', 'dBm'], [R`f_1,\ f_2`, 'frecuencias de los dos tonos', 'Hz']],
+  learn: [
+  gStep(1, 'Lineal frente a no lineal', R`<p>Un amplificador ideal solo multiplica: si entra un tono a $f$, sale un tono a $f$, más grande. Uno real se acerca a su límite de alimentación y la salida se «aplasta». Matemáticamente se modela con un polinomio:</p><div class="key">$$y=a_1x+a_2x^2+a_3x^3+\dots$$</div><p>El término $a_1$ es la ganancia de siempre. Los demás <b>crean frecuencias nuevas</b>: con un solo tono a la entrada aparecen armónicos ($2f$, $3f$…).</p>`
+  + gFig(gSpec({ a: 0, b: 4, unit: '× f', ticks: [1, 2, 3], aria: 'armónicos de un amplificador no lineal', top: 40, base: 160,
+      lines: [{ f: 1, h: .9, c: 'acc', l: 'fundamental', s: 'a₁' }, { f: 2, h: .45, c: 'amber', l: '2.º armónico', s: 'por a₂' }, { f: 3, h: .3, c: 'red', l: '3.er armónico', s: 'por a₃' }] }), 'Con un tono a la entrada: el fundamental (lo que queremos) y armónicos lejos de él. Los armónicos se quitan con un filtro: no son el problema.')),
+  gStep(2, 'Con dos tonos aparece el problema: la intermodulación', R`<p>Si entran dos señales cercanas ($f_1$ y $f_2$), además de armónicos salen <b>mezclas</b> entre ellas. Las peligrosas son las de 3.er orden $2f_1-f_2$ y $2f_2-f_1$: caen <b>justo al lado</b> de las señales y ningún filtro las separa.</p>`
+  + gFig(gSpec({ a: 99.5, b: 100.7, unit: 'MHz', ticks: [99.6, 99.8, 100, 100.2, 100.4, 100.6], aria: 'productos de intermodulación de tercer orden', top: 44, base: 170,
+      lines: [{ f: 100, h: .9, c: 'acc', l: 'f₁', s: '100' }, { f: 100.2, h: .9, c: 'acc', l: 'f₂', s: '100,2' }, { f: 99.8, h: .35, c: 'red', l: 'IM3', s: '2f₁ − f₂' }, { f: 100.4, h: .35, c: 'red', l: 'IM3', s: '2f₂ − f₁' }],
+      spans: [{ f1: 99.8, f2: 100, l: '200 kHz', y: 24 }, { f1: 100.2, f2: 100.4, l: '200 kHz', y: 24 }] }), 'Dos tonos a 100 y 100,2 MHz: los IM3 caen a 99,8 y 100,4 MHz, a la misma separación. Si en 99,8 MHz estuviera tu canal, el IM3 te cae encima.')
+  + gTable(['producto', 'frecuencias', 'orden', '¿molesta?'], [['fundamental', 'f₁, f₂', '1', 'es la señal'], ['armónicos', '2f, 3f…', '2, 3…', 'poco: están lejos, se filtran'], ['IM2', 'f₂ − f₁, f₁ + f₂', '2', 'en banda ancha o en conversión directa'], ['<b>IM3 cercanos</b>', '<b>2f₁ − f₂, 2f₂ − f₁</b>', '<b>3</b>', '<b>mucho: caen al lado</b>'], ['IM3 lejanos', '2f₁ + f₂, 2f₂ + f₁', '3', 'poco: se filtran']])
+  + gIk(R`Truco del parcial: si hay interferentes a $\Delta$ y a $2\Delta$ de tu canal, su IM3 $2f_1-f_2$ cae <b>exactamente</b> en tu canal ($2\Delta-2\Delta=0$).`)),
+  gStep(3, 'Compresión: el punto de 1 dB', R`<p>Al subir la entrada, la salida deja de crecer dB a dB: el amplificador <b>comprime</b>. El punto de compresión de 1 dB es donde la salida está 1 dB por debajo de lo que daría un amplificador ideal.</p>`
+  + gFig(gIP({ only1: 1, a: -40, b: 20, c: -20, d: 40, G: 20, IIP: 14.6, step: 10, aria: 'curva de compresión' }), 'Salida frente a entrada, en dBm. Mientras es una recta de pendiente 1, el amplificador es lineal. P1dB marca el final de la zona útil.')
+  + R`<div class="key">$$OP_{1dB}=IP_{1dB}+G-1$$</div>`
+  + gEj('Amplificador de G = 20 dB y OP1dB = 24 dBm. ¿IP1dB?', [R`$IP_{1dB}=OP_{1dB}-G+1=24-20+1=5\,\mathrm{dBm}$.`], 'El −1 es porque en ese punto la ganancia ya no es 20 dB, sino 19.')),
+  gStep(4, 'El punto de intercepción de 3.er orden (IIP3)', R`<p>Dibuja en dB la potencia de salida de un tono y la de su IM3 frente a la entrada. El tono sube <b>1 dB por dB</b>; el IM3 sube <b>3 dB por dB</b> (es un término cúbico). Si prolongas las dos rectas, se cortan: ese punto imaginario es el <b>punto de intercepción</b>. A la entrada se llama IIP3; a la salida, OIP3.</p>`
+  + gFig(gIP({ a: -60, b: 30, c: -100, d: 50, G: 15, IIP: 5, P: -25, aria: 'diagrama de intercepción con URR' }), 'Ejemplo de abajo: G = 15 dB, IIP3 = +5 dBm, tonos de −25 dBm. El amplificador real nunca llega al punto de intercepción (comprime antes): es una forma cómoda de resumir su linealidad con un solo número.')
+  + R`<div class="key">$$OIP_3=IIP_3+G\qquad P_{1dB}\approx IIP_3-9{,}6\ \mathrm{dB}\ \ (\text{modelo cúbico})$$</div>`
+  + gIk(R`Cuanto <b>más alto</b> el IIP3 (en dBm), más lineal es el bloque. Un LNA típico: −10 a 0 dBm; un mezclador pasivo: +10 a +20 dBm.`)),
+  gStep(5, 'Cuánto vale el IM3: dos fórmulas', R`<p>Como las rectas tienen pendientes 1 y 3 y pasan por el mismo punto, la distancia entre el tono y su IM3 crece <b>2 dB por cada dB</b> que te alejas del IIP3:</p><div class="key">$$P_{IM3,o}=3P_o-2\,OIP_3\qquad URR=P_o-P_{IM3,o}=2\,(IIP_3-P_i)$$</div>`
+  + gEj('G = 15 dB, IIP3 = +5 dBm y dos tonos de −25 dBm cada uno. ¿Nivel de los IM3 a la salida y URR?', [R`Tono a la salida: $P_o=-25+15=-10\,\mathrm{dBm}$; $OIP_3=5+15=20\,\mathrm{dBm}$.`, R`$P_{IM3,o}=3(-10)-2\cdot20=-70\,\mathrm{dBm}$.`, R`$URR=2\,(5-(-25))=60\,\mathrm{dB}$: el IM3 está 60 dB por debajo de cada tono (−60 dBc).`], 'Si los tonos bajan 10 dB, los IM3 bajan 30 dB y el URR sube a 80 dB.')),
+  gStep(6, 'Pruébalo tú: intercepción', gWidget('ip', gRange('iip', 'IIP3', -20, 20, 1, 5) + gRange('g', 'G', 0, 30, 1, 15) + gRange('p', 'P de cada tono', -60, 10, 1, -25), 'Mueve la potencia de los tonos y mira cómo cambia la distancia entre las dos rectas.')),
+  gStep(7, 'Armónicos frente a IM3, y el IIP2', R`<p>Con un tono, el 3.er armónico vale $\frac{a_3A^3}{4}$; con dos tonos, cada IM3 vale $\frac{3a_3A^3}{4}$: <b>3 veces más</b> (9,5 dB). Lo verás en la Práctica 2 con ADS:</p><div class="key">$$HD_3\,[\mathrm{dBc}]\approx-\big[2(IIP_3-P)+9{,}5\big]\qquad IM_3\,[\mathrm{dBc}]=-2\,(IIP_3-P)$$</div><p>Lo mismo con el orden 2: el IM2 ($f_2-f_1$) sube 2 dB/dB y define el <b>IIP2</b>. Normalmente cae lejos, salvo en conversión directa, donde cae en banda base (sesión 4).</p>`)
+  ] },
+// ===== Sesión 9: URR e IIP de una cadena =====
+{ sg: ['URR', 'IIP3', 'IIP', 'IM3', 'LNA', 'FI', 'NF', 'OIP3'],
+  vars: [[R`m`, 'orden del espurio (2 para IM2, 3 para IM3…)', '—'], [R`IIP_m`, 'punto de intercepción de orden m a la entrada', 'dBm'], [R`URR`, 'distancia entre la señal y el espurio', 'dB'], [R`P_{smi}`, 'potencia del espurio referida a la entrada', 'dBm'], [R`IIP_T`, 'IIP de toda la cadena', 'dBm o mW'], [R`G_1G_2\cdots`, 'ganancia acumulada antes de cada etapa (lineal)', '—']],
+  learn: [
+  gStep(1, 'URR de cualquier orden', R`<p>Lo de la sesión anterior vale para cualquier orden $m$: el fundamental sube con pendiente 1 y el espurio con pendiente $m$. Si estás $d=IIP-P$ dB por debajo del punto de intercepción, el fundamental está $d$ dB por debajo y el espurio $m\cdot d$:</p><div class="key">$$URR=(m-1)\,(IIP_m-P_i)\qquad P_{smi}=m\,P_i-(m-1)\,IIP_m$$</div>`
+  + gEj('Un amplificador de conversión directa tiene IIP2 = +30 dBm y le llega un bloqueador de −30 dBm. ¿A qué nivel aparece su producto de 2.º orden (referido a la entrada)?', [R`$m=2$: $P_{s2i}=2(-30)-30=-90\,\mathrm{dBm}$.`, R`$URR=(2-1)(30-(-30))=60\,\mathrm{dB}$.`], 'Si la señal útil es de −100 dBm, ese espurio de −90 dBm la tapa: por eso en conversión directa hace falta IIP2 muy alto.')
+  + gIk(R`URR, niveles y SFDR se calculan <b>en dB y dBm</b>. La cascada de IIP (siguiente paso), <b>en lineal</b>.`)),
+  gStep(2, 'IIP de una cadena: el dual de Friis', R`<p>En una cadena, cada etapa genera su propio IM3. El que más molesta es el de la etapa que recibe la señal <b>más fuerte en relación a su IIP</b>, y eso suele ser la <b>última</b>, porque la señal le llega ya amplificada. Por eso cada IIP se divide por la ganancia que tiene <b>delante</b> (se refiere a la entrada):</p><div class="key">$$\frac{1}{IIP_T}=\frac{1}{IIP_1}+\frac{G_1}{IIP_2}+\frac{G_1G_2}{IIP_3}+\dots\quad(\text{en mW, lineal})$$</div><p>Es el caso del peor caso: los IM3 de las etapas se suman en fase (en tensión). Compárala con Friis: allí la ganancia de delante <b>ayuda</b> (divide); aquí <b>perjudica</b> (multiplica).</p>`),
+  gStep(3, 'Ejemplo con números', gTable(['etapa', 'G (dB)', 'G lineal', 'IIP3 (dBm)', 'IIP3 (mW)'], [['LNA', '15', '31,62', '−5', '0,316'], ['mezclador', '−6', '0,251', '+10', '10'], ['ampl. FI', '30', '1000', '+10', '10']])
+  + gEj('IIP3 total de la cadena', [R`LNA: $\frac{1}{0{,}316}=3{,}16\,\mathrm{mW^{-1}}$.`, R`Mezclador: $\frac{G_1}{IIP_2}=\frac{31{,}62}{10}=3{,}16$.`, R`Ampl. FI: $\frac{G_1G_2}{IIP_3}=\frac{31{,}62\cdot0{,}251}{10}=0{,}79$.`, R`Suma: $7{,}12\Rightarrow IIP_T=\frac{1}{7{,}12}=0{,}140\,\mathrm{mW}=-8{,}5\,\mathrm{dBm}$.`])
+  + gFig(gBars([{ l: '1/IIP₁ · LNA', v: 3.16, c: 'acc' }, { l: 'G₁/IIP₂ · mezclador', v: 3.16, c: 'amber' }, { l: 'G₁G₂/IIP₃ · ampl. FI', v: 0.79, c: 'red' }], { lw: 210, aria: 'contribuciones al IIP3 total' }), 'Cuanto más larga la barra, más limita esa etapa. Aquí empatan el LNA y el mezclador: el mezclador es muy lineal (+10 dBm), pero recibe la señal 15 dB más fuerte.')
+  + gIk(R`Atajo: pasa cada IIP a la entrada restándole en dB la ganancia que tiene delante ($IIP_{i}-G_{ant}$). La etapa con el valor <b>más bajo</b> es la que limita, y el total queda por debajo de él.`)),
+  gStep(4, 'El compromiso: ruido frente a linealidad', R`<p>Juntando Friis y la cascada de IIP sale la decisión de diseño más importante del parcial:</p>`
+  + gTable(['si…', 'NF total', 'IIP3 total'], [['subes la ganancia del LNA', '<b class="ok">mejora</b> (esconde el ruido de detrás)', '<b class="red">empeora</b> (las etapas de detrás reciben más señal)'], ['pones un atenuador de L dB delante', '<b class="red">empeora</b> L dB', '<b class="ok">mejora</b> L dB'], ['pones un filtro con pérdidas delante', '<b class="red">empeora</b> (sus pérdidas)', 'mejora sus pérdidas y además quita interferentes'], ['bajas la ganancia con el CAG', 'empeora', 'mejora']])
+  + gEj('Con la cadena anterior subes la ganancia del LNA a 20 dB. ¿Qué pasa?', [R`Ruido: el amplificador de FI pesa menos → la NF baja.`, R`Linealidad: el mezclador y el amplificador de FI reciben 5 dB más de señal → sus términos se multiplican por $10^{0{,}5}=3{,}16$: $1/IIP_T=3{,}16+10+2{,}51=15{,}7$ y el IIP3 total baja de −8,5 a −12 dBm.`], 'Por eso no se pone «toda la ganancia posible» en RF: se pone la justa para que la NF sea buena, y el resto en FI, detrás del filtro de canal.')
+  + R`<p class="meta">Lo puedes ver en vivo en el <a href="#lab-chain">laboratorio de la cadena</a>: mueve la ganancia de la primera etapa y mira la NF y el IIP3 a la vez.</p>`),
+  gStep(5, 'Dónde cae el IM3 de dos interferentes', R`<p>En el parcial los interferentes no están por casualidad: se colocan para que su IM3 caiga en tu canal. Dos interferentes de igual potencia $P_i$ a $\Delta$ y $2\Delta$ generan un IM3 en $2f_1-f_2$, justo donde está tu señal:</p>`
+  + gFig(gSpec({ a: -0.5, b: 2.6, unit: 'canales', ticks: [0, 1, 2], aria: 'intermodulación de dos interferentes dentro del canal', top: 50, base: 170,
+      bands: [{ a: -0.4, b: 0.4, h: .5, c: 'ok' }],
+      lines: [{ f: 0, h: .32, c: 'acc', l: 'útil', s: 'en tu canal', dx: -24 }, { f: 1, h: .9, c: 'amber', l: 'interf. 1', s: 'f₁ = f₀ + Δ' }, { f: 2, h: .9, c: 'amber', l: 'interf. 2', s: 'f₂ = f₀ + 2Δ' }, { f: 0.04, h: .22, c: 'red', l: '', d: 1 }],
+      arcs: [{ f1: 1, f2: 0.04, c: 'red', l: '2f₁ − f₂ = f₀: el IM3 cae encima de tu señal' }] }), '')
+  + R`<div class="key">$$P_{IM3,i}=3P_i-2\,IIP_{3,T}\qquad SIR=P_{\acute util}-P_{IM3,i}$$</div>`
+  + gEj('Con IIP3 total = −8,5 dBm, dos interferentes de −40 dBm a Δ y 2Δ. ¿IM3 referido a la entrada? Si la señal útil es de −90 dBm, ¿SIR?', [R`$P_{IM3,i}=3(-40)-2(-8{,}5)=-120+17=-103\,\mathrm{dBm}$.`, R`$SIR=-90-(-103)=13\,\mathrm{dB}$.`])),
+  gStep(6, 'Lo que viste en las Prácticas 2 y 3', R`<ul class="gobj"><li>Con un atenuador delante, el IIP3 del cabezal sube lo mismo que la atenuación (y la NF empeora otro tanto).</li><li>Si subes la ganancia del amplificador de RF, el IIP3 total baja: la última etapa recibe más señal.</li><li>ADS calcula el IP3 con <code>ip3_out</code> a partir del fundamental y de $2f_1-f_2$; debe salir $OIP_3=P_o+\frac{\Delta}{2}$, con $\Delta$ la distancia en dB entre tono e IM3.</li></ul>`
+  + gEj('En ADS ves cada tono a −5 dBm y los IM3 a −51 dBm a la salida. ¿OIP3?', [R`$\Delta=-5-(-51)=46\,\mathrm{dB}$.`, R`$OIP_3=-5+\frac{46}{2}=18\,\mathrm{dBm}$.`]))
+  ] },
+// ===== Sesión 10: SFDR, filtros y bloqueo =====
+{ sg: ['SFDR', 'IIP3', 'IM3', 'NF', 'CAG', 'AGC', 'LNA', 'FI'],
+  vars: [[R`N_i`, 'potencia de ruido referida a la entrada: −174 + NF + 10·log B', 'dBm'], [R`SFDR`, 'margen dinámico libre de espurios', 'dB'], [R`IIP_{req}`, 'IIP necesario para que el espurio quede justo en el ruido', 'dBm'], [R`\Delta`, 'rechazo del filtro a la frecuencia que interesa', 'dB'], [R`L`, 'pérdidas de inserción del filtro', 'dB'], [R`P_B`, 'potencia del bloqueador', 'dBm'], [R`MD`, 'margen dinámico: potencia máxima sin saturar − sensibilidad', 'dB']],
+  learn: [
+  gStep(1, 'SFDR: el margen entre el ruido y la distorsión', R`<p>Un receptor tiene un <b>suelo</b> (el ruido) y un <b>techo</b> (la distorsión). El SFDR (margen dinámico libre de espurios) mide cuánto cabe entre los dos: la señal más grande que se puede meter <b>con su IM3 todavía por debajo del ruido</b>, comparada con el ruido.</p>`
+  + gFig(gIP({ a: -110, b: 20, c: -110, d: 40, G: 10, IIP: 6, N: -93, sfdr: 1, step: 20, fx: 0.55, fdy: -10, nlab: 'ruido (referido a la entrada + G)', aria: 'margen dinámico libre de espurios' }), 'Problema 3.11: IIP3 = +6 dBm y ruido de −93 dBm. Por debajo, la señal se pierde en el ruido; por encima del punto marcado, el IM3 asoma por encima del ruido.')
+  + R`<div class="key">$$SFDR=\frac{m-1}{m}\,(IIP_m-N_i)\qquad\text{IM3: }SFDR=\tfrac23\,(IIP_3-N_i)\qquad N_i=-174+NF+10\log B$$</div>`
+  + gEj('Problema 3.11: IIP3 = +6 dBm y N_i = −93 dBm. ¿SFDR?', [R`$SFDR=\frac23\,(6-(-93))=\frac23\cdot99=66\,\mathrm{dB}$.`], 'Ruido y espurio tienen que compararse en el mismo punto de la cadena: los dos referidos a la entrada (o los dos a la salida).')),
+  gStep(2, 'Al revés: qué IIP necesito', R`<p>Si te dan los interferentes y te piden que su IM3 no supere el ruido, igualas $P_{IM3,i}=N_i$ y despejas:</p><div class="key">$$3P_i-2\,IIP_3=N_i\ \Longrightarrow\ IIP_{3,req}=\frac{3P_i-N_i}{2}\qquad\Big(\text{orden }m:\ \frac{mP_i-N_i}{m-1}\Big)$$</div>`
+  + gEj('Interferentes de −40 dBm y ruido referido a la entrada de −110 dBm. ¿IIP3 mínimo?', [R`$IIP_3=\frac{3(-40)-(-110)}{2}=\frac{-120+110}{2}=-5\,\mathrm{dBm}$.`], 'Si el enunciado pide «SIR ≥ X dB» en vez de «IM3 bajo el ruido», sustituye N_i por P_útil − X.')),
+  gStep(3, 'Filtros: ¿atenúan el espurio o los interferentes?', R`<p>Un filtro mejora la linealidad, pero cuánto depende de <b>dónde</b> esté respecto al bloque que distorsiona. Primero mira el plan de frecuencias:</p>`
+  + gFig(gChain([{ k: 'box', t: 'caso A', in: 'A', c: 'mute' }, { k: 'amp', t: 'bloque no lineal', s: 'crea el IM3' }, { k: 'filt', t: 'filtro detrás', s: ['atenúa el IM3', 'ya creado'], c: 'hl' }], 'filtro detrás del bloque no lineal', { bw: 120, gap: 40 }) + gChain([{ k: 'box', t: 'caso B', in: 'B', c: 'mute' }, { k: 'filt', t: 'filtro delante', s: ['atenúa los', 'interferentes'], c: 'ok' }, { k: 'amp', t: 'bloque no lineal', s: ['recibe interferentes', 'más débiles'] }], 'filtro delante del bloque no lineal', { bw: 120, gap: 40 }), 'Caso A: el filtro quita parte del espurio (solo vale si el espurio cae fuera de su banda de paso). Caso B: el filtro baja los interferentes antes de que se mezclen; cada dB menos de interferente son 3 dB menos de IM3.')
+  + R`<div class="key">$$\text{A: }IIP'=IIP+\frac{\Delta-L}{m-1}\qquad\text{B: }IIP'=IIP+\frac{m}{m-1}(\Delta-L)+L$$</div>`
+  + gEj('Bloque con IIP3 = −10 dBm. Filtro con Δ = 20 dB de rechazo a la frecuencia que interesa y L = 2 dB de pérdidas. ¿IIP equivalente en cada caso?', [R`A (detrás, atenúa el espurio): $IIP'=-10+\frac{20-2}{2}=-1\,\mathrm{dBm}$.`, R`B (delante, atenúa los interferentes): $IIP'=-10+\frac32(20-2)+2=19\,\mathrm{dBm}$.`], 'El mismo filtro da 20 dB más delante. El caso B es el de «qué selectividad necesita el filtro de FI» (problema 3.12, parcial 2017).')),
+  gStep(4, 'Bloqueo: una señal fuerte «apaga» a la débil', R`<p>Un interferente muy fuerte (un <b>bloqueador</b>) cerca de tu canal no tiene por qué crear IM3 en tu canal para hacer daño: <b>comprime el amplificador</b>, y la señal débil que pasa a la vez sufre esa compresión. Si la etapa comprimida es la que manda en el ruido, pierdes sensibilidad.</p>`
+  + gFig(gSpec({ a: -1, b: 4, unit: 'canales', ticks: [0, 1, 2, 3], aria: 'bloqueador fuerte junto a una señal débil', top: 46, base: 160,
+      lines: [{ f: 0, h: .25, c: 'acc', l: 'útil', s: '−100 dBm' }, { f: 3, h: .95, c: 'red', l: 'bloqueador', s: '−20 dBm' }],
+      spans: [{ f1: 0, f2: 3, l: 'lejos para crear IM3 en el canal, pero satura el LNA', y: 24 }] }), '')
+  + R`<p>Con el modelo cúbico, la ganancia que ve la señal débil en presencia de un bloqueador $P_B$ (potencias en lineal):</p><div class="key">$$\Delta G\,[\mathrm{dB}]=-20\log\Big(1-2\,\frac{P_B}{IIP_3}\Big)$$</div>`
+  + gEj('LNA con IIP3 = −10 dBm y bloqueador de −20 dBm. ¿Cuánta ganancia pierde la señal útil?', [R`$\frac{P_B}{IIP_3}=10^{(-20+10)/10}=0{,}1$.`, R`$\Delta G=-20\log(1-0{,}2)=1{,}9\,\mathrm{dB}$.`], 'Si el LNA domina el ruido del receptor, son unos 1,9 dB de sensibilidad perdidos (problemas 3.6 y 3.9).')),
+  gStep(5, 'Saturación, CAG y margen dinámico', R`<p>El margen dinámico es todo el rango útil a la entrada: desde la sensibilidad hasta la señal más fuerte que no satura ningún bloque. Para cada bloque, su potencia máxima de salida menos la ganancia acumulada hasta él da un límite a la entrada; manda el menor.</p><div class="key">$$P_{in,max}=\min_i\big(P_{max,i}-G_{acum,i}\big)\qquad MD=P_{in,max}-S_{min}$$</div>`
+  + gEj('LNA (G = 15 dB, P_max = 5 dBm) seguido de un amplificador de FI (G = 40 dB acumulados 55 dB, P_max = 15 dBm). Sensibilidad −100 dBm. ¿Margen dinámico?', [R`Límite del LNA: $5-15=-10\,\mathrm{dBm}$.`, R`Límite del ampl. de FI: $15-55=-40\,\mathrm{dBm}$. Manda este.`, R`$MD=-40-(-100)=60\,\mathrm{dB}$.`, R`Con un CAG de 30 dB en FI, su límite pasa a $15-25=-10\,\mathrm{dBm}$ y ahora limita también el LNA: $MD=90\,\mathrm{dB}$.`], 'El CAG solo ayuda hasta que el límite pasa a una etapa que está delante de él.'))
+  ] },
+// ===== Sesión 11: modulaciones, PAPR y EVM =====
+{ sg: ['QPSK', 'QAM', 'OFDM', 'PAPR', 'PMEPR', 'CF', 'EVM', 'MER', 'SNR', 'AM', 'FM', 'BW', 'FSK', 'GMSK', 'PA'],
+  vars: [[R`M`, 'número de símbolos de la constelación (4 en QPSK, 16 en 16-QAM…)', '—'], [R`R_s,\ R_b`, 'tasa de símbolos y tasa binaria: R_b = R_s·log₂M', 'símb/s, bit/s'], [R`\alpha`, 'roll-off del filtro de coseno alzado (0,2–0,35)', '—'], [R`BW`, 'ancho de banda ocupado', 'Hz'], [R`CF,\ PAPR`, 'factor de cresta (pico/eficaz, en amplitud) y relación potencia de pico/media', 'dB'], [R`EVM`, 'error vectorial: tamaño medio del error respecto a la constelación ideal', '%'], [R`MER`, 'la misma información en dB: −20·log EVM', 'dB'], [R`m,\ \beta`, 'índice de modulación de AM y de FM (β = Δf/f_m)', '—']],
+  learn: [
+  gStep(1, 'Bits, símbolos y ancho de banda', R`<p>Una modulación digital agrupa los bits en <b>símbolos</b>: cada símbolo es un punto de la <b>constelación</b> y lleva $\log_2M$ bits. El ancho de banda lo fija la velocidad a la que se mandan símbolos, no bits:</p><div class="key">$$R_b=R_s\log_2M\qquad BW=R_s\,(1+\alpha)\qquad \eta=\frac{R_b}{BW}\ \ [\mathrm{bit/s/Hz}]$$</div>`
+  + gFig(gRow(gConst({ n: 2, sig: 0.1, cap: 'QPSK: 2 bits por símbolo', seed: 3 }), gConst({ n: 4, sig: 0.05, cap: '16-QAM: 4 bits por símbolo', seed: 11 })), 'Cada nube es un símbolo recibido con ruido. Con más puntos caben más bits en el mismo ancho de banda, pero los puntos están más juntos: se toleran errores más pequeños.')
+  + gEj('16-QAM a 1 Msímbolo/s con roll-off 0,25. ¿Tasa binaria, ancho de banda y eficiencia?', [R`$R_b=10^6\cdot\log_216=4\,\mathrm{Mbit/s}$.`, R`$BW=10^6\cdot1{,}25=1{,}25\,\mathrm{MHz}$.`, R`$\eta=4/1{,}25=3{,}2\,\mathrm{bit/s/Hz}$.`])),
+  gStep(2, 'La envolvente y el PAPR: por qué importa al amplificador', R`<p>Hay modulaciones de <b>envolvente constante</b> (FM, FSK, GMSK): la amplitud nunca cambia y el PA puede ir saturado, que es muy eficiente. Y las de <b>envolvente variable</b> (QAM, OFDM): la amplitud tiene picos y el PA tiene que dejar sitio para que no se recorten.</p>`
+  + gFig(gSvg(640, 170, (() => { let a = '', b = ''; for (let i = 0; i <= 260; i++) { const t = i / 260; a += (i ? 'L' : 'M') + (30 + i).toFixed(1) + ' ' + (85 - 40 * Math.sin(2 * Math.PI * 14 * t)).toFixed(1); const env = Math.abs(Math.cos(Math.PI * 2 * t)); b += (i ? 'L' : 'M') + (320 + i).toFixed(1) + ' ' + (85 - 55 * env * Math.sin(2 * Math.PI * 16 * t)).toFixed(1); } return `<path class="gw acc" d="${a}"/><path class="gw red" d="${b}"/><path class="ln thin dash" d="M320 30H584M320 46H584"/>` + gTxt(160, 150, 'envolvente constante (FM, GMSK)', 'gt acc') + gTxt(450, 150, 'envolvente variable (QAM, OFDM)', 'gt red') + gTxt(588, 34, 'pico', 'gs', 'start') + gTxt(588, 50, 'eficaz', 'gs', 'start'); })(), 'envolvente constante frente a variable'), 'La distancia entre el pico y el valor eficaz es el factor de cresta. Cuanto mayor, más hay que alejar al PA de su saturación (back-off).')
+  + R`<div class="key">$$CF=\frac{|x|_{max}}{x_{rms}}\qquad PAPR=CF^2\ \ (\text{iguales en dB})\qquad PAPR_{RF}=PMEPR+3{,}01\ \mathrm{dB}$$</div>`
+  + gTable(['modulación', 'envolvente', 'PMEPR típica', 'EVM máxima'], [['FM, FSK, GMSK', 'constante', '≈ 0 dB', '—'], ['QPSK filtrada', 'variable', '3–4 dB', '17,5 %'], ['16-QAM', 'variable', '5–6 dB', '12,5 %'], ['64-QAM', 'variable', '6–7 dB', '8 %'], ['256-QAM', 'variable', '7–8 dB', '3,5 %'], ['OFDM', 'casi gaussiana', '10–12 dB', 'la de su QAM']])
+  + gIk(R`Una senoide pura tiene CF = √2 (3 dB). Por eso la PAPR de la señal de RF es 3 dB mayor que la PMEPR de su envolvente.`)),
+  gStep(3, 'EVM: cuánto se aleja cada símbolo de donde debería', R`<p>El receptor compara cada símbolo recibido con el punto ideal. La flecha entre los dos es el <b>vector de error</b>. La EVM es su tamaño medio (eficaz) comparado con el tamaño medio de la constelación:</p>`
+  + gFig(gRow(gConst({ n: 4, sig: 0.07, cap: 'EVM ≈ 7 %', seed: 5, ev: [1 / 3, 1 / 3], evd: [0.16, 0.12], pts: 10 })), 'El vector de error (rojo) va del punto ideal (círculo) al símbolo recibido.')
+  + R`<div class="key">$$EVM_{rms}=\sqrt{\frac{\frac1N\sum|e_k|^2}{P_{ref}}}\qquad MER\,[\mathrm{dB}]=-20\log EVM\qquad \text{solo ruido: }EVM=\frac{1}{\sqrt{SNR}}$$</div>`
+  + gEj('Mides EVM = 5,6 %. ¿MER? Si solo hubiera ruido térmico, ¿qué SNR sería?', [R`$MER=-20\log0{,}056=25\,\mathrm{dB}$.`, R`Con solo ruido, $MER=SNR=25\,\mathrm{dB}$. Si hay otros defectos (I/Q, fase…), la SNR real es mayor que la MER.`])),
+  gStep(4, 'De la EVM a la sensibilidad', R`<p>Si el único defecto fuera el ruido, la EVM máxima que admite la modulación fija la SNR mínima, y de ahí sale la sensibilidad como en el tema 3:</p><div class="key">$$SNR_{min}=-20\log EVM_{max}\qquad S_{min}=-174+10\log B+NF+SNR_{min}$$</div>`
+  + gFig(gStack([{ l: 'kT₀ = −174 dBm/Hz', v: -174 }, { l: '+ 10·log B', v: 73, s: 'canal de 20 MHz', c: 'acc' }, { l: '+ NF', v: 6, s: 'receptor', c: 'red' }, { l: '+ SNR mín.', v: 21.9, s: '64-QAM: EVM 8 %', c: 'ok' }], { lo: -180, hi: -60, res: 'S_min ≈ −73 dBm', aria: 'sensibilidad a partir de la EVM' }), '')
+  + gEj('64-QAM (EVM máx. 8 %) en un canal de 20 MHz con NF = 6 dB. ¿Sensibilidad?', [R`$SNR_{min}=-20\log0{,}08=21{,}9\,\mathrm{dB}$.`, R`$S_{min}=-174+73+6+21{,}9=-73{,}1\,\mathrm{dBm}$.`], 'Cuantos más bits por símbolo, más SNR hace falta y peor es la sensibilidad.')),
+  gStep(5, 'AM y FM: ancho de banda y potencia', R`<p>Las analógicas aparecen en cuestiones cortas:</p><div class="gdef"><div><b>AM</b><span>Portadora más dos bandas laterales iguales: $BW=2f_m$. Con índice $m$, las bandas llevan $\frac{m^2/2}{1+m^2/2}$ de la potencia: con $m=1$, solo un 33 %.</span></div><div><b>FM</b><span>Envolvente constante. Ancho de banda por la regla de Carson: $BW\approx2(\Delta f+f_m)$, con $\beta=\Delta f/f_m$.</span></div></div>`
+  + gEj('FM de radiodifusión: desviación de 75 kHz y audio hasta 15 kHz. ¿Ancho de banda?', [R`$\beta=75/15=5$.`, R`$BW\approx2\,(75+15)=180\,\mathrm{kHz}$ (los canales están a 200 kHz).`]))
+  ] },
+// ===== Sesión 12: presupuesto de EVM, I/Q y ruido de fase =====
+{ sg: ['EVM', 'MER', 'SNR', 'IRR', 'I/Q', 'OL', 'SDR', 'GSM', 'FI', 'OFDM', 'QAM'],
+  vars: [[R`EVM_i`, 'contribución de cada defecto a la EVM', '%'], [R`\sigma_\phi`, 'error de fase eficaz (rms) del oscilador', 'rad o °'], [R`IRR`, 'rechazo de imagen (o de la banda conjugada) del I/Q', 'dB'], [R`g,\ \varphi`, 'desequilibrio de amplitud (lineal) y de fase entre ramas I y Q', '—, rad'], [R`\mathcal L(f)`, 'densidad de ruido de fase a una distancia f de la portadora', 'dBc/Hz'], [R`f_1,\ f_2`, 'límites de integración: lo que no sigue el receptor y el ancho del canal', 'Hz'], [R`P_{rm}`, 'potencia que la mezcla recíproca mete en el canal', 'dBm']],
+  learn: [
+  gStep(1, 'Los defectos se suman en EVM², como potencias', R`<p>Cada imperfección (ruido térmico, ruido de fase, desequilibrio I/Q, distorsión…) añade su propio error, y como son independientes se suman sus <b>potencias</b>, es decir, las EVM <b>al cuadrado</b>. Es igual que sumar inversos de SNR:</p><div class="key">$$EVM_{tot}^2=\sum_iEVM_i^2\qquad\Longleftrightarrow\qquad\frac{1}{SINR_{tot}}=\sum_i\frac{1}{SINR_i}$$</div>`
+  + gTable(['defecto', 'su EVM²', 'cómo cambia con el nivel P de la señal'], [['ruido térmico', '1/SNR = N/P', 'baja 1 dB por dB'], ['ruido de fase', 'σφ² (rad²)', 'constante'], ['desequilibrio I/Q', '1/IRR', 'constante'], ['fuga del OL', 'P_OL/P (dBc)', 'constante'], ['distorsión de 3.er orden', '1/SDR ≈ 4/3·(P/IP3)²', 'sube 2 dB por dB']])
+  + gEj('Receptor con SNR = 30 dB, ruido de fase de 1° rms, IRR = 35 dB y SDR = 33 dB. ¿EVM total y MER?', [R`Ruido: $10^{-3}$. Fase: $(1°\cdot\pi/180)^2=0{,}01745^2=3{,}05\cdot10^{-4}$.`, R`I/Q: $10^{-3{,}5}=3{,}16\cdot10^{-4}$. Distorsión: $10^{-3{,}3}=5{,}01\cdot10^{-4}$.`, R`Suma: $2{,}12\cdot10^{-3}\Rightarrow EVM=\sqrt{2{,}12\cdot10^{-3}}=4{,}6\,\%$.`, R`$MER=-10\log(2{,}12\cdot10^{-3})=26{,}7\,\mathrm{dB}$: 3,3 dB peor que la SNR sola.`], 'Truco: el término mayor marca el orden de magnitud. Si es 10 veces mayor que los demás, la EVM total casi coincide con él.')),
+  gStep(2, 'Pruébalo tú: presupuesto de EVM', gWidget('evmb', gRange('snr', 'SNR', 10, 45, 1, 30) + gRange('ph', 'ruido de fase', 0, 5, 0.1, 1) + gRange('irr', 'IRR', 15, 50, 1, 35) + gRange('sdr', 'SDR', 15, 50, 1, 33), 'Cada barra es la contribución de un defecto. Intenta llegar a 256-QAM (EVM ≤ 3,5 %) cambiando lo mínimo.')),
+  gStep(3, 'Desequilibrio I/Q: la constelación se deforma', R`<p>Un demodulador I/Q usa dos ramas a 90°. Si sus ganancias no son iguales (error de amplitud) o el desfase no es exactamente 90° (error de fase), la constelación se deforma y aparece una copia «espejo» de la señal: es la misma imagen de la sesión 4.</p>`
+  + gFig(gRow(gConst({ n: 4, sig: 0.02, cap: 'error de amplitud: se estira', seed: 9, tr: (x, y) => [1.14 * x, 0.88 * y], c: 'red', pts: 6 }), gConst({ n: 4, sig: 0.02, cap: 'error de fase: paralelogramo', seed: 13, tr: (x, y) => [x + 0.22 * y, y], c: 'red', pts: 6 })), 'Los círculos son los puntos ideales; los puntos rojos, lo recibido.')
+  + R`<div class="key">$$IRR=\frac{1+2g\cos\varphi+g^2}{1-2g\cos\varphi+g^2}\approx\frac{4}{\varepsilon^2+\varphi^2}\qquad EVM_{IQ}\approx\frac{1}{\sqrt{IRR}}$$</div>`
+  + gEj('Desequilibrio de 0,5 dB y 3°. ¿IRR y EVM?', [R`$g=10^{0{,}5/20}=1{,}059$; $\cos3°=0{,}9986$.`, R`$IRR=\frac{1+2\cdot1{,}059\cdot0{,}9986+1{,}122}{1-2\cdot1{,}059\cdot0{,}9986+1{,}122}=\frac{4{,}238}{0{,}00641}\approx661\Rightarrow28{,}2\,\mathrm{dB}$.`, R`$EVM\approx1/\sqrt{661}=3{,}9\,\%$: no vale para 256-QAM (3,5 %).`], 'Ojo: en la aproximación 4/(ε² + φ²) la fase va en radianes.')
+  + R`<p class="meta">Puedes volver a usar el simulador de IRR frente al error de fase de la <a href="#guia-4">sesión 4</a>.</p>`),
+  gStep(4, 'Ruido de fase: el oscilador «tiembla»', R`<p>Un oscilador real no es una raya perfecta: tiene unas faldas a los lados. Esas faldas son <b>ruido de fase</b>, y se describen con $\mathcal L(f)$, en dBc/Hz a una distancia $f$ de la portadora. Lo que importa a la EVM es el área de esas faldas en la banda que el receptor <b>no puede seguir</b>:</p>`
+  + gFig(gPNmask({ L0: -85, fc: 5, fcl: '100 kHz', a: 3.5, b: 7 }), 'Ejemplo: −85 dBc/Hz plano hasta 100 kHz y después −20 dB/década hasta 10 MHz. El área naranja (en lineal, por 2) es σφ².')
+  + R`<div class="key">$$\sigma_\phi^2=2\int_{f_1}^{f_2}\mathcal L(f)\,df\qquad EVM_\phi\approx\sigma_\phi\ [\mathrm{rad}]$$</div><p>Se integra <b>en lineal y por tramos</b>: un tramo plano vale $\mathcal L\cdot\Delta f$; uno que cae a −20 dB/década desde $f_0$ vale $\mathcal L_0f_0^2\big(\frac1{f_0}-\frac1{f_1}\big)$.</p>`
+  + gEj('Con la máscara del dibujo (integrando hasta 10 MHz), ¿σφ y EVM?', [R`Tramo plano: $10^{-8{,}5}\cdot10^5=3{,}16\cdot10^{-4}$.`, R`Tramo inclinado: $10^{-8{,}5}\cdot(10^5)^2\cdot\big(10^{-5}-10^{-7}\big)=3{,}13\cdot10^{-4}$.`, R`$\sigma_\phi^2=2\,(3{,}16+3{,}13)\cdot10^{-4}=1{,}26\cdot10^{-3}\Rightarrow\sigma_\phi=0{,}0355\,\mathrm{rad}=2{,}0°$.`, R`$EVM\approx3{,}5\,\%$.`], 'Si multiplicas la frecuencia del oscilador por N, su ruido de fase sube 20·log N dB.')),
+  gStep(5, 'Mezcla recíproca: las faldas del OL traen un bloqueador', R`<p>Si cerca de tu canal hay un <b>bloqueador</b> fuerte, el mezclador lo multiplica por las <b>faldas</b> del OL. La parte de la falda que está a la distancia justa baja el bloqueador <b>a tu FI</b>, encima de tu señal. Ningún filtro de FI lo quita: ya está dentro.</p>`
+  + gFig(gSvg(640, 190, `<path class="gband amber" d="M210 150C250 148 280 120 300 40C320 120 350 148 390 150Z"/><path class="tone amber" d="M300 150V40"/>` + gTxt(300, 32, 'OL con faldas', 'gt amber') + `<path class="tone acc" d="M440 150V110"/><path class="tone red" d="M530 150V50"/>` + gTxt(440, 100, 'útil', 'gt acc') + gTxt(530, 42, 'bloqueador', 'gt red') + `<path class="ln thin dash" d="M300 160H530M300 156v8M530 156v8"/>` + gTxt(415, 176, 'Δf', 'gs') + `<path class="ln thin dash" d="M210 120H300"/>` + gTxt(206, 116, 'falda a Δf del OL: ℒ(Δf)', 'gs', 'end') + gArrow(30, 150, 630, 150) + gTxt(630, 170, 'f', 'gs', 'end'), 'mezcla recíproca'), 'El bloqueador «mezclado» con la falda del OL que está a Δf cae a la misma FI que la señal útil.')
+  + R`<div class="key">$$P_{rm}=P_{bloq}+\mathcal L(\Delta f)+10\log B\qquad\Delta S=10\log\Big(1+\frac{P_{rm}}{N}\Big)$$</div>`
+  + gEj('GSM: bloqueador de −23 dBm a 3 MHz, ruido del receptor en el canal N = −111 dBm, B = 200 kHz. ¿Qué ℒ(3 MHz) hace falta para que la mezcla recíproca no supere al ruido?', [R`$P_{rm}\le N\Rightarrow-23+\mathcal L+53\le-111$.`, R`$\mathcal L\le-111+23-53=-141\,\mathrm{dBc/Hz}$.`], 'Un oscilador tan limpio a 3 MHz es una de las especificaciones más duras de un receptor GSM.'))
+  ] },
+// ===== Sesión 13: canal adyacente, no linealidad con OFDM y bañera =====
+{ sg: ['ACLR', 'ACS', 'ACIR', 'ACPR', 'SINR', 'SDR', 'EVM', 'OFDM', 'PA', 'FDD', 'LNA', 'LTE', 'CAG', 'AGC', 'DPD', 'CFR', 'NF'],
+  vars: [[R`ACLR`, 'cuánto por debajo de su potencia emite un TX en el canal de al lado', 'dB'], [R`ACS`, 'cuánto atenúa nuestro RX una señal del canal de al lado', 'dB'], [R`ACIR`, 'combinación de los dos: 1/ACIR = 1/ACLR + 1/ACS (lineal)', 'dB'], [R`P_{adj}`, 'potencia del canal adyacente a la entrada', 'dBm'], [R`SDR`, 'relación señal/distorsión propia del PA', 'dB'], [R`\eta`, 'rendimiento del PA (potencia útil / potencia de continua)', '%'], [R`N_{TX}`, 'ruido del transmisor que llega al receptor (FDD)', 'dBm/Hz'], [R`K`, 'suelo fijo de EVM² (fase, I/Q, fuga)', 'dB']],
+  learn: [
+  gStep(1, 'Canal adyacente: culpa del TX vecino y de nuestro RX', R`<p>Una señal fuerte en el canal de al lado molesta por dos caminos. Su transmisor «salpica» dentro de nuestro canal (<b>ACLR</b>, defecto suyo) y nuestro filtro no es perfecto y deja pasar algo de su canal (<b>ACS</b>, defecto nuestro). El efecto conjunto es el <b>ACIR</b>:</p>`
+  + gFig(gSvg(640, 214, `<path class="gband acc" d="M120 170V70Q123 62 134 62H266Q277 62 280 70V170Z" style="fill-opacity:.3"/><path class="gband red" d="M342 170V30Q345 22 356 22H504Q515 22 518 30V170Z" style="fill-opacity:.25"/><path class="gband amber" d="M342 120C300 140 240 150 100 158V170H342Z"/>` + `<path class="tone ok dash" d="M80 172C100 172 110 40 130 40H270C290 40 300 120 330 140C360 152 420 158 520 162"/>` + gTxt(200, 90, 'nuestro canal', 'gt acc') + gTxt(430, 50, 'canal adyacente', 'gt red') + gArrow(20, 170, 630, 170) + gTxt(630, 190, 'f', 'gs', 'end') + `<rect class="gband amber" x="60" y="194" width="14" height="10" rx="2"/><path class="tone ok dash" d="M330 199H352"/>` + gTxt(80, 203, 'fuga del TX vecino en nuestro canal (ACLR)', 'gs', 'start') + gTxt(358, 203, 'filtro de nuestro RX: no llega a cero (ACS)', 'gs', 'start'), 'ACLR y ACS'), 'Naranja: lo que el transmisor vecino emite dentro de nuestro canal (no se puede filtrar). Verde: la respuesta de nuestro filtro de canal, que no cae a cero en el canal vecino.')
+  + R`<div class="key">$$\frac{1}{ACIR}=\frac{1}{ACLR}+\frac{1}{ACS}\qquad I=P_{adj}-ACIR\ \ [\mathrm{dB}]\qquad SINR=\frac{S}{N+I}$$</div>`
+  + gEj('LTE: ACLR del móvil vecino 45 dB, ACS de nuestro receptor 33 dB. Señal útil −70 dBm, ruido −100 dBm, canal adyacente −50 dBm. ¿SINR?', [R`$\frac1{ACIR}=10^{-4{,}5}+10^{-3{,}3}=5{,}33\cdot10^{-4}\Rightarrow ACIR=32{,}7\,\mathrm{dB}$ (manda el peor, el ACS).`, R`$I=-50-32{,}7=-82{,}7\,\mathrm{dBm}$: 17 dB por encima del ruido.`, R`$N+I=10\log\big(10^{-10}+10^{-8{,}27}\big)=-82{,}6\,\mathrm{dBm}$.`, R`$SINR=-70-(-82{,}6)=12{,}6\,\mathrm{dB}$.`], 'Mejorar el bueno (el ACLR) apenas cambia nada: hay que mejorar el peor.')),
+  gStep(2, 'Un PA no lineal con OFDM: ACPR y SDR', R`<p>Con dos tonos la distorsión eran rayas (IM3). Con una señal OFDM, que parece ruido, la distorsión también parece ruido: una parte cae <b>dentro</b> del canal (empeora la EVM) y otra <b>a los lados</b> (empeora el ACPR, el «recrecimiento espectral»).</p>`
+  + gFig(gSvg(640, 180, `<path class="gband red" d="M60 150C120 148 150 120 200 110H440C490 120 520 148 580 150Z"/><path class="gband acc" d="M220 150V48Q223 40 234 40H406Q417 40 420 48V150Z" style="fill-opacity:.3"/>` + gTxt(320, 70, 'señal OFDM', 'gt acc') + gTxt(320, 132, '2/3 de la distorsión: dentro (SDR)', 'gs red') + gTxt(130, 104, '1/6: canal izq. (ACPR)', 'gs red') + gTxt(510, 104, '1/6: canal dcho.', 'gs red') + gArrow(30, 150, 630, 150) + gTxt(630, 170, 'f', 'gs', 'end'), 'recrecimiento espectral de un PA con OFDM'), 'La distorsión de 3.er orden de una señal de ancho B ocupa 3B: 2/3 de su potencia cae en el canal y 1/6 en cada adyacente.')
+  + R`<div class="key">$$ACPR\approx2\,(OIP_3-P_{out})-4{,}8\ \mathrm{dB}\qquad SDR\approx2\,(OIP_3-P_{out})-1{,}2\ \mathrm{dB}\qquad EVM^2=\frac{1}{SDR}$$</div>`
+  + gEj('PA con OIP3 = 40 dBm trabajando a 25 dBm con OFDM. ¿ACPR y EVM por distorsión?', [R`$ACPR\approx2\,(40-25)-4{,}8=25{,}2\,\mathrm{dB}$.`, R`$SDR\approx30-1{,}2=28{,}8\,\mathrm{dB}\Rightarrow EVM=10^{-28{,}8/20}=3{,}6\,\%$.`], 'Cada dB que bajas la potencia de salida (back-off), ACPR y SDR mejoran 2 dB.')),
+  gStep(3, 'El precio del back-off: el rendimiento', R`<p>Bajar la potencia para ganar linealidad tiene un coste: el PA gasta casi lo mismo de la batería y entrega menos. El rendimiento cae así:</p><div class="key">$$\eta_A=50\,\%\cdot\frac{P_{out}}{P_{max}}\qquad\eta_B=78{,}5\,\%\cdot\sqrt{\frac{P_{out}}{P_{max}}}$$</div>`
+  + gFig(gBars([{ l: 'clase A a P máx.', v: 50, c: 'acc', t: '50 %' }, { l: 'clase A, 6 dB de back-off', v: 12.6, c: 'acc', t: '12,6 %' }, { l: 'clase B a P máx.', v: 78.5, c: 'ok', t: '78,5 %' }, { l: 'clase B, 6 dB de back-off', v: 39.3, c: 'ok', t: '39,3 %' }], { lw: 200, max: 90, aria: 'rendimiento con back-off' }), 'Con 6 dB de back-off (P = ¼ de la máxima) el clase A cae a la cuarta parte y el clase B a la mitad. Con OFDM (back-off de 10–17 dB) se usa CFR para bajar los picos y DPD para corregir la distorsión.')),
+  gStep(4, 'FDD: el transmisor molesta a su propio receptor', R`<p>En FDD el móvil transmite y recibe a la vez, en bandas distintas, con un <b>duplexor</b> que los separa. Pero el PA también emite ruido en la banda de recepción, y lo que el duplexor no aísla se suma al ruido del LNA:</p>`
+  + gFig(gChain([{ k: 'amp', t: 'PA', s: '−130 dBm/Hz en banda RX', c: 'red' }, { k: 'box', t: 'duplexor', s: 'aísla 45 dB', in: 'TX | RX', c: 'mute' }, { k: 'amp', t: 'LNA', s: 'NF = 3 dB' }, { k: 'box', t: 'receptor', s: '¿cuánto empeora?', in: 'RX' }], 'ruido del transmisor en FDD', { bw: 120, gap: 36 }), '')
+  + R`<div class="key">$$\Delta S=10\log\Big(1+\frac{N_{TX}}{N_{RX}}\Big)$$</div>`
+  + gEj('Con los datos del dibujo, ¿cuánta sensibilidad se pierde? ¿Qué aislamiento hace falta para perder solo 0,5 dB?', [R`Ruido del TX en el LNA: $-130-45=-175\,\mathrm{dBm/Hz}$. Ruido propio: $-174+3=-171\,\mathrm{dBm/Hz}$.`, R`$\Delta S=10\log\big(1+10^{-0{,}4}\big)=10\log1{,}40=1{,}46\,\mathrm{dB}$.`, R`Para 0,5 dB: $N_{TX}/N_{RX}=10^{0{,}05}-1=0{,}122\ (-9{,}1\,\mathrm{dB})\Rightarrow N_{TX}\le-180{,}1\,\mathrm{dBm/Hz}$ y el aislamiento debe ser de unos 50 dB.`], 'Regla: para perder menos de 0,5 dB, el ruido que llega del TX tiene que estar unos 9 dB por debajo del ruido propio.')),
+  gStep(5, 'La bañera: el nivel óptimo de la señal', R`<p>Junta todo lo del tema en una curva. Si la señal es <b>débil</b>, manda el ruido (EVM alta). Si es <b>fuerte</b>, manda la distorsión (EVM alta otra vez). En medio hay un suelo fijo (ruido de fase, I/Q). La forma es una <b>bañera</b>, y el fondo es el nivel óptimo:</p><div class="key">$$EVM^2=\frac NP+K+\frac43\Big(\frac{P}{IIP_3}\Big)^2\qquad P_{opt}=\frac{N+2\,IIP_3-4{,}3}{3}\ [\mathrm{dBm}]$$</div>`
+  + gEj('Ruido de −90 dBm en el canal e IIP3 = −10 dBm. ¿Nivel óptimo?', [R`$P_{opt}=\frac{-90+2(-10)-4{,}3}{3}=\frac{-114{,}3}{3}=-38{,}1\,\mathrm{dBm}$.`], 'En el óptimo, el término de ruido vale el doble que el de distorsión. El CAG intenta mantener la señal ahí.')
+  + gWidget('tub', gRange('nf', 'NF', 2, 12, 0.5, 6) + gRange('iip', 'IIP3', -30, 10, 1, -10) + gRange('k', 'suelo K', -50, -25, 1, -40), 'Pruébalo: canal de 20 MHz. Cambia la NF, el IIP3 y el suelo fijo.'))
+  ] },
+// ===== Sesión 14: PLL y sintetizadores =====
+{ sg: ['PLL', 'VCO', 'OL', 'SNR', 'FI', 'ppm'],
+  vars: [[R`f_{ref}`, 'frecuencia de la referencia (un cristal muy estable)', 'Hz'], [R`N`, 'factor del divisor del lazo', '—'], [R`\omega_n,\ \zeta`, 'frecuencia natural y amortiguamiento del lazo de 2.º orden', 'rad/s, —'], [R`\Delta f`, 'desviación de frecuencia que el lazo tiene que corregir', 'Hz'], [R`B_L`, 'ancho de banda de ruido del lazo', 'Hz'], [R`B_i,\ SNR_i`, 'ancho de banda y SNR a la entrada del PLL (en FI)', 'Hz, —'], [R`\sigma_\phi`, 'jitter de fase a la salida', 'rad']],
+  learn: [
+  gStep(1, 'Qué hace un PLL', R`<p>Un PLL (lazo de enganche de fase) es un oscilador que <b>copia la fase</b> de otra señal. Compara la fase de la entrada con la de su VCO (oscilador controlado por tensión), filtra la diferencia y con ella corrige el VCO hasta que los dos avanzan juntos. Se usa para recuperar la portadora en un demodulador y para fabricar el OL (sintetizador).</p>`
+  + gFig(gSvg(640, 200, `<circle class="gb acc" cx="150" cy="70" r="22"/><path class="gw acc" d="M138 70h24M150 58v24"/><rect class="gb hl" x="230" y="50" width="100" height="40" rx="8"/><rect class="gb amber" x="400" y="50" width="100" height="40" rx="8"/><rect class="gb mute" x="270" y="130" width="100" height="40" rx="8"/>` + gArrow(40, 70, 126, 70) + gArrow(172, 70, 228, 70) + gArrow(330, 70, 398, 70) + gArrow(500, 70, 610, 70) + `<path class="ln" d="M560 70V150H372"/>` + gHead(400, 150, 372, 150, '') + `<path class="ln" d="M268 150H150V94"/>` + gHead(150, 120, 150, 94, '') + gTxt(150, 40, 'detector de fase', 'gt') + gTxt(280, 75, 'filtro de lazo', 'gs') + gTxt(450, 75, 'VCO', 'gt amber') + gTxt(320, 155, '÷ N', 'gt') + gTxt(60, 62, 'f_ref', 'gs') + gTxt(600, 62, 'f_out = N·f_ref', 'gt', 'end') + gTxt(320, 188, 'divisor: solo en el sintetizador (N = 1 en un recuperador de portadora)', 'gs'), 'diagrama de bloques de un PLL'), '')),
+  gStep(2, 'El sintetizador: multiplicar una referencia limpia', R`<p>Poniendo un divisor ÷N en el lazo, el PLL se engancha cuando $f_{out}/N=f_{ref}$. Cambiando $N$ se cambia de canal: el <b>paso</b> entre canales es $f_{ref}$.</p><div class="key">$$f_{out}=N\,f_{ref}\qquad\text{paso}=f_{ref}\qquad f_n\approx\frac{f_{ref}}{10}$$</div>`
+  + gEj('Sintetizador GSM: referencia de 200 kHz y salida de 900 MHz. ¿N, paso y ancho del lazo?', [R`$N=900\cdot10^6/200\cdot10^3=4500$.`, R`Paso = 200 kHz (un canal GSM).`, R`$f_n\approx20\,\mathrm{kHz}$: el filtro del lazo tiene que quitar los espurios a $f_{ref}$.`], 'Paso fino ⇒ referencia baja ⇒ lazo lento ⇒ cambiar de canal tarda. Por eso existen los sintetizadores con varios lazos o con divisor fraccional.')
+  + gIk(R`Dentro del ancho del lazo, el ruido de fase de la salida es el de la referencia <b>+20·log N</b> (con N = 4500, +73 dB). Fuera, es el del VCO libre.`)),
+  gStep(3, 'Margen de enganche: el lazo tiene que cubrir todas las derivas', R`<p>El PLL solo se engancha si la frecuencia de entrada está suficientemente cerca de la suya. Esa distancia es la suma de derivas de la sesión 2 más la del VCO:</p><div class="key">$$\Delta f=f_0\,(\epsilon_{Tx}+\epsilon_{Rx}+\epsilon_{VCO})+\frac{v}{\lambda}\qquad\Delta\omega_L=2\zeta\omega_n\ge2\pi\Delta f$$</div>`
+  + gEj('Hay que corregir Δf = 8 kHz con un lazo de ζ = 0,707. ¿ω_n mínimo?', [R`$2\zeta\omega_n\ge2\pi\cdot8000=50\,265\,\mathrm{rad/s}$.`, R`$\omega_n\ge\frac{50\,265}{1{,}414}=35\,550\,\mathrm{rad/s}$, es decir, $f_n\ge5{,}7\,\mathrm{kHz}$.`])),
+  gStep(4, 'Ruido y jitter: el lazo filtra', R`<p>El PLL solo deja pasar el ruido que cae dentro de su ancho de banda de ruido $B_L$, mucho más estrecho que la FI. El error de fase que queda (jitter) es:</p><div class="key">$$\sigma_\phi^2=\frac{B_L}{B_i\,SNR_i}$$</div>`
+  + gEj('B_L = 1 kHz, FI de 100 kHz y SNR en FI de 10 dB. ¿Jitter?', [R`$\sigma_\phi^2=\frac{10^3}{10^5\cdot10}=10^{-3}\,\mathrm{rad^2}$.`, R`$\sigma_\phi=0{,}0316\,\mathrm{rad}=1{,}8°$.`], 'El compromiso: un ω_n grande engancha desviaciones grandes, pero deja pasar más ruido. Si el jitter máximo es el dato, despeja SNR_i y de ahí la sensibilidad.')
+  + gIk(R`Este anexo viene de exámenes antiguos (EMYRE). Los apuntes 2022/23 no lo incluyen: confirmad con el profesor si entra.`))
+  ] },
+// ===== Sesión 15: el problema de receptor completo =====
+{ sg: ['RF', 'FI', 'OL', 'LNA', 'NF', 'IIP3', 'IM3', 'SNR', 'SFDR', 'URR', 'CAG'],
+  vars: [[R`G_i,\ F_i,\ IIP_i`, 'ganancia, factor de ruido e IIP3 de cada etapa (en lineal para Friis y la cascada)', '—, —, mW'], [R`T_a`, 'temperatura de antena', 'K'], [R`B`, 'ancho de banda del filtro más estrecho (normalmente el de FI)', 'Hz'], [R`N_i`, 'ruido referido a la entrada', 'dBm'], [R`S_{min}`, 'sensibilidad', 'dBm'], [R`P_i`, 'potencia de cada interferente', 'dBm']],
+  learn: [
+  gStep(1, 'El mapa: seis pasos, siempre en el mismo orden', R`<p>El parcial es un único receptor en cadena con varios apartados encadenados. Si sigues siempre este orden, cada apartado usa lo del anterior y no te pierdes:</p>`
+  + gFig(gChain([{ k: 'box', t: '1 · frecuencias', s: ['OL, imagen,', 'dónde caen los IM3'], in: 'f' }, { k: 'box', t: '2 · tabla', s: ['G, F, IIP', 'en dB y lineal'], in: '▦' }, { k: 'box', t: '3 · ruido', s: ['Friis + T_a', '→ N_i'], in: 'N' }, { k: 'box', t: '4 · calidad', s: ['SNR o P_e', '→ S_min'], in: 'S' }, { k: 'box', t: '5 · linealidad', s: ['IIP total', 'URR, SFDR'], in: 'IIP' }, { k: 'box', t: '6 · filtros', s: ['¿caso A', 'o caso B?'], in: 'Δ' }], 'orden de trabajo del problema del parcial', { bw: 92, gap: 18 }), '')
+  + R`<p>Y al final, las <b>variantes</b> que siempre caen: atenuador delante, cambio de ganancia de una etapa, ganancia de RF infinita.</p>`),
+  gStep(2, 'Paso 1-2: frecuencias y tabla de etapas', R`<p>Receptor de ejemplo (antena a 290 K, FI de 200 kHz de ancho, el demodulador pide SNR = 10 dB). Lo primero es la tabla, con todo pasado a lineal:</p>`
+  + gFig(gChain([{ k: 'ant', t: 'antena', s: 'T_a = 290 K' }, { k: 'filt', t: 'filtro RF', s: 'L = 2 dB', c: 'hl' }, { k: 'amp', t: 'LNA', s: ['15 dB · NF 2', 'IIP3 −5 dBm'] }, { k: 'mix', t: 'mezclador', s: ['−7 dB · NF 7', 'IIP3 +10 dBm'], ol: 'OL' }, { k: 'filt', t: 'filtro FI', s: ['L = 3 dB', 'B = 200 kHz'], c: 'ok' }, { k: 'amp', t: 'ampl. FI', s: ['30 dB · NF 10', 'IIP3 +5 dBm'] }], 'receptor del ejemplo de examen', { bw: 92, gap: 22 }), '')
+  + gTable(['etapa', 'G (dB)', 'G lineal', 'F lineal', 'IIP3 (mW)', 'G acumulada delante'], [['filtro RF', '−2', '0,631', '1,585', '∞', '1'], ['LNA', '15', '31,62', '1,585', '0,316', '0,631'], ['mezclador', '−7', '0,200', '5,01', '10', '19,95'], ['filtro FI', '−3', '0,501', '1,995', '∞', '3,98'], ['ampl. FI', '30', '1000', '10', '3,16', '1,995']])
+  + gIk(R`Pasivos: $F=L$ y $G=1/L$; su IIP es infinito (no distorsionan). La columna «G acumulada delante» sirve a la vez para Friis y para la cascada de IIP.`)),
+  gStep(3, 'Paso 3-4: ruido y sensibilidad', gEj('NF total, ruido referido a la entrada y sensibilidad', [R`$F_T=1{,}585+\frac{0{,}585}{0{,}631}+\frac{4{,}01}{19{,}95}+\frac{0{,}995}{3{,}98}+\frac{9}{1{,}995}$.`, R`$F_T=1{,}585+0{,}927+0{,}201+0{,}250+4{,}511=7{,}47\Rightarrow NF_T=8{,}7\,\mathrm{dB}$.`, R`$N_i=-174+8{,}7+10\log(2\cdot10^5)=-174+8{,}7+53=-112{,}3\,\mathrm{dBm}$.`, R`$S_{min}=-112{,}3+10=-102{,}3\,\mathrm{dBm}$.`])
+  + gFig(gBars([{ l: 'filtro RF', v: 1.585, c: 'mute' }, { l: 'LNA', v: 0.927, c: 'acc' }, { l: 'mezclador', v: 0.201, c: 'amber' }, { l: 'filtro FI', v: 0.25, c: 'mute' }, { l: 'ampl. FI', v: 4.511, c: 'red' }], { lw: 120, aria: 'contribuciones al ruido en el ejemplo de examen' }), 'Sorpresa: manda el amplificador de FI. El mezclador y el filtro de FI pierden 10 dB y el LNA (15 dB) no llega a compensarlo, así que delante del ampl. de FI solo hay ×2 de ganancia.')
+  + gIk(R`Si te piden «mejorar la sensibilidad», mira la barra más larga: aquí, más ganancia en el LNA o un amplificador de FI menos ruidoso. Poner mejor LNA casi no serviría.`)),
+  gStep(4, 'Paso 5: linealidad', gEj('IIP3 total y efecto de dos interferentes de −40 dBm a Δ y 2Δ', [R`Cada etapa: su ganancia acumulada delante dividida por su IIP3 (en mW). LNA: $\frac{0{,}631}{0{,}316}=2{,}00$; mezclador: $\frac{19{,}95}{10}=2{,}00$; ampl. FI: $\frac{1{,}995}{3{,}16}=0{,}63$.`, R`$\frac1{IIP_T}=2{,}00+2{,}00+0{,}63=4{,}62\Rightarrow IIP_T=0{,}216\,\mathrm{mW}=-6{,}6\,\mathrm{dBm}$.`, R`IM3 referido a la entrada: $3(-40)-2(-6{,}6)=-106{,}7\,\mathrm{dBm}$: 5,6 dB <b>por encima</b> del ruido ($-112{,}3\,\mathrm{dBm}$). No cumple.`, R`IIP3 necesario para dejarlo justo en el ruido: $\frac{3(-40)+112{,}3}{2}=-3{,}9\,\mathrm{dBm}$.`, R`SFDR actual: $\frac23\big(-6{,}6-(-112{,}3)\big)=70{,}4\,\mathrm{dB}$.`], 'Error típico: usar G acumulada = 1 para el LNA. El filtro de RF también va delante: pierde 2 dB y eso sube el IIP del LNA referido a la entrada.')),
+  gStep(5, 'Paso 6 y variantes que siempre caen', R`<p>Con lo calculado, las preguntas típicas del final se resuelven en una línea:</p>`
+  + gTable(['te preguntan…', 'cómo se hace', 'en el ejemplo'], [['atenuador de 6 dB delante de todo', 'NF + 6 dB; IIP + 6 dB', 'NF 14,7 dB; IIP3 −0,6 dBm'], ['subir la ganancia del LNA a 20 dB', 'rehacer Friis y la cascada', 'NF 6,1 dB; IIP3 −10,1 dBm'], ['ganancia de RF infinita', 'F_T → F del filtro × F del LNA', 'NF → 4 dB (2 + 2)'], ['qué IIP3 hace falta para que el IM3 quede en el ruido', 'IIP3 = (3P_i − N_i)/2', '−3,9 dBm']])
+  + R`<ul class="gerr"><li>Mezclar dB y lineal: Friis y la cascada de IIP <b>en lineal</b>; URR, SFDR y niveles <b>en dB</b>.</li><li>Usar $F=1+T_e/T_0$ y la NF directamente cuando $T_a\neq290$ K.</li><li>Olvidar que filtros y mezcladores pasivos tienen ganancia menor que 1.</li><li>Integrar el ruido con un ancho de banda equivocado: manda el filtro más estrecho que hay detrás.</li><li>Comparar espurio y ruido en puntos distintos de la cadena.</li><li>FEM frente a tensión en bornes (6 dB).</li></ul>`),
+  gStep(6, 'Gestión del tiempo', R`<div class="gtab"><div><b>5 min</b><span>leer todo y dibujar la cadena</span></div><div><b>10 min</b><span>plan de frecuencias + tabla</span></div><div><b>35 min</b><span>ruido y sensibilidad</span></div><div><b>35 min</b><span>linealidad y filtros</span></div><div><b>20 min</b><span>variantes</span></div><div><b>15 min</b><span>repasar unidades y dB/lineal</span></div></div>`
+  + gIk(R`Si un apartado no sale, sigue con un valor supuesto y dilo por escrito: los apartados siguientes se corrigen con tu valor.`))
+  ] },
+// ===== Sesión 16: repaso final y simulacro =====
+{ sg: ['NF', 'IIP3', 'SFDR', 'EVM', 'URR', 'ACIR'],
+  vars: [],
+  learn: [
+  gStep(1, 'Cómo repasar los últimos días', R`<div class="gdef"><div><b>Día −3</b><span>Simulacro completo de 90 min, cronometrado y sin mirar los pasos. Corrige y apunta los fallos.</span></div><div><b>Día −2</b><span>Repite los tipos de ejercicio que fallaste (los «repasos de bloque» de la guía) y dos tandas del test teórico.</span></div><div><b>Día −1</b><span>Solo el formulario de abajo y tus fallos. Nada de teoría nueva.</span></div></div>`),
+  gStep(2, 'El formulario en una página', R`<p><b>Base</b></p><div class="key">$$P_{dBm}=10\log\tfrac{P}{1\,\mathrm{mW}}\quad kT_0=-174\ \mathrm{dBm/Hz}\quad f_{IM}=f_{RF}\pm2f_{FI}\quad L_{el}=32{,}45+20\log f_{MHz}+20\log d_{km}$$</div><p><b>Ruido</b></p><div class="key">$$F=1+\tfrac{T_e}{T_0}\quad F_T=F_1+\tfrac{F_2-1}{G_1}+\dots\quad T_e^{pas}=(L-1)T_f\quad S_{min}=SNR\cdot k(T_a+T_e)B$$</div><p><b>No linealidad</b></p><div class="key">$$URR=(m-1)(IIP-P)\quad\tfrac1{IIP_T}=\sum\tfrac{G_{ant}}{IIP_i}\quad SFDR=\tfrac23(IIP_3-N_i)\quad OP_{1dB}=IP_{1dB}+G-1$$</div><p><b>Métricas</b></p><div class="key">$$EVM^2=\sum EVM_i^2\quad EVM=\tfrac1{\sqrt{SNR}}\quad\sigma_\phi^2=2\!\int\!\mathcal L\quad\tfrac1{ACIR}=\tfrac1{ACLR}+\tfrac1{ACS}\quad P_{opt}=\tfrac{N+2IIP_3-4{,}3}{3}$$</div>`),
+  gStep(3, 'El día del examen', R`<ul class="gobj"><li>Calculadora en modo grados/radianes correcto (ruido de fase e I/Q van en radianes).</li><li>Escribe la tabla de etapas antes de calcular nada.</li><li>Al lado de cada número, su unidad: dB, dBm, lineal o mW.</li><li>Comprueba el orden de magnitud: una NF total menor que la del LNA, un IIP total mayor que el menor de los referidos, o una sensibilidad por encima de −60 dBm en un receptor normal son señales de error.</li></ul>`)
+  ] }
+);
+
 // ---------- guía de estudio desde cero ----------
 const GFASES = [
   ['Base', 'Las herramientas que se usan en todo el parcial: decibelios, bloques de un radioenlace y el mezclador.'],
@@ -3772,17 +4260,47 @@ function solvedHTML(id) {
   return `<div class="gsolved"><div class="gst">${ex.st}</div><ol>${ex.parts.map((p, i) => `<li><p class="gpq"><b>${String.fromCharCode(97 + i)})</b> ${p.q}</p>${p.steps.map(x => `<p class="gps">${x}</p>`).join('')}<p class="gans">Resultado: <b>${f(p.ans, d(p.ans))}</b> ${p.unit}</p></li>`).join('')}</ol><div class="gdone"><button class="btn" data-gex="${id}">otro con datos nuevos</button><a class="btn mint" href="#ej-${id}" data-train="${id}">ahora hazlo tú →</a></div></div>`;
 }
 const hm = m => m >= 60 ? (Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + (m % 60) + ' min' : '')) : m + ' min';
-function guiaSteps(cur) {
-  return GFASES.map((fz, k) => `<div class="gfase"><h4><span>${k + 1}</span>${fz[0]}</h4>${GUIA.map((s, i) => s.f !== k ? '' : `<a href="#guia-${i + 1}" class="gstep${guiaDone[i] ? ' done' : ''}"${i === cur ? ' aria-current="step"' : ''}><i>${guiaDone[i] ? '✓' : i + 1}</i><b>${esc(s.t)}<small>${s.tema} · ${hm(s.min)}</small></b></a>`).join('')}</div>`).join('');
+const GTEMAS = ['temas 1 y 2', 'tema 3', 'tema 4', 'tema 5 y anexo PLL', 'todo el temario'];
+const gStepTitles = i => GBASE[i] ? GBASE[i].learn.map(h => (h.match(/<h3><span>\d+<\/span>([^<]*)<\/h3>/) || [])[1]).filter(Boolean) : [];
+const blkSes = k => GUIA.map((s, i) => [s, i]).filter(x => x[0].f === k);
+const blkTrain = k => [...new Set(blkSes(k).flatMap(x => x[0].train))].filter(id => E.gens.some(g => g.id === id));
+const blkTemas = k => [...new Set(blkSes(k).map(x => x[0].tema))];
+function guiaSteps(cur, curB) {
+  return GFASES.map((fz, k) => `<div class="gfase"><h4><span>${k + 1}</span>${fz[0]}</h4>${GUIA.map((s, i) => s.f !== k ? '' : `<a href="#guia-${i + 1}" class="gstep${guiaDone[i] ? ' done' : ''}"${i === cur ? ' aria-current="step"' : ''}><i>${guiaDone[i] ? '✓' : i + 1}</i><b>${esc(s.t)}<small>${s.tema} · ${hm(s.min)}</small></b></a>`).join('')}<a href="#guia-bloque-${k + 1}" class="gstep grep"${curB === k ? ' aria-current="step"' : ''}><i>R</i><b>Repaso del bloque<small>ejercicios variados · test</small></b></a></div>`).join('');
+}
+// ---------- práctica interactiva dentro de la guía ----------
+const GPR = {};
+function gPractice(box, ids, k, pick) {
+  const id = pick || ids[Math.floor(Math.random() * ids.length)], ex = E.make(id, seedNew());
+  GPR[k] = { ids, ex };
+  box.innerHTML = exCard(ex, k, false);
+  const card = box.querySelector('.card');
+  card.querySelectorAll('[data-again],[data-next]').forEach(b => b.remove());
+  const foot = card.querySelector('.exfoot');
+  if (foot) foot.insertAdjacentHTML('beforeend', `<button class="btn" data-gpr="${k}" data-same="1">Otro igual con datos nuevos</button>${ids.length > 1 ? `<button class="btn mint" data-gpr="${k}">Otro ejercicio de ${k.startsWith('b') ? 'este bloque' : 'esta sesión'}</button>` : ''}`);
+  bindCard(ex, k, false);
+  box.querySelectorAll('.chip[data-gpk]').forEach(c => c.classList.toggle('on', c.dataset.gpk === id));
+}
+function gQuizHTML(pool, key) {
+  return `<div class="gquiz" data-gqk="${key}">${pool.map((q, i) => `<div class="part" id="${key}q${i}"><div class="pq"><b>${i + 1}.</b> ${q[1]}</div><div class="opts">${q[2].map((o, j) => `<button class="opt" data-gq="${i}" data-o="${j}" data-r="${q[3]}">${o}</button>`).join('')}</div><div class="steps" id="${key}e${i}"><p>${q[4]}</p></div></div>`).join('')}<p class="meta" id="${key}sc" aria-live="polite">Responde y verás la explicación de cada una.</p></div>`;
+}
+const gQuizPool = (temas, n) => { let p = QUIZ.filter(q => temas.includes('Examen') || temas.includes(q[0])); if (!p.length) p = QUIZ; return p.slice().sort(() => Math.random() - 0.5).slice(0, n); };
+function gToc(el) {
+  const toc = el.querySelector('#gToc'); if (!toc) return;
+  let n = 0;
+  const items = [...el.querySelectorAll('.gbody > section.gsec, .gbody .gl')].map(x => { x.id = x.id || 'gt' + (++n); const h = x.querySelector('h2,h3'); const sub = x.classList.contains('gl'); return `<li${sub ? ' class="sub"' : ''}><button data-goto="${x.id}">${esc(h ? h.textContent.replace(/^\d+/, '') : '')}</button></li>`; }).join('');
+  toc.innerHTML = `<details open><summary>En esta página</summary><ol>${items}</ol></details>`;
 }
 function renderGuia(n) {
   const el = $('#guiaArea'), tot = GUIA.reduce((a, s) => a + s.min, 0);
   if (n == null) {
-    band($('#gBand'), 'Guía de estudio · desde cero', 'guía de estudio', `La asignatura entera en ${GUIA.length} sesiones cortas, en el orden en que se entiende mejor. Cada sesión dice qué leer, qué fórmulas memorizar, qué ejercicios hacer y cómo comprobar que lo has entendido.`, '', 11);
+    band($('#gBand'), 'Guía de estudio · desde cero', 'guía de estudio', `La asignatura entera en ${GUIA.length} sesiones y ${GFASES.length} bloques, en el orden en que se entiende mejor. Cada sesión explica el tema desde cero con dibujos y ejemplos, y trae ejercicios para hacer ahí mismo.`, '', 11);
     const nx = guiaNext();
+    const idx = GFASES.map((fz, k) => { const ss = blkSes(k), d = ss.filter(x => guiaDone[x[1]]).length, mins = ss.reduce((a, x) => a + x[0].min, 0);
+      return `<section class="gblk${d === ss.length ? ' done' : ''}"><header><span class="gbn">${k + 1}</span><div><h3>${fz[0]}</h3><p class="meta">${GTEMAS[k]} · ${ss.length} sesiones · ${hm(mins)} · ${d}/${ss.length} hechas</p><p>${fz[1]}</p></div></header><ol class="gses">${ss.map(([s, i]) => { const st = gStepTitles(i); return `<li><a href="#guia-${i + 1}" class="${guiaDone[i] ? 'done' : ''}"><i>${guiaDone[i] ? '✓' : i + 1}</i><span><b>${esc(s.t)}</b><small>${s.tema} · ${hm(s.min)}${s.train.length ? ' · ' + s.train.length + (s.train.length > 1 ? ' tipos de ejercicio' : ' tipo de ejercicio') : ''}</small>${st.length ? `<em>${st.map(esc).join(' · ')}</em>` : ''}</span></a></li>`; }).join('')}<li><a href="#guia-bloque-${k + 1}" class="grep"><i>R</i><span><b>Repaso del bloque ${k + 1}</b><small>ejercicios variados de ${GTEMAS[k]} · test · fórmulas</small></span></a></li></ol></section>`; }).join('');
     el.innerHTML = `<div class="gover"><div class="gprog"><div><b>${GUIA.filter((_, i) => guiaDone[i]).length}<small>/${GUIA.length}</small></b><span>sesiones hechas</span></div><div><b>${Math.round(tot / 60)}<small> h</small></b><span>en total</span></div><div class="gbar"><i style="width:${guiaPct()}%"></i></div><a class="pillb fill" href="#guia-${nx + 1}">${Object.keys(guiaDone).length ? 'seguir' : 'empezar'}: ${esc(GUIA[nx].t)}</a></div>
-<div class="ghow"><div><h3>Cómo usarla</h3><ol><li><b>Lee</b> los apartados enlazados: son cortos y tienen las fórmulas clave marcadas.</li><li><b>Copia a mano</b> las fórmulas de la sesión sin mirar. Si no te salen, vuelve a leer.</li><li><b>Haz los ejercicios</b> enlazados hasta acertar dos seguidos de cada tipo.</li><li><b>Contesta la autocomprobación</b> antes de abrir la respuesta.</li><li><b>Marca la sesión</b> como hecha. Tu avance se guarda en este navegador.</li></ol></div><div><h3>Un plan de dos semanas</h3><p>Una sesión al día de lunes a viernes, y el fin de semana para repasar lo que falle. Si tienes menos tiempo, junta las sesiones de cada bloque: base (1 a 4), ruido (5 a 7), no linealidad (8 a 10), métricas (11 a 14) y examen (15 y 16).</p><p class="meta">El parcial es un problema de receptor en cadena, con calculadora. El ruido (tema 3) y la no linealidad (tema 4) son lo que más pesa; el tema 5 suele entrar como cuestiones y apartados cortos.</p></div></div>
-<div class="gmap">${guiaSteps(-1)}</div>${glosPanel()}</div>`;
+<div class="ghow"><div><h3>Cómo usar cada sesión</h3><ol><li><b>Entiéndelo desde cero:</b> lee los pasos en orden, con los dibujos y los ejemplos.</li><li><b>Memoriza</b> las fórmulas de la sesión y mira qué significa cada letra.</li><li><b>Mira un ejercicio resuelto</b> y luego <b>practica aquí mismo</b>: los datos cambian cada vez.</li><li><b>Test rápido</b> y autocomprobación antes de marcar la sesión como hecha.</li><li>Al acabar cada bloque, haz su <b>repaso</b>: ejercicios mezclados de todo el bloque.</li></ol></div><div><h3>Un plan de dos semanas</h3><p>Una sesión al día de lunes a viernes, y el fin de semana para los repasos de bloque y lo que falle. Si tienes menos tiempo, prioriza los bloques 2 (ruido) y 3 (no linealidad) y el 5 (examen).</p><p class="meta">El parcial es un problema de receptor en cadena, con calculadora. El ruido (tema 3) y la no linealidad (tema 4) son lo que más pesa; el tema 5 suele entrar como cuestiones y apartados cortos.</p></div></div>
+<h2 class="gidxh">Índice de la guía</h2><div class="gidx">${idx}</div>${glosPanel()}</div>`;
     glosify(el);
     if (window.__openGlos) { window.__openGlos = 0; const d = $('#glosario'); d.open = true; setTimeout(() => d.scrollIntoView({ block: 'start' }), 60); }
     return;
@@ -3791,39 +4309,78 @@ function renderGuia(n) {
   band($('#gBand'), `Guía de estudio · sesión ${i + 1} de ${GUIA.length} · bloque ${s.f + 1}: ${fz[0].toLowerCase()} · ${hm(s.min)}`, esc(s.t.toLowerCase()), esc(s.idea), '', 11 + i);
   const B = GBASE[i];
   const apt = id => APTS.find(a => a.id === id);
-  const sec = (k, h, body) => body ? `<section class="gsec"><h2><span>${k}</span>${h}</h2>${body}</section>` : '';
+  const sec = (k, h, body, cls) => body ? `<section class="gsec${cls ? ' ' + cls : ''}"><h2><span>${k}</span>${h}</h2>${body}</section>` : '';
   let k = 0;
   const read = s.read.map(apt).filter(Boolean).map(a => `<a class="glink${seen[a.id] ? ' seen' : ''}" href="#${a.id}"><span>${a.num}</span><b>${esc(a.title)}</b><small>${seen[a.id] ? 'leído ✓' : 'apuntes'}</small></a>`).join('');
-  const prac = s.train.map(id => E.gens.find(g => g.id === id)).filter(Boolean).map(g => { const st = stats[g.id]; return `<a class="glink" href="#ej-${g.id}" data-train="${g.id}"><span>Ej</span><b>${esc(g.title)}</b><small>${st && st.tot ? Math.round(100 * st.ok / st.tot) + ' % de aciertos' : 'sin hacer'}</small></a>`; }).join('') + s.labs.map(l => `<a class="glink lab" href="#lab-${l}"><span>Lab</span><b>${LABS[l].name}</b><small>laboratorio</small></a>`).join('') + (s.extra || []).map(x => `<a class="glink" href="${x[1]}"><span>→</span><b>${x[0]}</b><small>practicar</small></a>`).join('');
-  el.innerHTML = `<div class="gwrap"><aside class="gside" aria-label="Sesiones de la guía"><a class="gback" href="#guia">← toda la guía</a><div class="gbar"><i style="width:${guiaPct()}%"></i></div>${guiaSteps(i)}</aside><article class="gbody">
+  const gens = s.train.map(id => E.gens.find(g => g.id === id)).filter(Boolean);
+  const prac = gens.map(g => { const st = stats[g.id]; return `<a class="glink" href="#ej-${g.id}" data-train="${g.id}"><span>Ej</span><b>${esc(g.title)}</b><small>${st && st.tot ? Math.round(100 * st.ok / st.tot) + ' % de aciertos' : 'sin hacer'}</small></a>`; }).join('') + s.labs.map(l => `<a class="glink lab" href="#lab-${l}"><span>Lab</span><b>${LABS[l].name}</b><small>laboratorio</small></a>`).join('') + (s.extra || []).map(x => `<a class="glink" href="${x[1]}"><span>→</span><b>${x[0]}</b><small>practicar</small></a>`).join('');
+  const prIds = gens.length ? gens.map(g => g.id) : E.gens.map(g => g.id);
+  const lastOfBlk = i === GUIA.length - 1 || GUIA[i + 1].f !== s.f;
+  const nextA = lastOfBlk ? `<a class="nx" href="#guia-bloque-${s.f + 1}"><small>fin del bloque ${s.f + 1} →</small>repaso del bloque: ${esc(fz[0].toLowerCase())}</a>` : `<a class="nx" href="#guia-${i + 2}"><small>sesión ${i + 2} →</small>${esc(GUIA[i + 1].t)}</a>`;
+  el.innerHTML = `<div class="gwrap"><aside class="gside" aria-label="Sesiones de la guía"><a class="gback" href="#guia">← índice de la guía</a><div class="gbar"><i style="width:${guiaPct()}%"></i></div>${guiaSteps(i)}</aside><article class="gbody">
+<nav class="gtoc" id="gToc" aria-label="Contenido de esta sesión" data-noglos></nav>
 <details class="sgses"${s.f === 0 ? ' open' : ''}><summary>Siglas y unidades que aparecen en esta sesión</summary><div class="sggrid" id="gSg" data-noglos></div><p class="meta">Las siglas están subrayadas con puntos en todo el texto: pasa el ratón o tócalas para ver qué significan. <a href="#guia" data-openglos>Ver el glosario completo</a>.</p></details>
+${sec(++k, 'Qué vas a aprender', `<ul class="gobj">${s.obj.map(o => `<li>${o}</li>`).join('')}</ul>`)}
 ${B ? sec(++k, 'Entiéndelo desde cero', `<p class="meta">Primero la intuición y los dibujos; las fórmulas, después. Lee los pasos en orden.</p>${B.learn.join('')}`) : ''}
-${sec(++k, 'Objetivos', `<ul class="gobj">${s.obj.map(o => `<li>${o}</li>`).join('')}</ul>`)}
-${read ? sec(++k, 'Lee', `<div class="glinks">${read}</div>`) : ''}
-${s.keys.length ? sec(++k, 'Fórmulas que tienes que saber de memoria', s.keys.map(x => `<div class="key">$$${x}$$</div>`).join('') + (B ? `<div class="gvars"><h4>Qué significa cada letra</h4><table>${B.vars.map(v => `<tr><td>$${v[0]}$</td><td>${v[1]}</td><td>${v[2]}</td></tr>`).join('')}</table></div>` : '')) : ''}
-${prac ? sec(++k, 'Practica', `<p class="meta">Repite cada tipo hasta acertar dos seguidos: los valores cambian cada vez.</p><div class="glinks">${prac}</div>`) : ''}
-${s.train.length ? sec(++k, 'Mira un ejercicio resuelto', `<p class="meta">Antes de practicar, mira cómo se resuelve uno entero. Los datos cambian cada vez.</p><div class="gexbar">${s.train.map(id => E.gens.find(g => g.id === id)).filter(Boolean).map((g, j) => `<button class="chip${j ? '' : ' on'}" data-gex="${g.id}">${esc(g.title.replace(/\s*\(.*\)/, ''))}</button>`).join('')}</div><div id="gEx">${solvedHTML(s.train[0])}</div>`) : ''}
+${s.keys.length ? sec(++k, 'Fórmulas que tienes que saber de memoria', s.keys.map(x => `<div class="key">$$${x}$$</div>`).join('') + (B && B.vars.length ? `<div class="gvars"><h4>Qué significa cada letra</h4><table>${B.vars.map(v => `<tr><td>$${v[0]}$</td><td>${v[1]}</td><td>${v[2]}</td></tr>`).join('')}</table></div>` : '')) : ''}
+${read ? sec(++k, 'Si quieres más detalle: apuntes', `<div class="glinks">${read}</div>`) : ''}
+${gens.length ? sec(++k, 'Mira un ejercicio resuelto', `<p class="meta">Antes de practicar, mira cómo se resuelve uno entero. Los datos cambian cada vez.</p><div class="gexbar">${gens.map((g, j) => `<button class="chip${j ? '' : ' on'}" data-gex="${g.id}">${esc(g.title.replace(/\s*\(.*\)/, ''))}</button>`).join('')}</div><div id="gEx">${solvedHTML(gens[0].id)}</div>`) : ''}
+${sec(++k, 'Practica aquí mismo', `<p class="meta">${gens.length ? 'Ejercicios de esta sesión con datos al azar. Escribe la respuesta y pulsa Comprobar; al segundo fallo te doy una pista.' : 'Ejercicios al azar de todo el temario.'}</p>${gens.length > 1 ? `<div class="gexbar">${gens.map(g => `<button class="chip" data-gpk="${g.id}" data-gpr="g0">${esc(g.title.replace(/\s*\(.*\)/, ''))}</button>`).join('')}</div>` : ''}<div class="gpr" id="gPr0"></div>${prac ? `<details class="gmore"><summary>Abrir estos ejercicios en el entrenador (con estadísticas y gráficas)</summary><div class="glinks">${prac}</div></details>` : ''}`)}
+${s.tema !== 'PLL' ? sec(++k, 'Test rápido', `<p class="meta">Cuatro preguntas de teoría de ${s.tema === 'Examen' ? 'todo el temario' : 'este tema'}.</p>${gQuizHTML(gQuizPool([s.tema], 4), 'gq')}<button class="btn" data-gqnew="${s.tema}">Otras cuatro</button>`) : ''}
 ${sec(++k, 'Comprueba que lo has entendido', `<p class="meta">Intenta contestar antes de abrir la respuesta.</p>${s.check.map(c => `<details class="gq"><summary>${c[0]}</summary><p>${c[1]}</p></details>`).join('')}`)}
 ${sec(++k, 'Errores típicos', `<ul class="gerr">${s.err.map(e => `<li>${e}</li>`).join('')}</ul>`)}
 <div class="gdone"><button class="btn ${guiaDone[i] ? '' : 'mint'}" id="gMark" data-g="${i}" aria-pressed="${!!guiaDone[i]}">${guiaDone[i] ? '✓ sesión hecha · desmarcar' : 'marcar la sesión como hecha'}</button></div>
-<nav class="pager" aria-label="Sesiones">${i ? `<a href="#guia-${i}"><small>← sesión ${i}</small>${esc(GUIA[i - 1].t)}</a>` : '<a href="#guia"><small>← volver</small>toda la guía</a>'}${i < GUIA.length - 1 ? `<a class="nx" href="#guia-${i + 2}"><small>sesión ${i + 2} →</small>${esc(GUIA[i + 1].t)}</a>` : `<a class="nx" href="#simulacro"><small>y ahora →</small>simulacro de examen</a>`}</nav>
+<nav class="pager" aria-label="Sesiones">${i ? `<a href="#guia-${i}"><small>← sesión ${i}</small>${esc(GUIA[i - 1].t)}</a>` : '<a href="#guia"><small>← volver</small>índice de la guía</a>'}${nextA}</nav>
 </article></div>`;
-  math(el); gwInit(el);
+  gPractice($('#gPr0'), prIds, 'g0');
+  math(el); gwInit(el); gToc(el);
   const found = [...new Set([...(B ? B.sg : []), ...[...el.querySelectorAll('.gbody abbr.sg')].map(x => x.dataset.sg)])].filter(x => GLOS[x] && !/^(Tx|Rx)$/.test(x));
   $('#gSg').innerHTML = found.length ? glosChips(found) : '<p class="meta">Esta sesión no usa siglas nuevas.</p>';
 }
+function renderBloque(kk) {
+  const k = Math.max(0, Math.min(GFASES.length - 1, kk)), fz = GFASES[k], ss = blkSes(k), ids = blkTrain(k), temas = blkTemas(k), el = $('#guiaArea');
+  band($('#gBand'), `Guía de estudio · repaso del bloque ${k + 1} de ${GFASES.length} · ${GTEMAS[k]}`, 'repaso: ' + esc(fz[0].toLowerCase()), 'Un poco de todo el bloque: ejercicios mezclados de todas sus sesiones, un test de teoría y las fórmulas juntas. Hazlo cuando acabes el bloque y repítelo antes del examen.', '', 30 + k);
+  const pool = ids.length ? ids : E.gens.map(g => g.id), nEx = Math.min(3, pool.length);
+  const firstNext = GUIA.findIndex(s => s.f === k + 1);
+  el.innerHTML = `<div class="gwrap"><aside class="gside" aria-label="Sesiones de la guía"><a class="gback" href="#guia">← índice de la guía</a><div class="gbar"><i style="width:${guiaPct()}%"></i></div>${guiaSteps(-1, k)}</aside><article class="gbody">
+<nav class="gtoc" id="gToc" aria-label="Contenido del repaso" data-noglos></nav>
+<section class="gsec"><h2><span>1</span>Qué entra en este bloque</h2><ol class="gses mini">${ss.map(([s, i]) => `<li><a href="#guia-${i + 1}" class="${guiaDone[i] ? 'done' : ''}"><i>${guiaDone[i] ? '✓' : i + 1}</i><span><b>${esc(s.t)}</b><small>${esc(s.idea)}</small></span></a></li>`).join('')}</ol></section>
+<section class="gsec"><h2><span>2</span>Ejercicios variados del bloque</h2><p class="meta">${nEx} ejercicios al azar entre los ${pool.length} tipos del bloque. Cuando los acabes, pide otra tanda: nunca salen iguales.</p>${Array.from({ length: nEx }, (_, j) => `<div class="gpr" id="gPrb${j}"></div>`).join('')}<div class="gdone"><button class="btn mint" data-gtanda="${k}">Otra tanda de ejercicios</button></div></section>
+<section class="gsec"><h2><span>3</span>Test de teoría del bloque</h2><p class="meta">Ocho preguntas de ${GTEMAS[k]}.</p>${gQuizHTML(gQuizPool(temas, 8), 'bq')}<button class="btn" data-gqnew="${temas.join(',')}" data-gqn="8">Otras ocho</button></section>
+<section class="gsec"><h2><span>4</span>Todas las fórmulas del bloque</h2>${ss.filter(x => x[0].keys.length).map(([s, i]) => `<h3 class="gsub">${i + 1} · ${esc(s.t)}</h3>${s.keys.map(x => `<div class="key">$$${x}$$</div>`).join('')}`).join('') || '<p class="meta">Este bloque es de repaso: usa el formulario completo.</p>'}</section>
+<section class="gsec"><h2><span>5</span>Preguntas de autocomprobación</h2>${ss.flatMap(([s]) => s.check).map(c => `<details class="gq"><summary>${c[0]}</summary><p>${c[1]}</p></details>`).join('')}</section>
+<nav class="pager" aria-label="Bloques"><a href="#guia-${ss[ss.length - 1][1] + 1}"><small>← última sesión del bloque</small>${esc(ss[ss.length - 1][0].t)}</a>${firstNext >= 0 ? `<a class="nx" href="#guia-${firstNext + 1}"><small>bloque ${k + 2} →</small>${esc(GUIA[firstNext].t)}</a>` : '<a class="nx" href="#simulacro"><small>y ahora →</small>simulacro de examen</a>'}</nav>
+</article></div>`;
+  gTanda(k);
+  math(el); glosify(el); gToc(el);
+}
+function gTanda(k) {
+  const ids = blkTrain(k), pool = ids.length ? ids : E.gens.map(g => g.id), sh = pool.slice().sort(() => Math.random() - 0.5);
+  document.querySelectorAll('[id^=gPrb]').forEach((box, j) => gPractice(box, pool, 'b' + j, sh[j % sh.length]));
+}
 document.addEventListener('click', e => {
+  const go = e.target.closest('[data-goto]');
+  if (go) { const t = document.getElementById(go.dataset.goto); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  const gp = e.target.closest('[data-gpr]');
+  if (gp) { const k = gp.dataset.gpr, st = GPR[k], box = gp.closest('.gpr') || (k === 'g0' ? $('#gPr0') : null); if (!st || !box) return; let id = gp.dataset.gpk || (gp.dataset.same ? st.ex.id : null); if (!id) { const o = st.ids.filter(x => x !== st.ex.id); id = (o.length ? o : st.ids)[Math.floor(Math.random() * (o.length || st.ids.length))]; } gPractice(box, st.ids, k, id); if (!gp.dataset.gpk) box.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+  const gt = e.target.closest('[data-gtanda]');
+  if (gt) { gTanda(+gt.dataset.gtanda); math($('#guiaArea')); const f0 = $('#gPrb0'); if (f0) f0.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+  const qb = e.target.closest('[data-gq]');
+  if (qb) { const wrap = qb.closest('.gquiz'), key = wrap.dataset.gqk, i = +qb.dataset.gq, r = +qb.dataset.r, box = document.getElementById(key + 'q' + i); if (box.dataset.done) return; box.dataset.done = 1; const right = +qb.dataset.o === r; box.classList.add(right ? 'ok' : 'bad'); box.querySelectorAll('.opt').forEach((o, j) => { o.disabled = true; if (j === r) o.classList.add('right'); else if (o === qb) o.classList.add('wrong'); }); document.getElementById(key + 'e' + i).classList.add('on'); const all = wrap.querySelectorAll('.part'), dn = wrap.querySelectorAll('.part[data-done]'), okn = wrap.querySelectorAll('.part.ok').length; document.getElementById(key + 'sc').textContent = `${okn} de ${dn.length} bien` + (dn.length === all.length ? ` · ${okn === all.length ? '¡todas!' : 'repasa las que fallaste'}` : ''); const st = stats['quiz'] || { ok: 0, tot: 0 }; st.tot++; if (right) st.ok++; stats['quiz'] = st; store('tirt-p2-stats', stats); return; }
+  const qn = e.target.closest('[data-gqnew]');
+  if (qn) { const wrap = qn.previousElementSibling, key = wrap.dataset.gqk, n = +(qn.dataset.gqn || 4); wrap.outerHTML = gQuizHTML(gQuizPool(qn.dataset.gqnew.split(','), n), key); math(qn.parentElement); glosify(qn.parentElement); return; }
   const gx = e.target.closest('[data-gex]');
-  if (gx) { const box = $('#gEx'); box.innerHTML = solvedHTML(gx.dataset.gex); math(box); document.querySelectorAll('.gexbar .chip').forEach(c => c.classList.toggle('on', c.dataset.gex === gx.dataset.gex)); if (gx.closest('#gEx')) box.scrollIntoView({ block: 'start' }); return; }
+  if (gx) { const box = $('#gEx'); box.innerHTML = solvedHTML(gx.dataset.gex); math(box); document.querySelectorAll('.gexbar .chip[data-gex]').forEach(c => c.classList.toggle('on', c.dataset.gex === gx.dataset.gex)); if (gx.closest('#gEx')) box.scrollIntoView({ block: 'start' }); return; }
   if (e.target.closest('[data-openglos]')) { window.__openGlos = 1; if (location.hash === '#guia') renderGuia(null); }
   const b = e.target.closest('#gMark'); if (!b) return;
   const i = +b.dataset.g; if (guiaDone[i]) delete guiaDone[i]; else guiaDone[i] = 1; store('tirt-p2-guia', guiaDone);
-  renderGuia(i); if (guiaDone[i] && i < GUIA.length - 1) { const nx = $('.gdone'); nx.insertAdjacentHTML('beforeend', `<a class="pillb fill" href="#guia-${i + 2}">siguiente sesión: ${esc(GUIA[i + 1].t)} →</a>`); }
+  renderGuia(i); if (guiaDone[i]) { const nx = $('.gdone'), last = i === GUIA.length - 1 || GUIA[i + 1].f !== GUIA[i].f; nx.insertAdjacentHTML('beforeend', last ? `<a class="pillb fill" href="#guia-bloque-${GUIA[i].f + 1}">has acabado el bloque: haz su repaso →</a>` : `<a class="pillb fill" href="#guia-${i + 2}">siguiente sesión: ${esc(GUIA[i + 1].t)} →</a>`); }
 });
 function guiaHome() {
   const nd = GUIA.filter((_, i) => guiaDone[i]).length, nx = guiaNext();
   return `<section class="homesec gut" id="guiaHome"><div class="eyebrow">Empieza aquí</div><h2 class="bigh">de cero al parcial</h2><p class="lead2">Si no sabes por dónde empezar, sigue la guía: ${GUIA.length} sesiones en orden, cada una con lo que hay que leer, las fórmulas que memorizar, los ejercicios que hacer y preguntas para comprobar que lo has entendido.</p><div class="gstrip">${GFASES.map((f, k) => { const ss = GUIA.map((s, i) => [s, i]).filter(x => x[0].f === k), d = ss.filter(x => guiaDone[x[1]]).length; return `<a class="gcard${d === ss.length ? ' done' : ''}" href="#guia-${ss[0][1] + 1}"><span>${k + 1}</span><b>${f[0]}</b><small>${f[1]}</small><em>${d}/${ss.length} sesiones</em></a>`; }).join('')}</div><div class="cta2"><a class="pillb fill" href="#guia-${nx + 1}">${nd ? 'seguir con la sesión ' + (nx + 1) : 'empezar la sesión 1'}</a><a class="pillb line" href="#guia">ver la guía completa</a></div></section>`;
 }
+GFASES.forEach((fz, k) => SIDX.push({ num: 'R' + (k + 1), meta: 'Guía de estudio · repaso del bloque ' + (k + 1), title: 'Repaso del bloque: ' + fz[0], sub: 'Ejercicios variados, test y fórmulas de ' + GTEMAS[k], href: 'guia-bloque-' + (k + 1), nt: norm('repaso ' + fz[0]), nb: norm('repaso bloque ejercicios variados ' + fz[0] + ' ' + fz[1]) }));
 GUIA.forEach((s, i) => SIDX.push({ num: 'G' + (i + 1), meta: 'Guía de estudio · sesión ' + (i + 1), title: s.t, sub: s.idea, href: 'guia-' + (i + 1), nt: norm(s.t), nb: norm(s.t + ' ' + s.idea + ' ' + s.obj.join(' ') + ' guia estudio') }));
 
 window.__T = { APTS, ALIAS };
