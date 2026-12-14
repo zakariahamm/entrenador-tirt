@@ -577,7 +577,7 @@ abbr.sg:hover,abbr.sg:focus-visible{background:color-mix(in srgb,var(--hl) 14%,t
 </style>
 </head>
 <body>
-<a class="annc gut" href="#guia">novedad: <span><b>guía de estudio</b> renovada: los temas 3, 4 y 5 explicados desde cero con dibujos, y ejercicios en cada sesión y en cada bloque →</span></a>
+<a class="annc gut" href="#ej-ex23">novedad: <span><b>examen real de 2023</b> resuelto paso a paso y como ejercicio con datos nuevos, y 9 preguntas de test de los parciales 2018 y 2020 →</span></a>
 <header class="hdr gut">
 <a class="logo" href="#inicio" aria-label="TIRT, inicio"><span class="pixl"></span><small>Receptores y<br>métricas de RF</small></a>
 <nav class="mainnav" id="mainnav" aria-label="Principal"></nav>
@@ -1663,6 +1663,94 @@ var TIRT = (function () {
     };
   });
 
+  // Examen 2023 (parcial 2): diseño de un receptor superheterodino con enlace, saturación, SFDR y desensibilización
+  function solveEx23(p) {
+    var o = {};
+    o.Lp = p.A + p.Bn * log10(p.d); o.Si = p.Pt - o.Lp; o.Nmax = o.Si - p.SNR;
+    o.Tsys = un(o.Nmax) * 1e-3 / (K * p.B); o.Teq = o.Tsys - p.Ta; o.Ftot = 1 + o.Teq / T0;
+    o.num = un(p.FM) - 1 + (un(p.FFI) - 1) / un(p.GM); o.G = o.num / (o.Ftot - un(p.FRF)); o.Gd = db(o.G);
+    o.S1 = p.P1M - o.Gd; o.S2 = p.P1FI - o.Gd - p.GM; o.Smax = Math.min(o.S1, o.S2); o.dmin = Math.pow(10, (p.Pt - p.A - o.Smax) / p.Bn);
+    o.Gt = o.Gd + p.GM + p.GFI; o.IIP = 1.5 * p.SFDR + o.Nmax; o.OIP = o.IIP + o.Gt;
+    o.dAtt = 2 / 3 * db(o.Tsys / (T0 + o.Teq));
+    o.inv12 = 1 / un(p.IRF) + o.G / un(p.IM); o.I12 = db(1 / o.inv12);
+    o.IIPn = o.IIP + 1.5 * p.dSF; o.tOld = 1 / un(o.IIP) - o.inv12; o.tNew = 1 / un(o.IIPn) - o.inv12; o.dSel = db(o.tOld / o.tNew);
+    o.G12 = o.Gd + p.GM; o.IM3o = 3 * p.Pint - 2 * o.I12 + o.G12;
+    o.Te12 = (un(p.FRF) - 1) * T0 + (un(p.FM) - 1) * T0 / o.G; o.No = kTB(p.Ta + o.Te12, p.B) + o.G12; o.dP = o.IM3o - o.No;
+    o.IMin = o.Nmax + db(un(p.dS) - 1); o.Pi = (2 * o.IIP + o.IMin) / 3; o.dint = Math.pow(10, (p.Pt - p.A - o.Pi) / p.Bn);
+    return o;
+  }
+  var EX23 = { Pt: 52, A: 90, Bn: 37.6, d: 20, Ta: 680, FRF: 8, IRF: 18, GM: -8, FM: 11, P1M: -30, IM: 20, B: 5e6, GFI: 15, FFI: 12, P1FI: -40, SNR: 10, SFDR: 60, dSF: 4, Pint: -23, dS: 8 };
+
+  add({ id: 'ex23', tema: 'EX', title: 'Problema de examen 2023: enlace, saturación, SFDR y bloqueo', level: 4 }, function (r) {
+    var p, so, orig = r.chance(0.25);
+    for (var tries = 0; tries < 300; tries++) {
+      p = orig ? EX23 : {
+        Pt: r.range(46, 56, 1), A: r.pick([90, 95, 100]), Bn: r.pick([35, 37.6, 40]), d: r.range(10, 30, 5), Ta: r.range(400, 900, 20),
+        FRF: r.range(5, 9, 0.5), IRF: r.range(12, 20, 1), GM: -r.range(6, 9, 1), FM: r.range(9, 12, 1), P1M: r.range(-32, -26, 1), IM: r.range(16, 22, 1),
+        B: r.pick([1e6, 2e6, 5e6]), GFI: r.range(12, 18, 1), FFI: r.range(10, 14, 1), P1FI: r.range(-44, -38, 1), SNR: r.range(8, 12, 1),
+        SFDR: r.range(55, 65, 1), dSF: r.range(3, 5, 1), Pint: r.range(-28, -20, 1), dS: r.pick([6, 8, 10])
+      };
+      so = solveEx23(p);
+      if (orig) break;
+      if (!(so.G > 3 && so.Gd < 30)) continue;
+      if (!(so.tOld > 0 && so.tNew > 0 && so.dSel < 25)) continue;
+      if (!(so.dmin > 0.2 && so.dmin < so.dint * 50 && so.dint > 0.05 && so.dint < 30)) continue;
+      if (!(so.dP > 0 && so.dP < 60)) continue;
+      break;
+    }
+    var o = so, B = p.B;
+    var tbl = '<div class="scroll"><table class="dat"><tr><th>Bloque</th><th>Datos</th></tr>' +
+      '<tr><td>Transmisor</td><td>P = ' + p.Pt + ' dBm, L<sub>p</sub>(dB) = ' + p.A + ' + ' + Fm(p.Bn, 1).replace(/,0$/, '') + '·log(d[km]), d = ' + p.d + ' km</td></tr>' +
+      '<tr><td>Etapa RF</td><td>G = ?, NF = ' + Fm(p.FRF, 1) + ' dB, IIP3 = ' + p.IRF + ' dBm</td></tr>' +
+      '<tr><td>Mezclador</td><td>G = ' + p.GM + ' dB, NF = ' + p.FM + ' dB, P<sub>1dB</sub> = ' + p.P1M + ' dBm, IIP3 = ' + p.IM + ' dBm</td></tr>' +
+      '<tr><td>Filtro FI</td><td>L = 0 dB, B = ' + fHz(B) + '</td></tr>' +
+      '<tr><td>Ampl. FI</td><td>G = ' + p.GFI + ' dB, NF = ' + p.FFI + ' dB, P<sub>1dB</sub> = ' + p.P1FI + ' dBm</td></tr>' +
+      '<tr><td>Antena y entorno</td><td>T<sub>a</sub> = ' + p.Ta + ' K, T<sub>0</sub> = 290 K</td></tr></table></div>';
+    var FRF = un(p.FRF), dmT = o.S2 <= o.S1 ? 'el amplificador de FI' : 'el mezclador';
+    return {
+      st: T`Receptor superheterodino (etapa RF → mezclador → filtro FI → ampl. FI → demodulador) que recibe un transmisor lejano. Los $P_{1dB}$ están referidos a la entrada de cada bloque. ${orig ? 'Datos del examen de 2023.' : 'Mismo enunciado que el examen de 2023 con otros datos.'}` + tbl,
+      fig: { lab: 'chain', stages: [{ name: 'Etapa RF', G: round(o.Gd, 1), NF: p.FRF, IIP: p.IRF }, { name: 'Mezclador', G: p.GM, NF: p.FM, IIP: p.IM }, { name: 'Filtro FI', G: 0, NF: 0, IIP: null }, { name: 'Ampl. FI', G: p.GFI, NF: p.FFI, IIP: null }], B: B, Ta: p.Ta, Pin: round(o.Si, 1), Pint: p.Pint },
+      parts: [
+        { q: T`a) Ganancia necesaria en la etapa de RF para tener $SNR=${p.SNR}\,\mathrm{dB}$ a la entrada del demodulador`, unit: 'dB', ans: o.Gd, tol: 0.15, steps: [
+          T`Señal recibida: $S_i=P-L_p=${p.Pt}-\big(${p.A}+${L(p.Bn, 1)}\log ${p.d}\big)=${L(o.Si)}\,\mathrm{dBm}$`,
+          T`Ruido máximo referido a la entrada: $N=S_i-SNR=${L(o.Nmax)}\,\mathrm{dBm}\Rightarrow T_a+T_{eq}=\frac{N}{kB}=${L(o.Tsys, 0)}\,\mathrm{K}$`,
+          T`$T_{eq}=${L(o.Teq, 0)}\,\mathrm{K}\Rightarrow F_{tot}=1+\frac{T_{eq}}{T_0}=${L(o.Ftot, 3)}$`,
+          T`Friis (el filtro sin pérdidas no suma ruido): $F_{tot}=F_{RF}+\frac{F_M-1}{G_{RF}}+\frac{F_{FI}-1}{G_{RF}G_M}$`,
+          T`$G_{RF}=\frac{(F_M-1)+(F_{FI}-1)/G_M}{F_{tot}-F_{RF}}=\frac{${L(un(p.FM) - 1, 2)}+${L(un(p.FFI) - 1, 2)}/${L(un(p.GM), 4)}}{${L(o.Ftot, 3)}-${L(FRF, 3)}}=${L(o.G, 2)}\Rightarrow ${L(o.Gd)}\,\mathrm{dB}$`] },
+        { q: 'b) Distancia mínima del transmisor para que no saturen ni el mezclador ni el amplificador de FI', unit: 'km', ans: o.dmin, tol: { rel: 0.03 }, steps: [
+          T`Mezclador: $S_i+G_{RF}\le P_{1dB,M}\Rightarrow S_i\le${p.P1M}-${L(o.Gd)}=${L(o.S1)}\,\mathrm{dBm}$`,
+          T`Ampl. FI: $S_i+G_{RF}+G_M\le P_{1dB,FI}\Rightarrow S_i\le${p.P1FI}-${L(o.Gd)}-(${p.GM})=${L(o.S2)}\,\mathrm{dBm}$`,
+          T`Manda el más restrictivo (${dmT}): $S_{i,max}=${L(o.Smax)}\,\mathrm{dBm}$`,
+          T`$${p.Pt}-${p.A}-${L(p.Bn, 1)}\log d=${L(o.Smax)}\Rightarrow d_{min}=10^{(${p.Pt}-${p.A}-(${L(o.Smax)}))/${L(p.Bn, 1)}}=${L(o.dmin, 2)}\,\mathrm{km}$`,
+          'Más cerca, la señal útil ya comprime alguno de los dos bloques.'] },
+        { q: T`c) Punto de intercepción referido a la salida del amplificador de FI ($OIP_3$ total) para un SFDR de $${p.SFDR}\,\mathrm{dB}$`, unit: 'dBm', ans: o.OIP, tol: 0.15, steps: [
+          T`Suelo de ruido referido a la entrada: $N_i=10\log k(T_a+T_{eq})B=${L(o.Nmax)}\,\mathrm{dBm}$ (el mismo del apartado a)`,
+          T`$SFDR=\frac23(IIP_3-N_i)\Rightarrow IIP_3=\frac32\cdot${p.SFDR}+(${L(o.Nmax)})=${L(o.IIP)}\,\mathrm{dBm}$`,
+          T`Ganancia total: $G_T=${L(o.Gd)}+(${p.GM})+${p.GFI}=${L(o.Gt)}\,\mathrm{dB}\Rightarrow OIP_3=IIP_3+G_T=${L(o.OIP)}\,\mathrm{dBm}$`] },
+        { q: T`d) Opción b: con un atenuador pasivo a la entrada (a $T_0$), ¿cuánto puede subir como máximo el SFDR, aunque la atenuación sea enorme? (se piden $${p.dSF}\,\mathrm{dB}$)`, unit: 'dB', ans: o.dAtt, tol: 0.05, steps: [
+          T`Con el atenuador: el $IIP_3$ sube $L$ dB, pero el ruido de entrada pasa a $k\big(T_a+(L-1)T_0+L\,T_{eq}\big)B$`,
+          T`$\Delta SFDR=\frac23\cdot10\log\frac{L\,(T_a+T_{eq})}{T_a+(L-1)T_0+L\,T_{eq}}$, que crece con $L$ hacia $\frac23\cdot10\log\frac{T_a+T_{eq}}{T_0+T_{eq}}$`,
+          T`$\Delta SFDR_{max}=\frac23\cdot10\log\frac{${L(o.Tsys, 0)}}{${L(T0 + o.Teq, 0)}}=${L(o.dAtt)}\,\mathrm{dB}<${p.dSF}\,\mathrm{dB}$: el atenuador no sirve`,
+          'Cada dB de atenuación sube el IIP₃ 1 dB pero también sube el ruido casi 1 dB: solo se gana lo que la antena (T<sub>a</sub> > T<sub>0</sub>) aporta de más.'] },
+        { q: T`d) Opción a: aumento de selectividad del filtro de FI (dB) para ganar $${p.dSF}\,\mathrm{dB}$ de SFDR. Suponed que el IM3 del ampl. de FI lo generan interferentes que el filtro atenúa y que el resto de la cadena no cambia`, unit: 'dB', ans: o.dSel, tol: 0.15, steps: [
+          T`$+${p.dSF}\,\mathrm{dB}$ de SFDR piden $+\frac32\cdot${p.dSF}=${L(1.5 * p.dSF, 1)}\,\mathrm{dB}$ de $IIP_3$: de $${L(o.IIP)}$ a $${L(o.IIPn)}\,\mathrm{dBm}$`,
+          T`RF + mezclador: $\frac1{IIP_{12}}=\frac1{IIP_{RF}}+\frac{G_{RF}}{IIP_M}=${L(o.inv12, 4)}\,\mathrm{mW^{-1}}$ ($IIP_{12}=${L(o.I12)}\,\mathrm{dBm}$, techo de lo que se puede conseguir)`,
+          T`Término del ampl. de FI ahora: $\frac1{IIP_3}-\frac1{IIP_{12}}=${L(o.tOld, 3)}$; hace falta: $\frac1{${L(un(o.IIPn), 3)}}-${L(o.inv12, 4)}=${L(o.tNew, 3)}$`,
+          T`Ese término es $\propto 1/\Delta$: $\Delta_{extra}=10\log\frac{${L(o.tOld, 3)}}{${L(o.tNew, 3)}}=${L(o.dSel)}\,\mathrm{dB}$. Es posible, y es la opción adecuada porque no empeora la sensibilidad.`] },
+        { q: T`e) Dos interferentes de $${p.Pint}\,\mathrm{dBm}$ en la antena: diferencia $\Delta P$ entre el IM3 y el ruido a la salida del cabezal de RF (etapa RF + mezclador, ruido en $B$)`, unit: 'dB', ans: o.dP, tol: 0.2, steps: [
+          T`$IIP_{3,cab}=${L(o.I12)}\,\mathrm{dBm}$, $G_{cab}=${L(o.Gd)}+(${p.GM})=${L(o.G12)}\,\mathrm{dB}$`,
+          T`$P_{IM3,out}=3P_i-2IIP_3+G=3(${p.Pint})-2(${L(o.I12)})+${L(o.G12)}=${L(o.IM3o)}\,\mathrm{dBm}$`,
+          T`Ruido: $T_{e,cab}=(F_{RF}-1)T_0+\frac{(F_M-1)T_0}{G_{RF}}=${L(o.Te12, 0)}\,\mathrm{K}$; $N_o=10\log k(T_a+T_{e,cab})B+G=${L(o.No)}\,\mathrm{dBm}$`,
+          T`$\Delta P=${L(o.IM3o)}-(${L(o.No)})=${L(o.dP)}\,\mathrm{dB}$ (el IM3 está muy por encima del ruido)`] },
+        { q: T`f) Un emisor más cercano (mismo transmisor y misma ley de pérdidas) provoca una pérdida de sensibilidad de $${p.dS}\,\mathrm{dB}$ por intermodulación de tercer orden. Con el SFDR de $${p.SFDR}\,\mathrm{dB}$ y sin compresión, distancia mínima a la que puede estar`, unit: 'km', ans: o.dint, tol: { rel: 0.03 }, steps: [
+          T`Perder $${p.dS}\,\mathrm{dB}$ de sensibilidad es que ruido + IM3 valga $${p.dS}\,\mathrm{dB}$ más que el ruido: $P_{IM3}=N_i\,(10^{${p.dS}/10}-1)\Rightarrow ${L(o.IMin)}\,\mathrm{dBm}$ (referido a la entrada)`,
+          T`$P_{IM3}=3P_i-2IIP_3$ con $IIP_3=${L(o.IIP)}\,\mathrm{dBm}$ (apartado c) $\Rightarrow P_i=\frac{2IIP_3+P_{IM3}}{3}=${L(o.Pi)}\,\mathrm{dBm}$`,
+          T`$d=10^{(${p.Pt}-${p.A}-(${L(o.Pi)}))/${L(p.Bn, 1)}}=${L(o.dint, 3)}\,\mathrm{km}$`,
+          T`La nota del enunciado ($IIP_3=\frac{2a_1}{3a_3R}$, $\cos^3x=\frac{3\cos x+\cos 3x}{4}$) sirve para justificar que el IM3 crece 3 dB por dB y se anula en $IIP_3$.`] }
+      ]
+    };
+  });
+
   // ===================== AMPLIACIÓN =====================
   var C0 = 3e8;
   function solveDoble(p) { // Entrega 2: ruido con dos anchos de banda
@@ -2169,7 +2257,7 @@ var TIRT = (function () {
     if (t.rel !== undefined) return err <= Math.abs(part.ans) * t.rel + 1e-12;
     return err <= t.abs + 1e-9;
   }
-  return { gens: gens, make: make, check: check, friis: friis, cascIIP: cascIIP, db: db, un: un, kTB: kTB, erfc: erfc, erfcinv: erfcinv, solveExam: solveExam, solveDoble: solveDoble, solveHF: solveHF, K: K, T0: T0, Fm: Fm, rng: rng };
+  return { gens: gens, make: make, check: check, friis: friis, cascIIP: cascIIP, db: db, un: un, kTB: kTB, erfc: erfc, erfcinv: erfcinv, solveExam: solveExam, solveDoble: solveDoble, solveHF: solveHF, solveEx23: solveEx23, EX23: EX23, K: K, T0: T0, Fm: Fm, rng: rng };
 })();
 if (typeof module !== 'undefined') module.exports = TIRT;
 
@@ -2305,6 +2393,15 @@ const QUIZ = [
   ['T4', 'En el laboratorio, al subir 1 dB los dos tonos, el IM3 medido sube…', ['1 dB', '2 dB', '3 dB', '9,6 dB'], 2, 'Pendiente 3: P_IM3 = 3P_i − 2IIP_3 + G. El 2.º armónico sube 2 dB y el 3.º, 3 dB.'],
   ['T3', 'Para medir el NF con un analizador de espectros se pone un preamplificador de bajo ruido porque…', ['el analizador no tiene ganancia', 'el analizador tiene un NF muy alto y dominaría la medida', 'la fuente de ruido es muy débil en ENR', 'así se evita la calibración'], 1, 'Con Friis, un preamplificador con ganancia hace que el NF del analizador pese poco. Luego se calibra esa segunda etapa y se despeja el DUT.'],
   ['T5', 'Clase B ideal con 17 dB de back-off tiene un rendimiento de unos…', ['1 %', '11 %', '39 %', '78 %'], 1, 'η_B = 78,5 % · √(P/P_max) = 78,5 · √0,02 ≈ 11 %. En clase A sería 50 % · 0,02 = 1 %.'],
+  ['T3', 'Examen 2018. El factor de ruido de un cable coaxial de 15 dB de pérdidas a una temperatura física de 580 K es…', ['15 dB', '17,94 dB', '29 dB', '30 dB'], 1, 'F = 1 + (L − 1)·T_fis/T0 = 1 + 30,6·2 = 62,2, es decir, 17,94 dB. Solo a 290 K se cumple F = L.'],
+  ['T2', 'Examen 2018. En un receptor superheterodino de conversión simple es cierto que…', ['el filtro de FI tiene que ser sintonizable', 'siempre hay que usar detección coherente', 'la frecuencia del OL siempre es mayor que la de sintonía', 'la frecuencia del OL cambia con la frecuencia de sintonía'], 3, 'Se sintoniza moviendo el OL (f_OL = f_RF ± f_FI) para que todo canal caiga en la misma FI fija. El OL puede ir por encima o por debajo.'],
+  ['T3', 'Examen 2018. Un atenuador de 10 dB a una temperatura física de 15 K, puesto a la entrada de un receptor…', ['baja la temperatura equivalente del conjunto a 15 K', 'hace que la NF del receptor sea 10 dB', 'aumenta la NF del receptor más de 10 dB', 'aumenta la NF del receptor menos de 10 dB'], 3, 'Su T_e = (L − 1)·15 = 135 K (F ≈ 1,47, mucho menos que L = 10). F_tot = 1,47 + 10(F_rx − 1) = 10·F_rx − 8,5 < 10·F_rx: sube, pero menos de 10 dB.'],
+  ['T3', 'Examen 2018. Un preamplificador con NF = 4 dB va delante de un receptor con NF = 8 dB. ¿Qué es cierto?', ['la NF total depende de la temperatura de la antena', 'la NF total siempre es mayor que 8 dB', 'la NF total nunca puede bajar de 4 dB', 'todas son falsas'], 2, 'F_tot = F₁ + (F₂ − 1)/G₁ ≥ F₁: nunca baja de 4 dB, y con G₁ grande puede quedar muy por debajo de 8 dB. La NF no depende de T_a (la T_sys sí).'],
+  ['T3', 'Examen 2018. Una fuente de ruido a 1000 K adaptada a un cuadripolo de 40 dB de ganancia y 2 MHz de ancho de banda da −50,8 dBm a la salida. La NF del cuadripolo es aproximadamente…', ['20 dB', '15 dB', '10 dB', '25 dB'], 0, 'k·B·G = 2,76·10⁻¹³ W/K y N = 8,3·10⁻¹² W, así que T_s + T_e ≈ 30 100 K. T_e ≈ 29 100 K y F = 1 + T_e/290 ≈ 101, es decir, 20 dB.'],
+  ['T3', 'Parcial 2020. ¿Puede existir un amplificador con NF = −3,1 dB?', ['sí, si es de bajo ruido', 'sí, si está refrigerado', 'no: F ≥ 1, así que NF ≥ 0 dB', 'solo con antena fría'], 2, 'F = SNR_in/SNR_out y ningún bloque mejora la SNR. Una NF negativa significaría que la mejora.'],
+  ['T3', 'Parcial 2020. ¿Puede un amplificador tener T_eq = 54,55 K, es decir, menos de 290 K?', ['no, nunca baja de T0', 'sí: equivale a F = 1,19 (NF = 0,75 dB)', 'solo si es pasivo', 'solo si su temperatura física es 54,55 K'], 1, 'T_eq mide el ruido añadido, no la temperatura física. F = 1 + 54,55/290 = 1,19: un buen LNA.'],
+  ['T2', 'Parcial 2020. Un mezclador pasa 800 MHz a una FI de 55 MHz. ¿Qué pareja OL / imagen es correcta?', ['OL 855 MHz, imagen 910 MHz', 'OL 855 MHz, imagen 745 MHz', 'OL 745 MHz, imagen 855 MHz', 'OL 800 MHz, imagen 55 MHz'], 0, 'f_OL = 800 ± 55 = 855 o 745 MHz; la imagen está a 2·f_FI de la señal, al otro lado del OL: 910 o 690 MHz. Molesta porque baja a la misma FI y no se puede filtrar después.'],
+  ['T2', 'Parcial 2020. Mezclador con G = −6 dB, aislamiento OL-FI de 80 dB, OL de 35 dBm y RF de −60 dBm. En la entrada de FI…', ['la fuga del OL (−45 dBm) es mayor que la señal (−66 dBm)', 'la señal es mayor que la fuga del OL', 'no llega nada del OL', 'la fuga del OL es de −80 dBm'], 0, 'Fuga: 35 − 80 = −45 dBm; señal: −60 − 6 = −66 dBm. Es crítico cuando f_OL está cerca de la FI o cuando la fuga satura el amplificador de FI (en conversión directa, f_OL = f_RF).'],
 ];
 const E = TIRT, db = E.db, un = E.un, K = E.K, T0 = E.T0;
 const $ = s => document.querySelector(s);
@@ -3138,7 +3235,7 @@ function renderHomeRest() {
 }
 function renderFooter() {
   const T = TINFO.filter(isTema);
-  $('#foot').innerHTML = `<div class="fin gut"><div><a class="logo" href="#inicio"><span class="pixl">${pixLogo('TIRT')}</span></a><p>Entrenador del segundo parcial de TIRT: apuntes con las fórmulas clave, ejercicios corregidos, laboratorios y simulacros.</p><div class="fstats"><div><b>${APTS.length}</b><span>apartados</span></div><div><b>${Object.keys(LABS).length}</b><span>laboratorios</span></div><div><b>${E.gens.length}</b><span>ejercicios</span></div><div><b>${QUIZ.length}</b><span>test</span></div></div></div><div><h4>Temas</h4><ul>${T.map(i => `<li><a href="#${aptsOf(i)[0].id}">Tema ${i.n}: ${i.full}</a></li>`).join('')}<li><a href="#${aptsOf(TI['tema-pll'])[0].id}">Anexo: PLL</a></li></ul></div><div><h4>Recursos</h4><ul><li><a href="#guia">Guía de estudio desde cero</a></li><li><a href="#indice">Índice de los apuntes</a></li><li><a href="#entrenar">Ejercicios</a></li><li><a href="#simulacro">Simulacro de examen</a></li><li><a href="#test">Test teórico</a></li><li><a href="#formulario">Formulario</a></li><li><a href="#lab-surf">Laboratorios en 3D</a></li></ul></div><div><h4>Uso</h4><ul><li><kbd>Ctrl</kbd> <kbd>K</kbd> o <kbd>/</kbd> para buscar</li><li>Arrastra las escenas 3D para girarlas; rueda para el zoom.</li><li>Admite coma decimal en las respuestas.</li><li>Tu progreso se guarda solo en este navegador.</li></ul></div></div><div class="fbot gut"><span>Basado en los apuntes de TIRT (temas 1 a 5), las entregas y la colección de problemas de la asignatura.</span><span>Versión 10 · diciembre de 2026</span></div>`;
+  $('#foot').innerHTML = `<div class="fin gut"><div><a class="logo" href="#inicio"><span class="pixl">${pixLogo('TIRT')}</span></a><p>Entrenador del segundo parcial de TIRT: apuntes con las fórmulas clave, ejercicios corregidos, laboratorios y simulacros.</p><div class="fstats"><div><b>${APTS.length}</b><span>apartados</span></div><div><b>${Object.keys(LABS).length}</b><span>laboratorios</span></div><div><b>${E.gens.length}</b><span>ejercicios</span></div><div><b>${QUIZ.length}</b><span>test</span></div></div></div><div><h4>Temas</h4><ul>${T.map(i => `<li><a href="#${aptsOf(i)[0].id}">Tema ${i.n}: ${i.full}</a></li>`).join('')}<li><a href="#${aptsOf(TI['tema-pll'])[0].id}">Anexo: PLL</a></li></ul></div><div><h4>Recursos</h4><ul><li><a href="#guia">Guía de estudio desde cero</a></li><li><a href="#indice">Índice de los apuntes</a></li><li><a href="#entrenar">Ejercicios</a></li><li><a href="#simulacro">Simulacro de examen</a></li><li><a href="#test">Test teórico</a></li><li><a href="#formulario">Formulario</a></li><li><a href="#lab-surf">Laboratorios en 3D</a></li></ul></div><div><h4>Uso</h4><ul><li><kbd>Ctrl</kbd> <kbd>K</kbd> o <kbd>/</kbd> para buscar</li><li>Arrastra las escenas 3D para girarlas; rueda para el zoom.</li><li>Admite coma decimal en las respuestas.</li><li>Tu progreso se guarda solo en este navegador.</li></ul></div></div><div class="fbot gut"><span>Basado en los apuntes de TIRT (temas 1 a 5), las entregas y la colección de problemas de la asignatura.</span><span>Versión 11 · diciembre de 2026</span></div>`;
 }
 
 // ---------- apartado ----------
@@ -4058,7 +4155,14 @@ GBASE.push(
   gStep(5, 'Paso 6 y variantes que siempre caen', R`<p>Con lo calculado, las preguntas típicas del final se resuelven en una línea:</p>`
   + gTable(['te preguntan…', 'cómo se hace', 'en el ejemplo'], [['atenuador de 6 dB delante de todo', 'NF + 6 dB; IIP + 6 dB', 'NF 14,7 dB; IIP3 −0,6 dBm'], ['subir la ganancia del LNA a 20 dB', 'rehacer Friis y la cascada', 'NF 6,1 dB; IIP3 −10,1 dBm'], ['ganancia de RF infinita', 'F_T → F del filtro × F del LNA', 'NF → 4 dB (2 + 2)'], ['qué IIP3 hace falta para que el IM3 quede en el ruido', 'IIP3 = (3P_i − N_i)/2', '−3,9 dBm']])
   + R`<ul class="gerr"><li>Mezclar dB y lineal: Friis y la cascada de IIP <b>en lineal</b>; URR, SFDR y niveles <b>en dB</b>.</li><li>Usar $F=1+T_e/T_0$ y la NF directamente cuando $T_a\neq290$ K.</li><li>Olvidar que filtros y mezcladores pasivos tienen ganancia menor que 1.</li><li>Integrar el ruido con un ancho de banda equivocado: manda el filtro más estrecho que hay detrás.</li><li>Comparar espurio y ruido en puntos distintos de la cadena.</li><li>FEM frente a tensión en bornes (6 dB).</li></ul>`),
-  gStep(6, 'Gestión del tiempo', R`<div class="gtab"><div><b>5 min</b><span>leer todo y dibujar la cadena</span></div><div><b>10 min</b><span>plan de frecuencias + tabla</span></div><div><b>35 min</b><span>ruido y sensibilidad</span></div><div><b>35 min</b><span>linealidad y filtros</span></div><div><b>20 min</b><span>variantes</span></div><div><b>15 min</b><span>repasar unidades y dB/lineal</span></div></div>`
+  gStep(6, 'Examen real de 2023 resuelto', R`<p>Receptor de 1800-1900 MHz: etapa RF (NF 8 dB, IIP3 18 dBm, G = ?) → mezclador (−8 dB, NF 11 dB, P<sub>1dB</sub> −30 dBm, IIP3 20 dBm) → filtro FI (0 dB, 5 MHz) → ampl. FI (15 dB, NF 12 dB, P<sub>1dB</sub> −40 dBm). Transmisor de 52 dBm a 20 km con $L_p=90+37{,}6\log d$, $T_a=680$ K.</p>`
+  + gEj('a) Ganancia de RF para SNR = 10 dB en el demodulador', [R`$S_i=52-(90+37{,}6\log 20)=-86{,}92\,\mathrm{dBm}\Rightarrow N\le-96{,}92\,\mathrm{dBm}$.`, R`$T_a+T_{eq}=\frac{N}{kB}=2946\,\mathrm{K}\Rightarrow T_{eq}=2266\,\mathrm{K}$, $F_{tot}=1+\frac{2266}{290}=8{,}81$.`, R`Friis: $8{,}81=6{,}31+\frac{11{,}59}{G}+\frac{14{,}85}{0{,}158\,G}\Rightarrow G=\frac{105{,}3}{2{,}50}=42{,}1=16{,}24\,\mathrm{dB}$.`])
+  + gEj('b) Distancia mínima sin saturar', [R`Mezclador: $S_i\le-30-16{,}24=-46{,}24\,\mathrm{dBm}$. Ampl. FI: $S_i\le-40-16{,}24+8=-48{,}24\,\mathrm{dBm}$.`, R`Manda el <b>ampl. de FI</b> (el más restrictivo): $37{,}6\log d=52-90+48{,}24\Rightarrow d_{min}=1{,}87\,\mathrm{km}$.`])
+  + gEj('c) OIP3 total para SFDR = 60 dB', [R`$IIP_3=\frac32\cdot60+N_i=90-96{,}92=-6{,}92\,\mathrm{dBm}$.`, R`$OIP_3=IIP_3+G_T=-6{,}92+(16{,}24-8+15)=16{,}32\,\mathrm{dBm}$.`])
+  + gEj('d) +4 dB de SFDR: ¿filtro o atenuador?', [R`Hacen falta +6 dB de IIP3. Un atenuador sube el IIP3 tanto como el ruido: como mucho gana $\frac23\cdot10\log\frac{2946}{290+2266}=0{,}41\,\mathrm{dB}$. No sirve.`, R`Con más selectividad, el IM3 del ampl. de FI baja sin tocar el ruido. Con el resto de la cadena igual ($IIP_{12}=3{,}6\,\mathrm{dBm}$) hacen falta unos 7,5 dB más de rechazo. Es la opción buena.`])
+  + gEj('e) y f) Interferentes', [R`e) Dos tonos de −23 dBm a la salida del cabezal (RF + mezclador): IM3 = $3(-23)-2(3{,}6)+8{,}24=-68{,}0\,\mathrm{dBm}$; ruido $-89{,}8\,\mathrm{dBm}$; $\Delta P\approx21{,}8\,\mathrm{dB}$.`, R`f) Perder 8 dB de sensibilidad: IM3 $=N_i(10^{0{,}8}-1)=-89{,}7\,\mathrm{dBm}$; $P_i=\frac{2(-6{,}92)-89{,}7}{3}=-34{,}5\,\mathrm{dBm}\Rightarrow d=0{,}81\,\mathrm{km}$.`])
+  + gIk(R`En el apartado b) es fácil quedarse con el $P_{1dB}$ del mezclador (−46,24 dBm, 1,66 km). Hay que comprobar los dos bloques y quedarse con el que satura antes. Practícalo con otros datos en <a href="#ej-ex23">el ejercicio del examen de 2023</a>.`)),
+  gStep(7, 'Gestión del tiempo', R`<div class="gtab"><div><b>5 min</b><span>leer todo y dibujar la cadena</span></div><div><b>10 min</b><span>plan de frecuencias + tabla</span></div><div><b>35 min</b><span>ruido y sensibilidad</span></div><div><b>35 min</b><span>linealidad y filtros</span></div><div><b>20 min</b><span>variantes</span></div><div><b>15 min</b><span>repasar unidades y dB/lineal</span></div></div>`
   + gIk(R`Si un apartado no sale, sigue con un valor supuesto y dilo por escrito: los apartados siguientes se corrigen con tu valor.`))
   ] },
 // ===== Sesión 16: repaso final y simulacro =====
@@ -4239,11 +4343,11 @@ const GUIA = [
     obj: ['Montar la tabla de etapas en dB y en lineal antes de calcular nada.', 'Resolver un parcial completo con nota y comparar con la solución paso a paso.', 'Resolver variantes: atenuador delante, cambio de ganancia, límite G → ∞.', 'Repasar los errores que más puntos cuestan.'],
     read: ['tema-metodo', 'tema-metodo-errores-frecuentes', 'tema-ejemplos-parcial-2-de-2017-receptor-superheterodino', 'tema-ejemplos-entrega-2-receptor-de-doble-conversion', 'tema-ejemplos-problema-3-11-medida-de-un-dispositivo', 'tema-t5-problema-integrador-receptor-wi-fi-6-con-1024-qa'],
     keys: [String.raw`S_{min}=SNR_{req}\,k\big(T_a+T_e\big)B\qquad \frac{1}{IIP_T}=\sum\frac{G_{ant}}{IIP_i}\qquad SFDR=\tfrac23(IIP_3-N_i)`],
-    train: ['examen', 'doble', 'wifi6'], labs: ['chain'],
+    train: ['examen', 'ex23', 'doble', 'wifi6'], labs: ['chain'],
     check: [['¿En qué orden se resuelve el problema del parcial?', 'Plan de frecuencias, tabla de etapas, ruido (Friis hasta el demodulador, con T_a), calidad (SNR o P_e), linealidad (IIP total, URR o SFDR) y filtros.'],
       ['Pones un atenuador de L dB delante de todo. ¿Qué pasa con F e IIP?', 'F se multiplica por L (NF + L dB) y el IIP también sube L dB: ganas linealidad y pierdes sensibilidad.'],
       ['¿Qué ancho de banda usas para integrar el ruido al final de la cadena?', 'El del filtro más estrecho que hay después del punto que estás mirando (normalmente el de FI o el del canal).']],
-    err: ['Mezclar dB y lineal: Friis y la cascada de IIP van en lineal; URR, SFDR y niveles, en dB.', 'Olvidar la temperatura de antena cuando no es T₀.', 'Creer que más ganancia de RF siempre ayuda.'] },
+    err: ['Mezclar dB y lineal: Friis y la cascada de IIP van en lineal; URR, SFDR y niveles, en dB.', 'Al buscar dónde satura la cadena, mirar un solo bloque: hay que comprobar todos los P1dB y quedarse con el más restrictivo (examen de 2023, apartado b).', 'Olvidar la temperatura de antena cuando no es T₀.', 'Creer que más ganancia de RF siempre ayuda.'] },
 
   { f: 4, t: 'Repaso final y simulacro', tema: 'Examen', min: 150,
     idea: 'Los últimos días no son para leer teoría nueva: son para hacer problemas cronometrado y repasar solo el formulario y los fallos.',
