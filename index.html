@@ -476,6 +476,73 @@ p,li{letter-spacing:-.003em}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}.btn:active,.pillb:active,.card2:active,.glink:active,.gcard:active{transform:none}}
 @media(prefers-reduced-transparency:reduce){.hdr{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}.ddp,.sbox{background:var(--panel);backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(prefers-contrast:more){:root{--line:light-dark(#7d95b0,#6d8bab);--mute:light-dark(#2f4a6b,#bcd0e6)}.hdr{background:var(--bg);box-shadow:0 1px 0 var(--ink)}.glink,.gq,.card2,.pager a,.key{border:1px solid var(--ink)}}
+
+/* bloque Base: siglas, figuras y explicación desde cero */
+abbr.sg{text-decoration:none;border-bottom:1.5px dotted color-mix(in srgb,var(--hlt) 70%,transparent);cursor:help;font-variant:none;outline-offset:2px;border-radius:2px}
+abbr.sg:hover,abbr.sg:focus-visible{background:color-mix(in srgb,var(--hl) 14%,transparent);border-bottom-style:solid}
+#sgTip{position:fixed;z-index:9999;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-left:3px solid var(--hl);border-radius:12px;padding:10px 14px 12px;box-shadow:0 18px 40px -18px rgba(6,25,44,.55);font-size:13.5px;line-height:1.45;display:grid;gap:2px;pointer-events:auto}
+#sgTip b{font:700 15px var(--mono);color:var(--hlt)}#sgTip i{font-style:normal;font-weight:600}#sgTip span{color:var(--mute)}
+.sgses,.sgall{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:0 18px;margin:0 0 30px}
+.sgses summary,.sgall summary{cursor:pointer;padding:14px 0;font-weight:600;color:var(--hlt)}
+.sgall summary small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.sgses[open],.sgall[open]{padding-bottom:16px}
+.sggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;margin:4px 0 10px}
+.sgc{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:start;padding:8px 10px;border-radius:10px;background:var(--soft);font-size:13px;line-height:1.4}
+.sgc b{font:700 13.5px var(--mono);color:var(--hlt);overflow-wrap:anywhere}.sgc i{display:block;font-style:normal;font-weight:600;color:var(--ink)}.sgc span{color:var(--mute)}
+.sgq{width:100%;max-width:440px;border:1px solid var(--line);border-radius:999px;padding:9px 16px;background:var(--bg);margin:2px 0 10px}
+.gl{margin:0 0 30px;padding:0 0 4px}
+.gl h3{display:flex;align-items:center;gap:10px;font-size:clamp(19px,2vw,23px);margin:0 0 10px;letter-spacing:-.025em}
+.gl h3 span{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--acc);color:#fff;font:700 13px var(--mono);letter-spacing:0}
+.gl p{margin:0 0 10px;font-size:15.5px}
+.gl .gobj,.gl .gerr{margin:0 0 12px}
+.gfig{margin:14px 0 18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 12px 8px}
+.gfsc{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.gfig figcaption{font-size:13.5px;color:var(--mute);padding:6px 6px 4px;line-height:1.45}
+.gsvg{display:block;width:100%;height:auto;overflow:visible}
+.gsvg text{fill:var(--ink);font:12px var(--sans);stroke:none!important}
+.gsvg .gt{font-weight:600}.gsvg .gs{fill:var(--mute);font-size:11px}.gsvg text.gs.acc{fill:var(--acc)}
+.gsvg .ln{stroke:var(--mute);stroke-width:1.5;fill:none}.gsvg .ln.thin{stroke-width:1}
+.gsvg .ah{fill:var(--mute);stroke:none}
+.gsvg .grid{stroke:var(--line);stroke-width:1;fill:none}
+.gsvg .gb{fill:var(--panel);stroke-width:2}
+.gsvg .gw{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gsvg .tone{stroke-width:2.5;fill:none}.gsvg .dash{stroke-dasharray:5 4}
+.gsvg .gband{stroke-width:1.5;fill-opacity:.16}
+.gsvg .lvl{stroke:var(--acc);stroke-width:2.5;fill:none;stroke-linejoin:round}
+.gsvg .dot{fill:var(--panel);stroke:var(--acc);stroke-width:2.5}
+.gsvg .acc{stroke:var(--acc)}.gsvg .ah.acc,.gsvg .gband.acc,.gsvg text.acc{fill:var(--acc)}
+.gsvg .red{stroke:var(--red)}.gsvg .ah.red,.gsvg .gband.red,.gsvg text.red,.gsvg .dot.red{fill:var(--red)}
+.gsvg .amber{stroke:var(--amber)}.gsvg .ah.amber,.gsvg .gband.amber,.gsvg text.amber{fill:var(--amber)}
+.gsvg .ok{stroke:var(--ok)}.gsvg .ah.ok,.gsvg .gband.ok,.gsvg text.ok{fill:var(--ok)}
+.gsvg .hl{stroke:var(--hl)}.gsvg .ah.hl,.gsvg .gband.hl,.gsvg text.hl{fill:var(--hlt)}
+.gsvg .mute{stroke:var(--mute)}.gsvg .ah.mute,.gsvg .gband.mute,.gsvg text.mute{fill:var(--mute)}
+.gsvg text.hlt{fill:var(--hlt)}
+.gsvg .gb.acc,.gsvg .gb.red,.gsvg .gb.amber,.gsvg .gb.ok,.gsvg .gb.hl,.gsvg .gb.mute{fill:var(--panel)}
+.gtab{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0 14px}
+.gtab div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:grid;gap:2px}
+.gtab b{font:600 14px var(--mono)}.gtab span{color:var(--acc);font:600 14px var(--mono)}
+.gdef{display:grid;gap:8px;margin:10px 0 14px}
+.gdef div{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr);gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.gdef b{color:var(--hlt)}
+.gvars{margin-top:10px}.gvars h4{font:600 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.gvars table{width:100%;border-collapse:collapse;font-size:14px;background:var(--panel);border-radius:12px;overflow:hidden}
+.gvars td{padding:7px 12px;border-top:1px solid var(--line);vertical-align:top}.gvars tr:first-child td{border-top:0}
+.gvars td:first-child{white-space:nowrap;width:1%}.gvars td:last-child{color:var(--mute);white-space:nowrap;width:1%;font-size:13px}
+.gw{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--hl);border-radius:16px;padding:14px 16px;margin:12px 0 16px}
+.gwin{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-bottom:10px}
+.gwin label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
+.gwin input[type=text],.gwin select{border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--bg);min-height:38px}
+.gwin input[type=text]{width:110px;font-family:var(--mono)}
+.gwin input[type=range]{width:min(220px,48vw);accent-color:var(--acc)}
+.gwin output{font:500 13px var(--mono);min-width:6.5em;color:var(--acc)}
+.gwck input{width:18px;height:18px;accent-color:var(--acc)}
+.gwout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:8px 0}
+.gwout div{background:var(--soft);border-radius:10px;padding:8px 12px}
+.gwout small{display:block;font-size:11.5px;color:var(--mute)}.gwout b{font:600 17px var(--mono)}
+.gwleg{font-size:12.5px;color:var(--mute);margin:4px 0 6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}.gwleg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-left:8px}.gwleg i.hl{background:color-mix(in srgb,var(--hl) 35%,transparent);border:1px solid var(--hl)}.gwleg i.ok{background:color-mix(in srgb,var(--ok) 35%,transparent);border:1px solid var(--ok)}
+.gwr{font-size:14px;color:var(--ink);margin:6px 0 0}.gwr small{color:var(--mute)}
+.gwr b.ok{color:var(--ok)}.gwr b.amber{color:var(--amber)}.gwr b.red{color:var(--red)}
+@media(max-width:600px){.gdef div{grid-template-columns:minmax(0,1fr);gap:2px}.gfig{padding:8px 6px 6px;margin-left:-4px;margin-right:-4px}.gvars td:last-child{white-space:normal}.sgc{grid-template-columns:54px minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -2215,8 +2282,8 @@ const f = (x, d = 2) => (Math.abs(x) < 0.5 * 10 ** -d ? 0 : x).toFixed(d).replac
 const fHz = v => v >= 1e9 ? f(v / 1e9, 3).replace(/,?0+$/, '') + ' GHz' : v >= 1e6 ? f(v / 1e6, 3).replace(/,?0+$/, '') + ' MHz' : v >= 1e3 ? f(v / 1e3, 3).replace(/,?0+$/, '') + ' kHz' : f(v, 0) + ' Hz';
 const kTB = (T, B) => db(K * T * B * 1000);
 function math(el) {
-  if (!window.renderMathInElement) return;
-  try { renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false }); } catch (e) { }
+  if (window.renderMathInElement) try { renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false }); } catch (e) { }
+  try { glosify(el); } catch (e) { }
 }
 function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
 function cssColor(v) { const p = document.createElement('i'); p.style.color = `var(${v})`; document.body.appendChild(p); const c = getComputedStyle(p).color; p.remove(); return c; }
@@ -3165,6 +3232,357 @@ $('#btnRandom').onclick = () => go('ej-' + pickRandom());
 $('#btnReset').onclick = () => { stats = {}; store('tirt-p2-stats', stats); renderSide(); };
 window.addEventListener('hashchange', () => route());
 document.querySelector('#v-entrenar .bdeco').innerHTML = stemsSvg(9, 900, 300, 34, .22);
+// ---------- bloque Base de la guía: siglas, figuras y explicación desde cero ----------
+// Glosario: sigla -> [nombre completo, qué es en una frase]
+const GLOS = {
+  'RF': ['Radiofrecuencia', 'La frecuencia a la que viaja la señal por el aire (cientos de MHz o GHz). «Etapa de RF» = lo que va entre la antena y el primer mezclador.'],
+  'FI': ['Frecuencia intermedia', 'Frecuencia fija y más baja a la que el receptor baja la señal para amplificarla y filtrarla con comodidad. En inglés, IF.'],
+  'FI1': ['Primera frecuencia intermedia', 'En un receptor de doble conversión, la FI que sale del primer mezclador (suele ser alta).'],
+  'FI2': ['Segunda frecuencia intermedia', 'En doble conversión, la FI que sale del segundo mezclador (más baja, donde se selecciona el canal).'],
+  'OL': ['Oscilador local', 'Generador de un tono puro dentro del propio equipo. El mezclador lo multiplica por la señal para cambiarla de frecuencia. En inglés, LO.'],
+  'OL1': ['Primer oscilador local', 'El OL del primer mezclador en un receptor de doble conversión.'],
+  'OL2': ['Segundo oscilador local', 'El OL del segundo mezclador en un receptor de doble conversión.'],
+  'LNA': ['Low Noise Amplifier, amplificador de bajo ruido', 'Primer amplificador del receptor. Añade muy poco ruido y da ganancia para que el ruido de lo que viene detrás pese poco.'],
+  'PA': ['Power Amplifier, amplificador de potencia', 'Último bloque del transmisor: da la potencia que sale por la antena.'],
+  'VGA': ['Variable Gain Amplifier, amplificador de ganancia variable', 'Amplificador cuya ganancia se ajusta según lo fuerte que llegue la señal.'],
+  'AGC': ['Automatic Gain Control, control automático de ganancia', 'Lo mismo que CAG: baja la ganancia cuando la señal es fuerte para no saturar.'],
+  'CAG': ['Control automático de ganancia', 'Baja la ganancia cuando la señal llega fuerte y la sube cuando llega débil, para que el ADC y el demodulador trabajen siempre a un nivel cómodo.'],
+  'ADC': ['Analog-to-Digital Converter, conversor analógico-digital', 'Muestrea la señal y la convierte en números. Cada bit más da unos 6 dB más de SNR.'],
+  'DAC': ['Digital-to-Analog Converter, conversor digital-analógico', 'El inverso del ADC: de números a señal analógica (en el transmisor).'],
+  'A/D': ['Analógico/digital', 'Conversión de una señal analógica a números (lo hace el ADC).'],
+  'SNR': ['Signal-to-Noise Ratio, relación señal/ruido', 'Cuántas veces es mayor la potencia de la señal que la del ruido. En dB: S[dBm] − N[dBm].'],
+  'SINR': ['Signal-to-Interference-plus-Noise Ratio', 'Como la SNR, pero en el denominador va el ruido más todas las interferencias.'],
+  'CIR': ['Carrier-to-Interference Ratio, relación portadora/interferencia', 'Se escribe también C/I. Potencia de la señal útil (C, la portadora) dividida por la de la interferencia (I). En dB: C[dBm] − I[dBm]. Cuanto mayor, mejor.'],
+  'C/I': ['Relación portadora/interferencia', 'Lo mismo que CIR: potencia útil (C) entre potencia interferente (I).'],
+  'SIR': ['Signal-to-Interference Ratio', 'Relación señal/interferencia: lo mismo que CIR o C/I.'],
+  'ACLR': ['Adjacent Channel Leakage Ratio, relación de fuga al canal adyacente', 'Cuántos dB por debajo de su propia potencia «se escapa» un transmisor al canal de al lado. ACLR = 60 dB: lo que cae en el canal vecino es un millón de veces menor. Es un defecto del transmisor.'],
+  'ACS': ['Adjacent Channel Selectivity, selectividad de canal adyacente', 'Cuánto atenúa el receptor una señal que está en el canal de al lado. Es un defecto (o virtud) del receptor.'],
+  'ACIR': ['Adjacent Channel Interference Ratio', 'Combina ACLR (del transmisor vecino) y ACS (del receptor): 1/ACIR = 1/ACLR + 1/ACS, en lineal.'],
+  'ACPR': ['Adjacent Channel Power Ratio', 'Relación entre la potencia en el canal propio y la que cae en el adyacente. En la práctica, lo mismo que ACLR.'],
+  'NF': ['Noise Figure, figura de ruido', 'Cuántos dB empeora la SNR al pasar por un bloque (a 290 K). NF = 10·log F. Un LNA bueno: 1 dB; un mezclador: 8–10 dB.'],
+  'IIP3': ['Input third-order Intercept Point', 'Punto de intercepción de 3.er orden referido a la entrada: mide lo lineal que es un bloque. Cuanto más alto (en dBm), mejor.'],
+  'OIP3': ['Output third-order Intercept Point', 'El mismo punto de intercepción, referido a la salida: OIP3 = IIP3 + G.'],
+  'IIP': ['Input Intercept Point', 'Punto de intercepción referido a la entrada (de orden m). Mide la linealidad.'],
+  'IM3': ['Intermodulación de 3.er orden', 'Productos espurios en 2f₁ − f₂ y 2f₂ − f₁ que crea un bloque no lineal con dos tonos. Caen cerca de la señal útil.'],
+  'URR': ['Rechazo entre señal útil y espurio', 'Diferencia en dB entre la señal y el espurio de intermodulación que crean los interferentes.'],
+  'SFDR': ['Spurious-Free Dynamic Range, margen dinámico libre de espurios', 'Rango de potencias en el que la señal está por encima del ruido sin que asomen espurios de intermodulación.'],
+  'EVM': ['Error Vector Magnitude, magnitud del vector error', 'Distancia media entre los puntos recibidos de la constelación y los ideales, en % o en dB.'],
+  'MER': ['Modulation Error Ratio', 'La EVM expresada como relación en dB: MER = −20·log EVM.'],
+  'PAPR': ['Peak-to-Average Power Ratio', 'Relación entre la potencia de pico y la media de una señal. OFDM tiene un PAPR alto.'],
+  'PMEPR': ['Peak-to-Mean Envelope Power Ratio', 'PAPR calculado sobre la envolvente compleja; el de la señal de RF es 3 dB mayor.'],
+  'IR': ['Image Rejection, rechazo de imagen', 'Cuántos dB atenúa el receptor la frecuencia imagen respecto a la señal útil.'],
+  'IRR': ['Image Rejection Ratio, relación de rechazo de imagen', 'Lo mismo que IR: cuántos dB queda la imagen por debajo de la señal útil.'],
+  'IRM': ['Image Reject Mixer, mezclador de rechazo de imagen', 'Mezclador con dos ramas en cuadratura (I/Q) que cancela la imagen por fase, sin filtro.'],
+  'I/Q': ['En fase / en cuadratura', 'Dos copias de la señal mezcladas con el OL a 0° (I, in-phase) y a 90° (Q, quadrature). Combinándolas se puede cancelar la imagen.'],
+  'BLS': ['Banda lateral superior', 'La parte del espectro por encima del OL (f_OL + f_FI).'],
+  'BLI': ['Banda lateral inferior', 'La parte del espectro por debajo del OL (f_OL − f_FI).'],
+  'SSB': ['Single Side Band, banda lateral única', 'Se aprovecha solo una banda lateral. La NF SSB de un mezclador es unos 3 dB peor que la DSB porque el ruido de la imagen también entra.'],
+  'DSB': ['Double Side Band, doble banda lateral', 'Se aprovechan las dos bandas laterales del OL (señal e imagen).'],
+  'PIRE': ['Potencia isótropa radiada equivalente', 'Potencia del transmisor más la ganancia de su antena: PIRE = P_T + G_T (en dB). Es la potencia que tendría que radiar una antena que emite igual en todas direcciones para dar el mismo nivel. En inglés, EIRP.'],
+  'EIRP': ['Equivalent Isotropic Radiated Power', 'Lo mismo que PIRE: P_T + G_T.'],
+  'dBm': ['Decibelios referidos a 1 mW', 'Potencia absoluta: 0 dBm = 1 mW, 30 dBm = 1 W, −30 dBm = 1 µW.'],
+  'dBW': ['Decibelios referidos a 1 W', 'Potencia absoluta: 0 dBW = 1 W = 30 dBm.'],
+  'dBc': ['Decibelios relativos a la portadora', 'Nivel de algo (un armónico, un espurio) comparado con la señal principal. −40 dBc = 10 000 veces más débil que la portadora.'],
+  'dBi': ['Decibelios respecto a una antena isótropa', 'Ganancia de una antena comparada con una ideal que radia igual en todas direcciones.'],
+  'dBµV': ['Decibelios referidos a 1 µV', 'Tensión absoluta: 0 dBµV = 1 µV. En 50 Ω, P[dBm] = V[dBµV] − 107.'],
+  'ppm': ['Partes por millón', 'Error relativo de un oscilador: 1 ppm = 10⁻⁶. A 900 MHz, 1 ppm = 900 Hz.'],
+  'FEM': ['Fuerza electromotriz', 'La tensión «en vacío» de un generador o de una antena, antes de su resistencia interna. En carga adaptada, la tensión en bornes es la mitad (6 dB menos).'],
+  'DC': ['Direct Current, continua', 'Componente de frecuencia cero (0 Hz). El «offset de DC» es un nivel de continua que se cuela en la señal.'],
+  'UIT': ['Unión Internacional de Telecomunicaciones', 'Organismo de la ONU que reparte el espectro radioeléctrico a escala mundial.'],
+  'CNAF': ['Cuadro Nacional de Atribución de Frecuencias', 'Documento que dice qué servicio puede usar cada banda de frecuencias en España.'],
+  'TX': ['Transmisor', 'El equipo que emite.'], 'Tx': ['Transmisor', 'El equipo que emite.'],
+  'RX': ['Receptor', 'El equipo que recibe.'], 'Rx': ['Receptor', 'El equipo que recibe.'],
+  'OFDM': ['Orthogonal Frequency Division Multiplexing', 'Modulación con muchas subportadoras a la vez (Wi-Fi, LTE, 5G). Tiene picos altos (PAPR alto).'],
+  'QAM': ['Quadrature Amplitude Modulation', 'Modulación que cambia amplitud y fase: 16-QAM lleva 4 bits por símbolo.'],
+  'QPSK': ['Quadrature Phase Shift Keying', 'Modulación de 4 fases: 2 bits por símbolo.'],
+  'BPSK': ['Binary Phase Shift Keying', 'Modulación de 2 fases: 1 bit por símbolo.'],
+  'AM': ['Modulación de amplitud', 'La información va en la amplitud de la portadora.'],
+  'FM': ['Modulación de frecuencia', 'La información va en la frecuencia instantánea de la portadora.'],
+  'FDD': ['Frequency Division Duplex', 'Transmitir y recibir a la vez en dos frecuencias distintas (subida y bajada).'],
+  'PLL': ['Phase-Locked Loop, lazo de enganche de fase', 'Circuito que hace que un oscilador copie la fase de una referencia muy estable. Con él se construye el OL.'],
+  'VCO': ['Voltage-Controlled Oscillator, oscilador controlado por tensión', 'Oscilador cuya frecuencia cambia con una tensión. Es el corazón de un PLL.'],
+  'ENR': ['Excess Noise Ratio', 'Cuánto ruido de más da una fuente de ruido encendida respecto a 290 K. Se usa en el método del factor Y.'],
+  'DUT': ['Device Under Test', 'El dispositivo que se está midiendo.'],
+  'ADS': ['Advanced Design System', 'Simulador de circuitos de RF de Keysight que se usa en las prácticas.'],
+  'BW': ['Bandwidth, ancho de banda', 'Rango de frecuencias que ocupa una señal o que deja pasar un filtro.'],
+  'GSM': ['Global System for Mobile communications', 'Telefonía móvil 2G, canales de 200 kHz.'],
+  'LTE': ['Long Term Evolution', 'Telefonía móvil 4G, basada en OFDM.'],
+  'BER': ['Bit Error Rate', 'Proporción de bits recibidos con error.'],
+  'P1dB': ['Punto de compresión de 1 dB', 'Potencia a la que la ganancia de un bloque ha caído 1 dB respecto a la de pequeña señal.']
+};
+const GLOS_KEYS = Object.keys(GLOS).sort((a, b) => b.length - a.length);
+const GLOS_RE = new RegExp('(?<![\\wÀ-ÿµ/])(' + GLOS_KEYS.map(k => k.replace(/[/]/g, '\\/')).join('|') + ')(?![\\wÀ-ÿµ/])', 'g');
+const GLOS_SKIP = 'a,abbr,button,input,select,option,textarea,script,style,code,kbd,svg,h1,h2,h3,h4,label,.katex,[data-noglos]';
+// Envuelve cada sigla conocida en <abbr class="sg"> con su explicación (tooltip). No toca fórmulas.
+function glosify(root) {
+  if (!root || !root.querySelectorAll) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => {
+    const p = n.parentElement; if (!p || !n.nodeValue || !/[A-Za-z]/.test(n.nodeValue) || /[$\\]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+    if (p.closest(GLOS_SKIP)) return NodeFilter.FILTER_REJECT;
+    GLOS_RE.lastIndex = 0; return GLOS_RE.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
+  const list = []; while (w.nextNode()) list.push(w.currentNode);
+  list.forEach(n => {
+    const t = n.nodeValue, frag = document.createDocumentFragment(); let last = 0; GLOS_RE.lastIndex = 0; let m;
+    while ((m = GLOS_RE.exec(t))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+      const a = document.createElement('abbr'); a.className = 'sg'; a.dataset.sg = m[1]; a.tabIndex = 0; a.textContent = m[1]; a.setAttribute('aria-label', m[1] + ': ' + GLOS[m[1]][0]);
+      frag.appendChild(a); last = m.index + m[1].length;
+    }
+    if (last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+    n.parentNode.replaceChild(frag, n);
+  });
+}
+// Tooltip único para todas las siglas (ratón, teclado y toque)
+(function () {
+  let tip = null, cur = null, t0 = 0;
+  const show = a => {
+    if (!tip) { tip = document.createElement('div'); tip.id = 'sgTip'; tip.setAttribute('role', 'tooltip'); document.body.appendChild(tip); }
+    const g = GLOS[a.dataset.sg]; if (!g) return; if (cur !== a) t0 = Date.now(); cur = a;
+    tip.innerHTML = `<b>${a.dataset.sg}</b><i>${g[0]}</i><span>${g[1]}</span>`; tip.hidden = false;
+    const r = a.getBoundingClientRect(), tw = Math.min(320, innerWidth - 16); tip.style.width = tw + 'px';
+    const th = tip.offsetHeight; let x = r.left + r.width / 2 - tw / 2; x = Math.max(8, Math.min(innerWidth - tw - 8, x));
+    let y = r.top - th - 8; if (y < 8) y = r.bottom + 8; tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  };
+  const hide = () => { if (tip) tip.hidden = true; cur = null; };
+  document.addEventListener('mouseover', e => { const a = e.target.closest && e.target.closest('abbr.sg'); if (a) show(a); else if (cur && !(e.target.closest && e.target.closest('#sgTip'))) hide(); });
+  document.addEventListener('focusin', e => { const a = e.target.closest && e.target.closest('abbr.sg'); if (a) show(a); });
+  document.addEventListener('focusout', e => { if (e.target.closest && e.target.closest('abbr.sg')) hide(); });
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('abbr.sg'); if (a) { if (cur === a && tip && !tip.hidden && Date.now() - t0 > 400) hide(); else show(a); } else if (!(e.target.closest && e.target.closest('#sgTip'))) hide(); });
+  addEventListener('scroll', hide, { passive: true });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+})();
+const glosChips = keys => keys.filter(k => GLOS[k]).map(k => `<div class="sgc"><b>${k}</b><span><i>${GLOS[k][0]}</i>${GLOS[k][1]}</span></div>`).join('');
+function glosPanel() {
+  const keys = Object.keys(GLOS).filter(k => !/^(Tx|Rx|FI1|FI2|OL1|OL2)$/.test(k)).sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
+  return `<details class="sgall" id="glosario"><summary>Glosario de siglas y unidades <small>${keys.length} términos · también puedes tocar cualquier sigla subrayada para ver qué significa</small></summary><input type="search" class="sgq" placeholder="Busca una sigla o palabra (p. ej. CIR, imagen, ruido)" aria-label="Buscar en el glosario" data-noglos><div class="sggrid" data-noglos>${glosChips(keys)}</div></details>`;
+}
+document.addEventListener('input', e => {
+  if (!e.target.classList || !e.target.classList.contains('sgq')) return;
+  const q = e.target.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  e.target.nextElementSibling.querySelectorAll('.sgc').forEach(c => { c.hidden = q && !c.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(q); });
+});
+
+// ---------- figuras SVG ----------
+const gArrow = (x1, y1, x2, y2, c = 'ln') => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7; return `<path class="${c}" d="M${x1} ${y1}L${x2} ${y2}"/><path class="ah ${c}" d="M${x2} ${y2}L${(x2 - h * Math.cos(a - .45)).toFixed(1)} ${(y2 - h * Math.sin(a - .45)).toFixed(1)}L${(x2 - h * Math.cos(a + .45)).toFixed(1)} ${(y2 - h * Math.sin(a + .45)).toFixed(1)}Z"/>`; };
+const gHead = (cx, cy, x, y, c) => { const a = Math.atan2(y - cy, x - cx), h = 8; return `<path class="ah ${c}" d="M${x} ${y}L${(x - h * Math.cos(a - .45)).toFixed(1)} ${(y - h * Math.sin(a - .45)).toFixed(1)}L${(x - h * Math.cos(a + .45)).toFixed(1)} ${(y - h * Math.sin(a + .45)).toFixed(1)}Z"/>`; };
+const gTxt = (x, y, t, c = '', an = 'middle') => `<text x="${x}" y="${y}" text-anchor="${an}"${c ? ` class="${c}"` : ''}>${t}</text>`;
+const gSvg = (W, H, body, aria, minW) => `<svg class="gsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${aria}" style="min-width:${minW || Math.min(W, 520)}px">${body}</svg>`;
+const gFig = (svg, cap) => `<figure class="gfig"><div class="gfsc">${svg}</div>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
+// Cadena de bloques: k = ant | amp | filt | lp | mix | box
+function gChain(items, aria, o = {}) {
+  const bw = o.bw || 76, gap = o.gap || 30, x0 = 12, n = items.length, W = x0 * 2 + n * bw + (n - 1) * gap, yc = 78, hasOL = items.some(i => i.k === 'mix'), H = hasOL ? 168 : 112;
+  let s = '';
+  items.forEach((it, i) => {
+    const x = x0 + i * (bw + gap), cx = x + bw / 2, c = it.c || 'acc';
+    if (i) s += gArrow(x - gap + 3, yc, x + 2, yc);
+    if (it.k === 'amp') s += `<path class="gb ${c}" d="M${cx - 22} ${yc - 22}L${cx + 24} ${yc}L${cx - 22} ${yc + 22}Z"/>`;
+    else if (it.k === 'filt' || it.k === 'lp') s += `<rect class="gb ${c}" x="${cx - 26}" y="${yc - 20}" width="52" height="40" rx="6"/>` + (it.k === 'filt' ? `<path class="gw ${c}" d="M${cx - 18} ${yc + 10}C${cx - 8} ${yc + 10} ${cx - 9} ${yc - 10} ${cx} ${yc - 10}C${cx + 9} ${yc - 10} ${cx + 8} ${yc + 10} ${cx + 18} ${yc + 10}"/>` : `<path class="gw ${c}" d="M${cx - 18} ${yc - 8}H${cx + 1}C${cx + 10} ${yc - 8} ${cx + 9} ${yc + 10} ${cx + 18} ${yc + 10}"/>`);
+    else if (it.k === 'mix') s += `<circle class="gb ${c}" cx="${cx}" cy="${yc}" r="20"/><path class="gw ${c}" d="M${cx - 13} ${yc - 13}L${cx + 13} ${yc + 13}M${cx + 13} ${yc - 13}L${cx - 13} ${yc + 13}"/>` + gArrow(cx, yc + 60, cx, yc + 23) + `<circle class="gb amber" cx="${cx}" cy="${yc + 72}" r="12"/><path class="gw amber" d="M${cx - 7} ${yc + 72}q3.5 -7 7 0t7 0"/>` + gTxt(cx + 18, yc + 70, it.ol || 'OL', 'gt amber', 'start') + (it.ols ? gTxt(cx + 18, yc + 83, it.ols, 'gs', 'start') : '');
+    else if (it.k === 'ant') s += `<path class="gw ${c}" d="M${cx} ${yc}V${yc - 14}M${cx - 16} ${yc - 32}L${cx} ${yc - 14}L${cx + 16} ${yc - 32}${i ? `M${x} ${yc}H${cx}` : ''}${i < n - 1 ? `M${cx} ${yc}H${x + bw}` : ''}"/>`;
+    else s += `<rect class="gb ${c}" x="${cx - bw / 2 + 4}" y="${yc - 20}" width="${bw - 8}" height="40" rx="8"/>` + gTxt(cx, yc + 4.5, it.in || '', 'gt');
+    s += gTxt(cx, it.k === 'ant' ? 20 : 22, it.t, 'gt' + (it.tc ? ' ' + it.tc : ''));
+    [].concat(it.s || []).forEach((l, j) => { s += gTxt(cx, (it.k === 'ant' ? 34 : 36) + j * 12.5, l, 'gs'); });
+  });
+  return gSvg(W, H, s, aria, o.min);
+}
+// Espectro: líneas (tonos), bandas (filtros) y flechas de traslado
+function gSpec(o) {
+  const W = o.W || 640, L = 24, Rr = W - 34, top = o.top || 46, base = o.base || 168, X = f => L + (f - o.a) / (o.b - o.a) * (Rr - L), Hh = base - top;
+  let s = '';
+  (o.bands || []).forEach(b => { const x1 = X(b.a), x2 = X(b.b), y = base - (b.h || .9) * Hh, e = Math.min(14, (x2 - x1) / 4); s += `<path class="gband ${b.c || 'hl'}" d="M${x1 - e} ${base}C${x1} ${base} ${x1 - e / 2} ${y} ${x1 + e} ${y}H${x2 - e}C${x2 + e / 2} ${y} ${x2} ${base} ${x2 + e} ${base}Z"/>` + (b.l ? (b.in ? gTxt(x1 + e + 2, y + 14, b.l, 'gs ' + (b.c || 'hl'), 'start') : gTxt((x1 + x2) / 2, y - 6, b.l, 'gs ' + (b.c || 'hl'))) : ''); });
+  s += gArrow(L - 6, base, W - 12, base) + gTxt(W - 12, base + 30, o.unit ? 'f (' + o.unit + ')' : 'f', 'gs', 'end');
+  (o.ticks || []).forEach(t => { const x = X(t); s += `<path class="ln" d="M${x} ${base}v5"/>` + gTxt(x, base + 18, String(t).replace('.', ','), 'gs'); });
+  (o.lines || []).forEach(l => { const x = X(l.f), y = base - l.h * Hh; s += `<path class="tone ${l.c || 'acc'}${l.d ? ' dash' : ''}" d="M${x} ${base}V${y + 6}"/><path class="ah ${l.c || 'acc'}" d="M${x} ${y}l-5 9h10z"/>` + (l.l ? gTxt(x + (l.dx || 0), y - (l.s ? 20 : 7), l.l, 'gt ' + (l.c || 'acc')) : '') + (l.s ? gTxt(x + (l.dx || 0), y - 7, l.s, 'gs') : ''); });
+  (o.spans || []).forEach(p => { const x1 = X(p.f1), x2 = X(p.f2), y = p.y || top - 20; s += `<path class="ln thin" d="M${x1} ${y - 5}v10M${x2} ${y - 5}v10M${x1} ${y}H${x2}"/>` + gTxt((x1 + x2) / 2, y - 6, p.l, 'gs'); });
+  (o.arcs || []).forEach(a => { const x1 = X(a.f1), x2 = X(a.f2), y0 = base + 26, yc = base + 26 + (a.dy || 22); s += `<path class="ln ${a.c || ''} dash" d="M${x1} ${y0}Q${(x1 + x2) / 2} ${yc + 14} ${x2} ${y0}"/>${gHead((x1 + x2) / 2, yc + 14, x2, y0, a.c || '')}` + (a.l ? gTxt((x1 + x2) / 2, yc + 22, a.l, 'gs') : ''); });
+  return gSvg(W, base + (o.arcs ? 26 + Math.max(...o.arcs.map(a => a.dy || 22)) + 32 : 34), s, o.aria || 'espectro', o.min);
+}
+// Diagrama de niveles (dBm a lo largo de la cadena)
+function gLevels(o) {
+  const W = 640, L = 64, Rr = W - (o.margin ? 150 : 50), top = 30, base = 206, n = o.v.length, X = i => L + 20 + i * (Rr - L - 20) / (n - 1), Y = v => top + (o.hi - v) / (o.hi - o.lo) * (base - top);
+  let s = '';
+  for (let v = Math.ceil(o.lo / o.step) * o.step; v <= o.hi; v += o.step) s += `<path class="grid" d="M${L} ${Y(v)}H${Rr + 10}"/>` + gTxt(L - 6, Y(v) + 4, String(v).replace('-', '−'), 'gs', 'end');
+  s += gTxt(L - 30, top - 8, o.unit || 'dBm', 'gs', 'start');
+  if (o.ref) s += `<path class="tone red dash" d="M${L} ${Y(o.ref.v)}H${Rr + 10}"/>` + gTxt(L + 6, Y(o.ref.v) - 6, o.ref.l, 'gt red', 'start');
+  if (o.margin) { const x = X(n - 1) + 30, y1 = Y(o.v[n - 1]), y2 = Y(o.ref.v); s += `<path class="ln ok" d="M${x - 5} ${y1}h10M${x - 5} ${y2}h10M${x} ${y1}V${y2}"/>` + gTxt(x + 8, (y1 + y2) / 2 + 4, o.margin, 'gt ok', 'start'); }
+  let d = '';
+  o.v.forEach((v, i) => { d += (i ? `H${X(i)}` : `M${X(i)} ${Y(v)}`) + (i ? `V${Y(v)}` : ''); });
+  s += `<path class="lvl" d="${d}"/>`;
+  o.v.forEach((v, i) => { s += `<circle class="dot" cx="${X(i)}" cy="${Y(v)}" r="4.5"/>` + gTxt(X(i) + (i ? 0 : 0), Y(v) + (o.below && o.below[i] ? 18 : -10), (o.vl ? o.vl[i] : String(v).replace('.', ',').replace('-', '−')), 'gt'); });
+  (o.d || []).forEach((t, i) => { if (t) s += gTxt((X(i) + X(i + 1)) / 2, Math.min(Y(o.v[i]), Y(o.v[i + 1])) - 8 + (o.dy ? o.dy[i] || 0 : 0), t, 'gs acc'); });
+  o.st.forEach((t, i) => { [].concat(t).forEach((l, j) => { s += gTxt(X(i), base + 18 + j * 13, l, j ? 'gs' : 'gt'); }); });
+  return gSvg(W, base + 44, s, o.aria || 'diagrama de niveles', 520);
+}
+
+// ---------- widgets interactivos ----------
+function gwDb(v, u) {
+  const mW = u === 'dBm' ? 10 ** (v / 10) : u === 'mW' ? v : u === 'W' ? v * 1000 : u === 'dBW' ? 10 ** (v / 10) * 1000 : u === 'uV' ? (v * 1e-6) ** 2 / 50 * 1000 : 10 ** ((v - 107) / 10);
+  if (!(mW > 0) || !isFinite(mW)) return '<p class="gwr">Escribe un número positivo (en dBm, dBW y dBµV también vale negativo).</p>';
+  const dBm = 10 * Math.log10(mW), W = mW / 1000, V = Math.sqrt(W * 50), k = Math.floor(dBm / 10), r = dBm - 10 * k;
+  const nice = x => { const e = Math.floor(Math.log10(Math.abs(x))), p = ['p', 'n', 'µ', 'm', '', 'k']; const i = Math.max(0, Math.min(5, Math.floor((e + 12) / 3))); return f(x / 10 ** (3 * i - 12), Math.abs(x / 10 ** (3 * i - 12)) >= 100 ? 0 : Math.abs(x / 10 ** (3 * i - 12)) >= 10 ? 1 : 2) + ' ' + p[i]; };
+  return `<div class="gwout"><div><small>en dBm</small><b>${f(dBm, 2).replace('-', '−')}</b></div><div><small>en vatios</small><b>${nice(W)}W</b></div><div><small>tensión eficaz en 50 Ω</small><b>${nice(V)}V</b></div><div><small>FEM (generador adaptado)</small><b>${nice(2 * V)}V</b></div></div>
+<p class="gwr">Truco mental: ${f(dBm, 1).replace('-', '−')} dBm = ${10 * k} dB + ${f(r, 1)} dB → 1 mW · 10<sup>${k}</sup> · ${f(10 ** (r / 10), 2)} ≈ ${nice(W)}W. Cada 10 dB es ×10; los ${f(r, 1)} dB que sobran son ×${f(10 ** (r / 10), 2)} ${Math.abs(r - 3) < .3 ? '(≈ ×2)' : Math.abs(r - 6) < .3 ? '(≈ ×4)' : Math.abs(r - 7) < .3 ? '(≈ ×5)' : Math.abs(r - 9) < .3 ? '(≈ ×8)' : ''}.</p>`;
+}
+function gwPlan(fRF, fFI, sup) {
+  if (!(fRF > 0 && fFI > 0) || fFI >= fRF) return '<p class="gwr">La FI tiene que ser menor que la RF.</p>';
+  const fOL = sup ? fRF + fFI : fRF - fFI, fIM = sup ? fRF + 2 * fFI : fRF - 2 * fFI, sum = fRF + fOL, rel = 200 * fFI / fRF;
+  const hi = Math.max(fIM, fOL, fRF) * 1.12, lo = 0, st = hi > 600 ? 200 : hi > 300 ? 100 : hi > 120 ? 50 : hi > 60 ? 20 : 10, ticks = []; for (let t = 0; t < hi * .97; t += st) ticks.push(t);
+  const svg = gSpec({ a: lo, b: hi, unit: 'MHz', ticks, aria: 'espectro del plan de frecuencias',
+    bands: [{ a: fRF * .96, b: fRF * 1.04, h: .45, c: 'hl' }, { a: fFI * .85, b: fFI * 1.15, h: .45, c: 'ok' }],
+    lines: [{ f: fRF, h: .72, c: 'acc', l: 'RF', s: f(fRF, 1), dx: sup ? -10 : 10 }, { f: fOL, h: .84, c: 'amber', l: 'OL', s: f(fOL, 1) }, { f: fIM, h: .72, c: 'red', l: 'imagen', s: f(fIM, 1), dx: sup ? 14 : -14 }, { f: fFI, h: .6, c: 'ok', l: 'FI', s: f(fFI, 1) }],
+    spans: [{ f1: Math.min(fRF, fIM), f2: Math.max(fRF, fIM), l: '2·f_FI = ' + f(2 * fFI, 1) + ' MHz', y: 22 }],
+    arcs: [{ f1: fRF, f2: fFI, c: 'acc', l: 'RF baja a FI', dy: 10 }, { f1: fIM, f2: fFI, c: 'red', l: 'la imagen también', dy: 26 }] });
+  const dif = rel > 20 ? ['fácil', 'ok', 'la imagen está lejos: un preselector normal la atenúa sin problema'] : rel > 5 ? ['posible', 'amber', 'hace falta un filtro de RF bastante selectivo'] : ['muy difícil', 'red', 'la imagen está pegada a la señal: casi ningún filtro de RF puede separarlas (sube la FI o usa doble conversión o I/Q)'];
+  return `<div class="gfsc">${svg}</div><p class="gwleg"><i class="hl"></i>preselector (filtro de RF delante del mezclador) <i class="ok"></i>filtro de FI</p><div class="gwout"><div><small>OL ${sup ? 'supradino (por encima)' : 'infradino (por debajo)'}</small><b>${f(fOL, 1)} MHz</b></div><div><small>imagen = 2·f_OL − f_RF</small><b>${f(fIM, 1)} MHz</b></div><div><small>suma (se filtra)</small><b>${f(sum, 1)} MHz</b></div><div><small>separación imagen–señal</small><b>${f(rel, 1)} %</b></div></div><p class="gwr">Filtrar la imagen aquí es <b class="${dif[1]}">${dif[0]}</b>: ${dif[2]}. <small>(Regla orientativa: separación relativa por encima del 20 %, fácil; por debajo del 5 %, muy difícil.)</small></p>`;
+}
+function gwIQ(AdB, th) {
+  const A = 10 ** (AdB / 20), irr = t => { const c = Math.cos(t * Math.PI / 180); return 10 * Math.log10((1 + A * A + 2 * A * c) / Math.max(1e-12, 1 + A * A - 2 * A * c)); };
+  const W = 640, L = 50, Rr = 610, top = 26, base = 200, X = t => L + t / 10 * (Rr - L), Y = v => top + (70 - Math.min(70, v)) / 60 * (base - top);
+  let s = ''; for (let v = 10; v <= 70; v += 10) s += `<path class="grid" d="M${L} ${Y(v)}H${Rr}"/>` + gTxt(L - 6, Y(v) + 4, v, 'gs', 'end');
+  for (let t = 0; t <= 10; t += 2) s += gTxt(X(t), base + 16, t + '°', 'gs');
+  s += gTxt(L + 6, top - 4, 'IR (dB)', 'gs', 'start') + gTxt(Rr, base + 32, 'error de fase θ', 'gs', 'end');
+  let d = ''; for (let t = 0.05; t <= 10.001; t += 0.05) d += (d ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(irr(t)).toFixed(1);
+  const v = irr(Math.max(th, 0.0001));
+  s += `<path class="lvl" d="${d}"/><path class="tone red dash" d="M${X(th)} ${base}V${Y(v)}"/><circle class="dot red" cx="${X(th)}" cy="${Y(v)}" r="6"/>`;
+  return `<div class="gfsc">${gSvg(W, base + 38, s, 'rechazo de imagen frente al error de fase', 480)}</div><div class="gwout"><div><small>rechazo de imagen</small><b>${v > 99 ? '∞ (perfecto)' : f(v, 1) + ' dB'}</b></div><div><small>la imagen sale</small><b>${v > 99 ? '—' : Math.round(10 ** (v / 10)).toLocaleString('es-ES') + ' veces más débil'}</b></div><div><small>EVM que deja (≈ 1/√IRR)</small><b>${v > 99 ? '0 %' : f(100 / Math.sqrt(10 ** (v / 10)), 2) + ' %'}</b></div></div>`;
+}
+const GW = {
+  db: el => { const v = parseFloat(el.querySelector('[name=v]').value.replace(',', '.')), u = el.querySelector('[name=u]').value; el.querySelector('.gwres').innerHTML = gwDb(v, u); },
+  plan: el => { const g = n => +el.querySelector(`[name=${n}]`).value; el.querySelector('[data-o=rf]').textContent = g('rf') + ' MHz'; el.querySelector('[data-o=fi]').textContent = g('fi') + ' MHz'; el.querySelector('.gwres').innerHTML = gwPlan(g('rf'), g('fi'), el.querySelector('[name=sup]').checked); },
+  iq: el => { const g = n => +el.querySelector(`[name=${n}]`).value; el.querySelector('[data-o=a]').textContent = f(g('a'), 2) + ' dB'; el.querySelector('[data-o=t]').textContent = f(g('t'), 1) + '°'; el.querySelector('.gwres').innerHTML = gwIQ(g('a'), g('t')); }
+};
+const gwInit = root => root.querySelectorAll('[data-gw]').forEach(el => GW[el.dataset.gw](el));
+document.addEventListener('input', e => { const w = e.target.closest && e.target.closest('[data-gw]'); if (w) GW[w.dataset.gw](w); });
+document.addEventListener('change', e => { const w = e.target.closest && e.target.closest('[data-gw]'); if (w) GW[w.dataset.gw](w); });
+
+// ---------- contenido de las sesiones 1 a 4 ----------
+const R = String.raw;
+const gStep = (n, t, body) => `<div class="gl"><h3><span>${n}</span>${t}</h3>${body}</div>`;
+const gEj = (q, steps, c) => `<div class="ej"><div class="ejh">Ejemplo paso a paso</div><p class="ejq">${q}</p><ol>${steps.map(x => `<li>${x}</li>`).join('')}</ol>${c ? `<p class="ejc">${c}</p>` : ''}</div>`;
+const gIk = t => `<p class="ik"><b>Idea clave.</b> ${t}</p>`;
+
+const GBASE = [
+// ===== Sesión 1: decibelios =====
+{ sg: ['dB', 'dBm', 'dBW', 'dBc', 'dBi', 'dBµV', 'FEM', 'SNR'],
+  vars: [[R`P`, 'potencia', 'W, mW o dBm'], [R`a`, 'relación entre dos potencias expresada en decibelios', 'dB'], [R`G`, 'ganancia: cuánto multiplica un bloque la potencia (si es menor que 1, pierde)', 'veces o dB'], [R`L`, 'pérdida o atenuación: L = 1/G (un cable de 3 dB tiene L = 2)', 'veces o dB'], [R`S`, 'densidad espectral: potencia por cada Hz de ancho de banda', 'dBm/Hz'], [R`B`, 'ancho de banda', 'Hz'], [R`kT_0`, 'ruido térmico por Hz a 290 K (k = constante de Boltzmann)', '−174 dBm/Hz'], [R`V_{ef}`, 'tensión eficaz (rms) en la carga', 'V'], [R`R`, 'resistencia de la carga (en RF casi siempre 50 Ω)', 'Ω'], [R`E`, 'FEM: tensión del generador en vacío', 'V']],
+  learn: [
+  gStep(1, '¿Por qué no usamos vatios y ya está?', R`<p>Porque en radio los números son ridículamente distintos. Una estación base emite unos <b>80 W</b>; tu móvil, a unos kilómetros, recibe <b>0,000 000 002 W</b>. Escribirlo así es incómodo y multiplicar ganancias y pérdidas con tantos ceros es una fuente de errores.</p><p>El decibelio es simplemente <b>contar ceros</b>: cada factor 10 son 10 dB. Así 80 W pasan a ser 49 dBm y 2 nW, −57 dBm. Y lo mejor: las multiplicaciones se convierten en <b>sumas</b>.</p>`
+  + gFig(gSpec({ a: -130, b: 60, unit: 'dBm', ticks: [-120, -90, -60, -30, 0, 30], aria: 'regla de potencias en dBm', top: 60, base: 150,
+      lines: [{ f: -121, h: .5, c: 'red', l: 'ruido', s: '200 kHz' }, { f: -100, h: .8, c: 'mute', l: 'sensibilidad', s: 'típica' }, { f: -57, h: .5, c: 'acc', l: 'móvil recibe', s: '2 nW' }, { f: 0, h: .8, c: 'ok', l: '1 mW', s: '0 dBm' }, { f: 30, h: .5, c: 'amber', l: '1 W', s: '30 dBm' }, { f: 49, h: .85, c: 'amber', l: 'estación', s: '80 W' }] }),
+    'Las potencias de una radio, en dBm. Entre el ruido de un canal (−121 dBm) y lo que emite una estación base (49 dBm) hay 170 dB: 17 ceros.')),
+  gStep(2, 'La definición, en una línea', R`<p>Un decibelio compara <b>dos potencias</b>:</p><div class="key">$$a\,[\mathrm{dB}]=10\log_{10}\frac{P_1}{P_2}\qquad\Longleftrightarrow\qquad \frac{P_1}{P_2}=10^{a/10}$$</div><p>Si en vez de comparar con otra potencia cualquiera comparas siempre con <b>1 mW</b>, tienes una potencia <b>absoluta</b>: eso es el <b>dBm</b>. Con 1 W es el dBW (dBm = dBW + 30).</p><p>Solo necesitas memorizar dos reglas; todo lo demás sale de combinarlas:</p>`
+  + `<div class="gtab"><div><b>×10</b><span>+10 dB</span></div><div><b>×2</b><span>+3 dB</span></div><div><b>×100</b><span>+20 dB</span></div><div><b>×4</b><span>+6 dB</span></div><div><b>×½</b><span>−3 dB</span></div><div><b>×1/10</b><span>−10 dB</span></div><div><b>×5 = ×10 ÷ 2</b><span>+10 − 3 = +7 dB</span></div><div><b>×8 = ×2·2·2</b><span>+9 dB</span></div></div>`
+  + gEj('¿Cuántos dBm son 200 mW? ¿Y 0,5 W?', [R`Descompón en factores conocidos: $200\,\mathrm{mW}=1\,\mathrm{mW}\cdot100\cdot2$.`, R`Cada factor suma sus dB: $0+20+3=23\,\mathrm{dBm}$.`, R`$0{,}5\,\mathrm{W}=500\,\mathrm{mW}=1\,\mathrm{mW}\cdot1000\cdot\tfrac12\Rightarrow 30-3=27\,\mathrm{dBm}$.`], 'Al revés: −27 dBm = −30 + 3 → 1 µW · 2 = 2 µW.')),
+  gStep(3, 'dB, dBm, dBc, dBi: ¿cuál es cuál?', R`<p>Todos son el mismo decibelio; lo que cambia es <b>con qué se compara</b>. La pista está en la letra del final:</p><div class="gdef"><div><b>dB</b><span>Una <b>relación</b> (sin unidades): ganancia de un amplificador, pérdida de un cable, una SNR.</span></div><div><b>dBm</b><span>Una <b>potencia</b> absoluta, comparada con 1 mW.</span></div><div><b>dBc</b><span>Un nivel comparado con la <b>portadora</b> (la señal principal): «el armónico está a −40 dBc».</span></div><div><b>dBi</b><span>La ganancia de una <b>antena</b> comparada con una isótropa (que radia igual hacia todos lados).</span></div><div><b>dBm/Hz</b><span>Una <b>densidad</b>: potencia en cada Hz de ancho de banda.</span></div></div>`
+  + gIk(R`Las cuentas que tienen sentido: <b>dBm + dB = dBm</b> (una potencia que pasa por un amplificador), <b>dBm − dBm = dB</b> (la relación entre dos potencias, p. ej. una SNR). Lo que <b>no</b> tiene sentido es dBm + dBm.`)),
+  gStep(4, 'Una cadena de bloques: se suma y ya está', R`<p>Cuando una señal atraviesa varios bloques seguidos, cada uno multiplica la potencia por su ganancia. En dB esas multiplicaciones son sumas, así que basta con ir sumando y restando por el camino:</p>`
+  + gFig(gChain([{ k: 'box', t: 'entrada', s: '−50 dBm', in: 'señal' }, { k: 'lp', t: 'cable', s: '−2 dB', c: 'mute' }, { k: 'amp', t: 'amplificador', s: '+20 dB' }, { k: 'filt', t: 'filtro', s: '−3 dB', c: 'mute' }, { k: 'amp', t: 'amplificador', s: '+10 dB' }, { k: 'box', t: 'salida', s: '−25 dBm', in: '?' }], 'cadena de bloques con ganancias'), '')
+  + gFig(gLevels({ v: [-50, -52, -32, -35, -25], st: ['entrada', 'cable', 'ampl. 1', 'filtro', 'ampl. 2'], d: ['−2', '+20', '−3', '+10'], lo: -60, hi: -20, step: 10, aria: 'nivel de la señal a lo largo de la cadena' }), 'El «diagrama de niveles»: la potencia en dBm después de cada bloque. Ganancia total: −2 + 20 − 3 + 10 = +25 dB, así que la salida es −50 + 25 = −25 dBm.')
+  + gIk(R`Una pérdida de $L$ dB es lo mismo que una ganancia de $-L$ dB. En lineal: $G=1/L$. Un cable de 3 dB deja pasar la mitad.`)),
+  gStep(5, 'Cuidado: dos señales distintas NO se suman en dB', R`<p>Sumar en dB sirve cuando <b>una misma señal</b> pasa por varios bloques. Pero si tienes <b>dos potencias distintas</b> en el mismo sitio (dos señales, o señal más ruido), la potencia total es la suma de vatios, no de dB.</p>`
+  + gEj('Tienes −50 dBm de una señal y −50 dBm de otra en el mismo cable. ¿Potencia total?', [R`Pasa a lineal: $-50\,\mathrm{dBm}=10^{-5}\,\mathrm{mW}$ cada una.`, R`Suma: $2\cdot10^{-5}\,\mathrm{mW}$.`, R`Vuelve a dBm: $10\log(2\cdot10^{-5})=-50+3=-47\,\mathrm{dBm}$.`], 'No son −100 dBm (eso sería multiplicarlas) ni −25 dBm. El doble de potencia siempre es +3 dB.')
+  + R`<p>Atajo útil: según lo separadas que estén las dos potencias, al total se le suma esto sobre la mayor:</p><div class="gtab"><div><b>0 dB de diferencia</b><span>+3 dB</span></div><div><b>3 dB</b><span>+1,8 dB</span></div><div><b>6 dB</b><span>+1 dB</span></div><div><b>10 dB</b><span>+0,4 dB</span></div><div><b>20 dB o más</b><span>casi nada</span></div></div>`),
+  gStep(6, 'Densidades: potencia por cada Hz', R`<p>El ruido no está en una frecuencia: está repartido por todo el espectro, como una alfombra. Por eso se da como <b>densidad</b> (dBm/Hz). La potencia que «ves» depende de cuánto ancho de banda $B$ deja pasar tu filtro: es el área del rectángulo.</p>`
+  + gFig(gSvg(640, 170, R`<path class="grid" d="M60 40H600"/><rect class="gband hl" x="200" y="70" width="240" height="70"/><path class="tone mute" d="M60 70H600"/>` + gArrow(50, 140, 620, 140) + gArrow(40, 150, 40, 30) + gTxt(330, 110, 'potencia = S · B', 'gt hlt') + gTxt(330, 128, 'en dB: S + 10·log B', 'gs') + gTxt(70, 63, 'S = −174 dBm/Hz (ruido térmico a 290 K)', 'gs', 'start') + `<path class="ln" d="M200 152v8M440 152v8M200 156H440"/>` + gTxt(320, 168, 'B (lo que deja pasar el filtro)', 'gs') + gTxt(620, 160, 'f', 'gs', 'end'), 'densidad espectral por ancho de banda'), '')
+  + R`<div class="key">$$P[\mathrm{dBm}]=S[\mathrm{dBm/Hz}]+10\log B\qquad kT_0=-174\ \mathrm{dBm/Hz}$$</div>`
+  + gEj('¿Cuánto ruido térmico hay en un canal de 200 kHz (GSM) a temperatura ambiente?', [R`$10\log(200\,000)=10\log2+10\log10^5=3+50=53\,\mathrm{dB}$.`, R`$P=-174+53=-121\,\mathrm{dBm}$.`], 'Ese es el «suelo» por debajo del cual una señal se pierde en el ruido. En el tema 3 le sumarás la NF del receptor.')),
+  gStep(7, 'Potencia y tensión: el 10·log y el 20·log', R`<p>A veces te dan una <b>tensión</b> en vez de una potencia. Como $P=V^2/R$, el cuadrado hace que el logaritmo salga con un 2 delante: por eso en tensiones se usa <b>20·log</b>. Ojo: solo vale si las dos tensiones están sobre la misma resistencia.</p><div class="key">$$V_{ef}=\sqrt{P\,R}\qquad 0\,\mathrm{dBm}\ \text{en}\ 50\,\Omega\approx224\,\mathrm{mV}\qquad -107\,\mathrm{dBm}\approx1\,\mu\mathrm{V}$$</div>`
+  + gFig(gSvg(640, 160, R`<circle class="gb amber" cx="90" cy="80" r="24"/><path class="gw amber" d="M78 80q6 -12 12 0t12 0"/><path class="ln" d="M90 56V30H170M90 104V130H460M300 30H460"/><rect class="gb acc" x="170" y="18" width="70" height="24" rx="4"/><path class="ln" d="M240 30H300"/><rect class="gb ok" x="440" y="50" width="40" height="60" rx="4"/><path class="ln" d="M460 30V50M460 110V130"/>` + gTxt(205, 34, 'R = 50 Ω', 'gs') + gTxt(90, 150, 'FEM: E', 'gt amber') + gTxt(205, 60, 'la mitad de E cae aquí', 'gs') + gTxt(500, 75, 'carga 50 Ω', 'gs', 'start') + gTxt(500, 92, 'V en bornes = E / 2', 'gt ok', 'start') + gTxt(500, 108, '→ 6 dB menos', 'gs', 'start'), 'FEM frente a tensión en bornes'), 'Generador (o antena) con resistencia interna de 50 Ω conectado a una carga adaptada de 50 Ω. La FEM es la tensión «en vacío»; en bornes de la carga llega la mitad.')
+  + gIk(R`Si el enunciado dice «FEM» usa $P=E^2/(4R)$; si dice «tensión en bornes» o «en la entrada», usa $P=V^2/R$. Son 6 dB de diferencia y es un error clásico.`)
+  + gEj('1 V eficaz sobre 50 Ω, ¿cuántos dBm?', [R`$P=V^2/R=1/50=0{,}02\,\mathrm{W}=20\,\mathrm{mW}$.`, R`$20\,\mathrm{mW}=1\,\mathrm{mW}\cdot10\cdot2\Rightarrow10+3=13\,\mathrm{dBm}$.`])),
+  gStep(8, 'Pruébalo tú: conversor', R`<p>Escribe un valor y mira cómo queda en las demás unidades. Intenta adivinar el resultado antes de mirarlo.</p><div class="gw" data-gw="db" data-noglos><div class="gwin"><label>Valor <input name="v" type="text" inputmode="decimal" value="23"></label><label>Unidad <select name="u"><option value="dBm" selected>dBm</option><option value="mW">mW</option><option value="W">W</option><option value="dBW">dBW</option><option value="uV">µV eficaces en 50 Ω</option><option value="dBuV">dBµV en 50 Ω</option></select></label></div><div class="gwres"></div></div>`)
+  ] },
+// ===== Sesión 2: el radioenlace =====
+{ sg: ['TX', 'RX', 'PIRE', 'dBi', 'LNA', 'PA', 'OL', 'FI', 'RF', 'ADC', 'CAG', 'CIR', 'C/I', 'ACLR', 'ppm', 'UIT', 'CNAF'],
+  vars: [[R`P_T`, 'potencia que entrega el transmisor a su antena', 'dBm'], [R`G_T,\ G_R`, 'ganancias de las antenas de transmisión y de recepción', 'dBi'], [R`PIRE`, 'P_T + G_T: lo que «sale» realmente hacia el receptor', 'dBm'], [R`L_{el}`, 'pérdidas de propagación en espacio libre', 'dB'], [R`P_R`, 'potencia que llega al receptor', 'dBm'], [R`d`, 'distancia entre antenas', 'km o m'], [R`\lambda`, 'longitud de onda: λ = c/f (a 1 GHz, 30 cm)', 'm'], [R`S_{min}`, 'sensibilidad: la potencia mínima que el receptor necesita', 'dBm'], [R`C,\ I`, 'potencia de la señal útil (portadora) y de la interferencia', 'dBm'], [R`\epsilon`, 'error relativo de frecuencia de un oscilador', 'ppm'], [R`v`, 'velocidad del terminal', 'm/s']],
+  learn: [
+  gStep(1, 'La idea: un balance de cuentas', R`<p>Un radioenlace es como una cuenta bancaria en dB: el transmisor <b>ingresa</b> potencia, las antenas <b>suman</b> algo, el camino por el aire <b>resta</b> mucho, y al final tiene que quedar más de lo que el receptor necesita (su <b>sensibilidad</b>). Lo que sobra es el <b>margen</b>.</p>`
+  + gFig(gChain([{ k: 'box', t: 'transmisor', s: 'P_T = 20 dBm', in: 'TX' }, { k: 'ant', t: 'antena TX', s: 'G_T = +2 dBi' }, { k: 'box', t: 'espacio libre', s: ['L_el = −106,1 dB', '2,4 GHz · 2 km'], in: '~ aire ~', c: 'mute' }, { k: 'ant', t: 'antena RX', s: 'G_R = +2 dBi' }, { k: 'box', t: 'receptor', s: 'necesita −90 dBm', in: 'RX' }], 'radioenlace completo', { bw: 96, gap: 34 }), '')
+  + gFig(gLevels({ v: [20, 22, -84.1, -82.1], vl: ['20', '22 (PIRE)', '−84,1', '−82,1'], st: [['salida TX'], ['tras la antena'], ['llega a la', 'antena RX'], ['entrada RX']], d: ['+2', '−106,1 dB', '+2'], dy: [0, 0, 0], lo: -100, hi: 30, step: 20, ref: { v: -90, l: 'sensibilidad' }, margin: '7,9 dB de margen', below: [0, 0, 1, 1], aria: 'balance de enlace' }), 'Diagrama de niveles del enlace del ejemplo de abajo. La caída enorme es el espacio libre; lo que queda por encima de la línea roja es el margen.')),
+  gStep(2, 'Las antenas y la PIRE', R`<p>Una antena no amplifica: <b>concentra</b> la potencia hacia una dirección. Su ganancia (en <b>dBi</b>) dice cuánto más llega en esa dirección comparado con una antena ideal que radiara igual hacia todos lados (isótropa).</p><p>Por eso se habla de <b>PIRE</b> (potencia isótropa radiada equivalente): la potencia del transmisor más la ganancia de su antena. Es «lo que parece que emite» visto desde el receptor.</p><div class="key">$$PIRE\,[\mathrm{dBm}]=P_T\,[\mathrm{dBm}]+G_T\,[\mathrm{dBi}]$$</div>`),
+  gStep(3, 'Pérdidas de espacio libre: ¿por qué se pierde tanto?', R`<p>La potencia sale de la antena y se reparte sobre una esfera que crece. La superficie de una esfera crece con $d^2$, así que la potencia que recoge la antena receptora cae con $1/d^2$: <b>cada vez que doblas la distancia pierdes 6 dB</b> (×¼), y cada vez que la multiplicas por 10 pierdes 20 dB.</p>`
+  + gFig(gSvg(640, 170, R`<circle class="gb amber" cx="70" cy="85" r="7"/>` + [60, 120, 240].map((r, i) => `<path class="tone hl${i ? ' dash' : ''}" d="M${70 + r * Math.cos(-.55)} ${85 + r * Math.sin(-.55)}A${r} ${r} 0 0 1 ${70 + r * Math.cos(.55)} ${85 + r * Math.sin(.55)}"/>`).join('') + gTxt(70, 115, 'TX', 'gt') + gTxt(130, 22, 'd', 'gs') + gTxt(190, 22, '2d', 'gs') + gTxt(310, 22, '4d', 'gs') + gTxt(470, 60, 'misma potencia repartida en', 'gs', 'start') + gTxt(470, 76, 'una superficie 4 veces mayor', 'gs', 'start') + gTxt(470, 100, 'cada vez que se dobla d:', 'gt', 'start') + gTxt(470, 118, '× ¼ de potencia = −6 dB', 'gt red', 'start'), 'la potencia se reparte en una esfera'), '')
+  + R`<p>La frecuencia también cuenta: a más frecuencia, la antena receptora (de la misma ganancia) es más pequeña y «atrapa» menos potencia. La fórmula y su versión para hacer cuentas rápidas:</p><div class="key">$$L_{el}=\left(\frac{4\pi d}{\lambda}\right)^2\qquad L_{el}[\mathrm{dB}]=32{,}45+20\log f_{\mathrm{MHz}}+20\log d_{\mathrm{km}}$$</div><div class="key">$$P_R=P_T+G_T+G_R-L_{el}\quad(\text{todo en dB})$$</div>`
+  + gEj('Wi-Fi a 2,4 GHz: P_T = 20 dBm, antenas de 2 dBi, receptor a 2 km con sensibilidad de −90 dBm. ¿Llega? ¿Alcance máximo?', [R`Pérdidas: $32{,}45+20\log2400+20\log2=32{,}45+67{,}60+6{,}02=106{,}1\,\mathrm{dB}$.`, R`Recibida: $P_R=20+2+2-106{,}1=-82{,}1\,\mathrm{dBm}$.`, R`Margen: $-82{,}1-(-90)=7{,}9\,\mathrm{dB}$. Llega con 7,9 dB de sobra.`, R`Como se pierden 20 dB por década, el margen se puede «gastar» en distancia: $d_{max}=2\cdot10^{7{,}9/20}=2\cdot2{,}49\approx5{,}0\,\mathrm{km}$.`], 'Con la fórmula exacta: λ = c/f = 3·10⁸/2,4·10⁹ = 0,125 m y L = 20·log(4π·2000/0,125) = 106,1 dB. Es lo mismo.')
+  + gIk(R`6 dB más de sensibilidad (o de potencia) = el doble de alcance en espacio libre. En la realidad, con obstáculos, el alcance es mucho menor.`)),
+  gStep(4, 'Qué hay dentro del transmisor', R`<p>El transmisor genera la señal a una frecuencia cómoda (la <b>FI</b>, frecuencia intermedia) y luego la «sube» a la frecuencia de emisión (la <b>RF</b>) con un mezclador y un oscilador local (<b>OL</b>). Al final, el amplificador de potencia (<b>PA</b>) le da fuerza.</p>`
+  + gFig(gChain([{ k: 'box', t: 'datos', s: 'voz, vídeo…', in: 'mod.' }, { k: 'filt', t: 'filtro FI', s: 'limpia' }, { k: 'mix', t: 'mezclador', s: 'sube a RF', ol: 'OL' }, { k: 'filt', t: 'filtro RF', s: ['quita la otra banda', 'y la fuga del OL'] }, { k: 'amp', t: 'PA', s: 'da la potencia', c: 'red' }, { k: 'filt', t: 'filtro salida', s: 'armónicos' }, { k: 'ant', t: 'antena' }], 'cadena del transmisor'), 'Transmisor superheterodino. El modulador trabaja en FI (10–1000 MHz) y el mezclador sube la señal a RF.')
+  + R`<p>Lo que se le pide a un transmisor:</p><ul class="gobj"><li><b>Potencia</b>: la justa para la cobertura, sin pasarse de lo que permite el regulador (la UIT en el mundo; en España, el CNAF).</li><li><b>Pocos espurios y armónicos</b>: todo lo que emite fuera de su canal molesta a otros.</li><li><b>Estabilidad de frecuencia</b>: que emita donde dice (se mide en ppm).</li></ul>`),
+  gStep(5, 'Qué hay dentro del receptor', R`<p>La señal llega muy débil (−120 a −100 dBm) y el demodulador quiere algo del orden de 0 dBm: hacen falta <b>100–120 dB de ganancia</b>. No se pueden poner todos en un amplificador (oscilaría), así que se reparten: un poco en RF, la mayoría en FI, que es más barato y estable.</p>`
+  + gFig(gChain([{ k: 'ant', t: 'antena' }, { k: 'filt', t: 'preselector', s: ['deja la banda,', 'quita el resto'], c: 'hl' }, { k: 'amp', t: 'LNA', s: ['amplifica sin', 'añadir ruido'] }, { k: 'filt', t: 'filtro imagen', s: 'quita la imagen', c: 'hl' }, { k: 'mix', t: 'mezclador', s: 'baja a FI', ol: 'OL' }, { k: 'filt', t: 'filtro FI', s: 'elige el canal', c: 'ok' }, { k: 'amp', t: 'ampl. FI', s: ['casi toda', 'la ganancia'] }, { k: 'box', t: 'ADC / demod.', s: 'a bits', in: 'ADC' }], 'cadena del receptor superheterodino'), 'Receptor superheterodino. Los filtros azules quitan lo que está lejos (otras bandas, la imagen); el verde, en FI, separa el canal de sus vecinos.')
+  + R`<div class="gdef"><div><b>Preselector</b><span>Filtro de RF ancho: deja pasar toda la banda del servicio y quita señales fuertes de otras bandas.</span></div><div><b>LNA</b><span>Low Noise Amplifier. Primer amplificador: tiene que añadir muy poco ruido porque todo lo que añade aquí se nota al final (tema 3).</span></div><div><b>Mezclador + OL</b><span>Bajan la señal a la FI. Lo veréis a fondo en la sesión 3.</span></div><div><b>Filtro de FI</b><span>Como la FI es fija y baja, aquí se puede hacer un filtro muy estrecho que se quede solo con nuestro canal.</span></div><div><b>Ampl. de FI y CAG</b><span>Ponen casi toda la ganancia; el control automático de ganancia la baja si la señal llega fuerte.</span></div><div><b>ADC</b><span>Convierte a números para demodular en digital.</span></div></div>`
+  + R`<p>Las cuatro cualidades de un receptor que aparecen en todo el parcial: <b>ganancia</b>, <b>selectividad</b> (quedarse solo con su canal), <b>sensibilidad</b> (detectar señales débiles, tema 3) y <b>linealidad</b> (no estropearse con señales fuertes, tema 4).</p>`),
+  gStep(6, 'Interferencia de un transmisor cercano: ACLR y CIR', R`<p>Ningún transmisor es perfecto: además de su canal, «salpica» un poco a los canales de al lado. El <b>ACLR</b> (Adjacent Channel Leakage Ratio) dice <b>cuántos dB por debajo</b> de su potencia queda esa salpicadura. ACLR = 80 dB significa que en el canal vecino pone una potencia 10⁸ veces menor que en el suyo.</p>`
+  + gFig(gSvg(640, 220, `<rect x="120" y="20" width="180" height="160" class="gband acc" style="fill-opacity:.05;stroke-dasharray:4 4"/><rect x="340" y="20" width="180" height="160" class="gband red" style="fill-opacity:.04;stroke-dasharray:4 4"/>`
+    + gTxt(210, 36, 'nuestro canal', 'gs') + gTxt(430, 36, 'canal adyacente', 'gs')
+    + `<path class="gband amber" d="M340 92C300 118 240 138 140 150C110 154 80 157 40 160V180H340Z"/><path class="gband amber" d="M520 92C560 118 600 138 640 146V180H520Z"/>`
+    + `<path class="gband red" d="M342 180V52Q345 44 356 44H504Q515 44 518 52V180Z" style="fill-opacity:.22"/><path class="gband acc" d="M134 180V128Q137 120 148 120H272Q283 120 286 128V180Z" style="fill-opacity:.3"/>`
+    + gTxt(430, 70, 'transmisor 2', 'gt red') + gTxt(430, 86, 'fuerte y cerca', 'gs') + gTxt(210, 114, 'señal útil C', 'gt acc') + gTxt(210, 172, 'fuga del TX2: I', 'gt amber')
+    + `<path class="ln thin dash" d="M240 140H326M326 44H342"/><path class="ln" d="M326 48V136"/>` + gHead(326, 70, 326, 44, '') + gHead(326, 110, 326, 140, '') + gTxt(322, 96, 'ACLR', 'gt', 'end')
+    + gArrow(20, 180, 630, 180) + gTxt(630, 200, 'f', 'gs', 'end'), 'fuga de un transmisor al canal adyacente', 520),
+    'El transmisor 2 trabaja en su canal (rojo), pero su «salpicadura» (naranja) llega hasta el nuestro. El ACLR es la distancia en dB entre su potencia y lo que cae en el canal vecino. Esa fuga está en nuestra frecuencia: ningún filtro del receptor puede quitarla.')
+  + R`<p>Para saber si molesta se compara la señal útil (<b>C</b>, de carrier, portadora) con la interferencia (<b>I</b>). Esa comparación es el <b>CIR</b>, también escrito <b>C/I</b>: «relación portadora/interferencia». Es como la SNR, pero con interferencia en vez de ruido.</p><div class="key">$$I=P_{T2}-L_2-ACLR\qquad CIR\,[\mathrm{dB}]=C\,[\mathrm{dBm}]-I\,[\mathrm{dBm}]$$</div>`
+  + gEj('Ejemplo de los apuntes. Tu estación emite 33 dBm y hasta ti hay 140 dB de pérdidas. Un transmisor cercano emite 44 dBm, con 70 dB de aislamiento hasta tu receptor y un ACLR de 80 dB. ¿CIR?', [R`Señal útil: $C=33-140=-107\,\mathrm{dBm}$.`, R`Interferencia que cae en tu canal: $I=44-70-80=-106\,\mathrm{dBm}$.`, R`$CIR=C-I=-107-(-106)=-1\,\mathrm{dB}$: la interferencia es más fuerte que la señal.`, R`Si el sistema necesita CIR ≥ 9 dB: hace falta $I\le-116\,\mathrm{dBm}$, es decir, $ACLR\ge44-70+116=90\,\mathrm{dB}$.`], 'Solo se arregla en el transmisor que molesta (mejor ACLR) o separándolo más (más aislamiento).')),
+  gStep(7, 'Errores de frecuencia: ppm y Doppler', R`<p>Los osciladores no son exactos. Su error se da en <b>ppm</b> (partes por millón): 1 ppm es un error de una millonésima de la frecuencia. Si el transmisor se desvía hacia un lado y el receptor hacia el otro, en el peor caso los errores se suman. Si además el terminal se mueve, aparece el <b>Doppler</b>: $v/\lambda$.</p><div class="key">$$\Delta f=f_0\,(\epsilon_{Tx}+\epsilon_{Rx})+\frac{v}{\lambda}$$</div>`
+  + gEj('Portadora de 2 GHz, osciladores de ±2 ppm en TX y en RX, móvil a 30 m/s (108 km/h). ¿Error máximo?', [R`Osciladores: $2\cdot10^9\cdot(2+2)\cdot10^{-6}=8000\,\mathrm{Hz}=8\,\mathrm{kHz}$.`, R`Doppler: $\lambda=3\cdot10^8/2\cdot10^9=0{,}15\,\mathrm{m}$, $v/\lambda=30/0{,}15=200\,\mathrm{Hz}$.`, R`Total: $8{,}2\,\mathrm{kHz}$. El receptor tiene que poder engancharse a una señal desplazada hasta 8,2 kHz.`]))
+  ] },
+// ===== Sesión 3: el mezclador y la imagen =====
+{ sg: ['RF', 'FI', 'OL', 'dBc', 'SSB', 'DSB', 'NF', 'ADS', 'BLS', 'BLI'],
+  vars: [[R`f_{RF}`, 'frecuencia de la señal que quieres recibir', 'MHz'], [R`f_{OL}`, 'frecuencia del oscilador local', 'MHz'], [R`f_{FI}`, 'frecuencia intermedia (fija): f_FI = |f_RF − f_OL|', 'MHz'], [R`f_{IM}`, 'frecuencia imagen: la otra frecuencia que también cae en la FI', 'MHz'], [R`G_c`, 'ganancia de conversión del mezclador: P_FI,salida / P_RF,entrada', 'dB'], [R`n`, 'número de armónico del OL (1, 3, 5…)', '—']],
+  learn: [
+  gStep(1, 'Para qué sirve un mezclador', R`<p>Filtrar y amplificar a 2 GHz es caro y difícil; a 10 MHz es fácil. El mezclador es el bloque que <b>cambia una señal de frecuencia</b> sin tocar la información que lleva. Para eso usa un tono auxiliar generado dentro del equipo: el <b>oscilador local</b> (OL).</p><p>Por dentro, un mezclador <b>multiplica</b> la señal por el OL. Y multiplicar dos cosenos da su <b>diferencia</b> y su <b>suma</b>:</p><div class="key">$$\cos(2\pi f_{RF}t)\cdot\cos(2\pi f_{OL}t)=\tfrac12\cos2\pi(f_{OL}-f_{RF})t+\tfrac12\cos2\pi(f_{OL}+f_{RF})t$$</div>`
+  + gFig(gSpec({ a: 0, b: 240, unit: 'MHz', ticks: [0, 50, 100, 150, 200], aria: 'productos del mezclador',
+      bands: [{ a: 4, b: 17.4, h: .4, c: 'ok' }],
+      lines: [{ f: 10.7, h: .62, c: 'ok', l: 'FI (resta)', s: '10,7', dx: 14 }, { f: 100, h: .55, c: 'acc', l: 'RF', s: '100' }, { f: 110.7, h: .9, c: 'amber', l: 'OL', s: '110,7', dx: 6 }, { f: 210.7, h: .42, c: 'mute', l: 'suma', s: '210,7' }],
+      arcs: [{ f1: 100, f2: 10.7, c: 'acc', l: 'el mezclador traslada la RF a la FI' }] }), 'Señal de 100 MHz y OL de 110,7 MHz. Salen 10,7 MHz (la diferencia, la que queremos: la FI) y 210,7 MHz (la suma, que se tira con el filtro de FI, la zona verde).')
+  + R`<div class="gdef"><div><b>Puerto RF</b><span>Por donde entra la señal de antena.</span></div><div><b>Puerto OL</b><span>Por donde entra el oscilador local (fuerte, p. ej. +7 dBm).</span></div><div><b>Puerto FI</b><span>Por donde sale la señal ya trasladada.</span></div><div><b>Ganancia de conversión</b><span>$G_c=P_{FI}/P_{RF}$. Un mezclador pasivo pierde: −6 dB típicos.</span></div><div><b>Aislamientos</b><span>Cuánto OL se escapa por los otros puertos (OL–RF, OL–FI). En el transmisor, una fuga de OL por RF acaba radiada por la antena.</span></div></div>`),
+  gStep(2, 'Dónde poner el OL: infradino o supradino', R`<p>Para que $|f_{RF}-f_{OL}|$ sea la FI, el OL puede estar <b>por debajo</b> de la señal (infradino) o <b>por encima</b> (supradino). Las dos valen:</p><div class="key">$$f_{FI}=|f_{RF}-f_{OL}|\qquad f_{OL}=f_{RF}-f_{FI}\ \text{(infradino)}\quad\text{o}\quad f_{OL}=f_{RF}+f_{FI}\ \text{(supradino)}$$</div><p>En supradino el espectro sale <b>invertido</b> (lo que estaba arriba en RF queda abajo en FI). Para sintonizar otra emisora se mueve el OL; la FI y su filtro no cambian nunca.</p>`),
+  gStep(3, 'El problema: la frecuencia imagen', R`<p>El mezclador solo mira la <b>distancia</b> al OL, no el lado. Cualquier señal que esté a $f_{FI}$ del OL por el <b>otro lado</b> también acaba en la FI, encima de la buena. Esa frecuencia «espejo» es la <b>imagen</b>:</p>`
+  + gFig(gSpec({ a: 560, b: 800, unit: 'MHz', ticks: [580, 620, 660, 700, 740, 780], aria: 'frecuencia imagen simétrica respecto al OL',
+      bands: [{ a: 570, b: 630, h: .55, c: 'hl', l: 'preselector', in: 1 }],
+      lines: [{ f: 600, h: .75, c: 'acc', l: 'RF', s: '600' }, { f: 680, h: .84, c: 'amber', l: 'OL', s: '680' }, { f: 760, h: .75, c: 'red', l: 'imagen', s: '760' }],
+      spans: [{ f1: 600, f2: 680, l: 'f_FI = 80', y: 26 }, { f1: 680, f2: 760, l: 'f_FI = 80', y: 26 }] }), 'Ejemplo 1.3 de los apuntes: RF 600 MHz, FI 80 MHz, OL supradino a 680 MHz. La imagen, en 760 MHz, está a la misma distancia del OL que la señal, pero al otro lado. Las dos bajan a 80 MHz.')
+  + R`<div class="key">$$f_{IM}=2f_{OL}-f_{RF}=f_{RF}\pm2f_{FI}$$</div>`
+  + gEj('RF = 600 MHz y FI = 80 MHz. Calcula las dos posibles OL y sus imágenes.', [R`Supradino: $f_{OL}=600+80=680\,\mathrm{MHz}$; imagen $=2\cdot680-600=760\,\mathrm{MHz}$ (= 600 + 2·80).`, R`Infradino: $f_{OL}=600-80=520\,\mathrm{MHz}$; imagen $=2\cdot520-600=440\,\mathrm{MHz}$ (= 600 − 2·80).`, R`Comprobación: $|760-680|=80$ y $|440-520|=80$. Ambas caen en la FI.`], 'Regla rápida: la imagen está siempre al otro lado del OL y a 2·f_FI de la señal.')
+  + gIk(R`La imagen hay que quitarla <b>antes</b> del mezclador, con un filtro de RF. Después ya es imposible: está exactamente en la FI, mezclada con la señal buena.`)),
+  gStep(4, 'Por qué importa elegir bien la FI', R`<p>La imagen está a $2f_{FI}$ de la señal. Si la FI es <b>alta</b>, la imagen queda lejos y un filtro de RF normal la quita. Si la FI es <b>baja</b>, la imagen queda pegada a la señal y ningún filtro de RF las separa.</p>`
+  + gFig(gSpec({ a: 560, b: 800, unit: 'MHz', ticks: [580, 620, 660, 700, 740, 780], aria: 'imagen con FI baja', top: 40,
+      bands: [{ a: 570, b: 630, h: .55, c: 'hl', l: 'preselector', in: 1 }],
+      lines: [{ f: 600, h: .75, c: 'acc', l: 'RF', s: '600', dx: -14 }, { f: 610.7, h: .95, c: 'amber', l: 'OL', s: '610,7', dx: 4 }, { f: 621.4, h: .75, c: 'red', l: 'imagen', s: '621,4', dx: 24 }] }), 'Mismo receptor con FI = 10,7 MHz: la imagen (621,4 MHz) cae dentro del preselector y pasa casi sin atenuar.')
+  + R`<p>Pero una FI baja tiene ventajas: el ADC y el demodulador son más fáciles y el filtro de canal es más selectivo. <b>Este compromiso es el origen de todas las arquitecturas</b> de la sesión 4 (doble conversión, I/Q…).</p><p>Y aunque no haya ninguna emisora en la imagen, el <b>ruido</b> de esa banda también baja a la FI: si no se filtra, el ruido se duplica (+3 dB). Por eso la NF «SSB» de un mezclador es unos 3 dB peor que la «DSB».</p>`),
+  gStep(5, 'Pruébalo tú: plan de frecuencias', R`<p>Mueve la RF y la FI y elige dónde va el OL. Fíjate en cómo se acerca la imagen a la señal cuando bajas la FI.</p><div class="gw" data-gw="plan" data-noglos><div class="gwin"><label>f_RF <input name="rf" type="range" min="50" max="1000" step="1" value="600"><output data-o="rf"></output></label><label>f_FI <input name="fi" type="range" min="2" max="200" step="0.1" value="80"><output data-o="fi"></output></label><label class="gwck"><input name="sup" type="checkbox" checked> OL supradino (por encima)</label></div><div class="gwres"></div></div><p class="meta">Para más detalle (bandas enteras, doble conversión) abre el <a href="#lab-plan">laboratorio de plan de frecuencias</a>.</p>`),
+  gStep(6, 'El mezclador real: un conmutador (Práctica 4)', R`<p>En la práctica el OL llega tan fuerte que el mezclador está <b>saturado</b>: funciona como un interruptor que se abre y se cierra al ritmo del OL. Dos consecuencias:</p><ul class="gobj"><li>La ganancia de conversión casi no depende de la potencia del OL (un interruptor está abierto o cerrado, da igual cuánto).</li><li>Multiplicar por un interruptor es multiplicar por una <b>onda cuadrada</b>, que tiene armónicos impares (3·f_OL, 5·f_OL…) de amplitud $1/n$. Cada uno hace de «OL extra» y baja a la FI otras frecuencias.</li></ul>`
+  + gFig(gSpec({ a: 0, b: 8, unit: '× f_OL', ticks: [1, 2, 3, 4, 5, 6, 7], aria: 'armónicos de un OL cuadrado', top: 40, base: 160,
+      lines: [{ f: 1, h: 1, c: 'amber', l: '0 dBc', s: 'f_OL' }, { f: 3, h: 1 / 3, c: 'amber', l: '−9,5 dBc', s: '3.º' }, { f: 5, h: .2, c: 'amber', l: '−14 dBc', s: '5.º' }, { f: 7, h: 1 / 7, c: 'amber', l: '−16,9 dBc', s: '7.º' }] }), 'Espectro de un OL cuadrado (amplitudes en lineal): solo armónicos impares, con amplitud 1/n. En dBc: 20·log(1/n).')
+  + R`<div class="key">$$\text{armónico }n:\ 20\log\tfrac1n\ \mathrm{dBc}\qquad\text{productos en }|n\,f_{OL}\pm f_{RF}|$$</div>`
+  + gEj('OL de 110,7 MHz cuadrado y FI de 10,7 MHz. ¿Qué otras frecuencias de RF caen en la FI por culpa del 3.er armónico?', [R`3.er armónico: $3\cdot110{,}7=332{,}1\,\mathrm{MHz}$, a $20\log\tfrac13=-9{,}5\,\mathrm{dBc}$.`, R`Bajan a la FI las señales en $332{,}1\pm10{,}7$: $321{,}4$ y $342{,}8\,\mathrm{MHz}$.`, R`Llegan a la FI con unos 9,5 dB menos que si estuvieran en la frecuencia buena. El preselector tiene que quitarlas.`]))
+  ] },
+// ===== Sesión 4: arquitecturas =====
+{ sg: ['RF', 'FI', 'OL', 'LNA', 'ADC', 'I/Q', 'IRM', 'IR', 'IRR', 'DC', 'VGA', 'SNR', 'EVM'],
+  vars: [[R`A`, 'relación de amplitudes entre las ramas I y Q (ideal: A = 1, es decir 0 dB)', 'veces o dB'], [R`\varepsilon`, 'error de amplitud: A = 1 + ε', '—'], [R`\theta`, 'error de fase entre las ramas respecto a los 90° ideales', 'grados o rad'], [R`IR`, 'rechazo de imagen: cuántos dB queda la imagen por debajo de la señal', 'dB'], [R`N`, 'número de bits del ADC', 'bits'], [R`f_s`, 'frecuencia de muestreo del ADC', 'Hz'], [R`B`, 'ancho de banda de la señal', 'Hz'], [R`B_{RF}`, 'ancho de la banda de RF que hay que cubrir', 'Hz']],
+  learn: [
+  gStep(1, 'Una sola pregunta: ¿qué hago con la imagen?', R`<p>Todas las arquitecturas de receptor son respuestas distintas a lo que viste en la sesión 3: queremos la señal en una frecuencia baja, pero al bajarla aparece la imagen. Hay tres maneras de librarse de ella:</p><div class="gdef"><div><b>Filtrarla</b><span>Superheterodino: FI alta para que la imagen quede lejos y un filtro de RF la quite.</span></div><div><b>Alejarla en dos pasos</b><span>Doble conversión: primero a una FI alta (imagen lejos), después a una FI baja (canal fácil de filtrar).</span></div><div><b>Cancelarla</b><span>Mezclador I/Q o de rechazo de imagen (IRM): dos ramas desfasadas 90° que se combinan para que la imagen se anule.</span></div><div><b>Que no exista</b><span>Conversión directa (FI cero): el OL está en la misma frecuencia que la señal; la imagen es la propia señal invertida y se separa con I/Q.</span></div></div>`),
+  gStep(2, 'Superheterodino y doble conversión', R`<p>El <b>superheterodino</b> es el receptor de la sesión 2: amplifica poco en RF, baja a una FI fija y allí hace casi todo (ganancia y selección de canal). Ventajas: la FI es fija, así que el filtro de canal es excelente; para sintonizar solo se mueve el OL. Inconveniente: la imagen, y por eso necesita el filtro de imagen delante del mezclador.</p><p>Si una sola FI no consigue a la vez alejar la imagen y filtrar bien el canal, se usan <b>dos</b>:</p>`
+  + gFig(gChain([{ k: 'ant', t: 'antena' }, { k: 'filt', t: 'filtro RF', s: '2–30 MHz', c: 'hl' }, { k: 'amp', t: 'LNA' }, { k: 'mix', t: 'mezclador 1', s: 'a FI1 = 50 MHz', ol: 'OL1', ols: '52–80 MHz' }, { k: 'filt', t: 'filtro FI1', s: '50 MHz', c: 'ok' }, { k: 'mix', t: 'mezclador 2', s: 'a FI2 = 10 MHz', ol: 'OL2', ols: '40 MHz fijo' }, { k: 'filt', t: 'filtro FI2', s: 'el canal', c: 'ok' }, { k: 'amp', t: 'ampl. FI2' }], 'receptor de doble conversión', { bw: 80, gap: 32 }), 'Ejemplo 2.7: receptor de 2 a 30 MHz. Con FI1 = 50 MHz supradina, OL1 va de 52 a 80 MHz y la imagen queda en 102–130 MHz, muy lejos de la banda: el filtro de RF la quita sin esfuerzo. El segundo OL es fijo: 50 − 10 = 40 MHz.')
+  + gIk(R`Primera FI <b>alta</b> → la imagen queda lejos. Segunda FI <b>baja</b> → el canal se filtra con precisión. Cada mezclador tiene su propia imagen: la del segundo (2·40 − 50 = 30 MHz) la quita el filtro de FI1.`)),
+  gStep(3, 'FI baja y FI alta: condiciones', R`<p>Si la FI es demasiado baja, la banda trasladada se solapa con su propia «copia» de frecuencias negativas, y el OL acaba metido dentro de la banda. Para evitarlo:</p><div class="key">$$f_{FI}>\frac{B_{RF}}{2}\qquad f_{OL}>2B_{RF}$$</div><p><b>FI baja</b> (low-IF): ADC y demodulación fáciles, pero imagen cerca. <b>FI alta</b>: imagen lejos, pero se pierden las ventajas de trabajar a frecuencia baja.</p>`),
+  gStep(4, 'Cancelar la imagen: I y Q', R`<p>Idea parecida a los auriculares con cancelación de ruido: si sumas una cosa con su copia invertida, desaparece. Se reparte la señal en dos ramas y cada una se mezcla con el OL, pero en una rama el OL va <b>desfasado 90°</b>. A la salida de cada rama hay señal e imagen, pero con fases distintas. Al volver a desfasar 90° y sumar, la señal se refuerza y la imagen <b>se cancela</b>.</p>`
+  + gFig(gSvg(640, 230, R`` + gArrow(20, 115, 78, 115) + `<rect class="gb acc" x="80" y="95" width="60" height="40" rx="6"/>` + gTxt(110, 120, 'divisor', 'gs') + gTxt(40, 105, 'RF', 'gt acc')
+    + `<path class="ln" d="M140 105H170V55H200M140 125H170V175H200"/>`
+    + [55, 175].map((y, i) => `<circle class="gb acc" cx="220" cy="${y}" r="20"/><path class="gw acc" d="M207 ${y - 13}L233 ${y + 13}M233 ${y - 13}L207 ${y + 13}"/>` + gTxt(220, y + (i ? 38 : -28), i ? 'rama Q: OL a 90°' : 'rama I: OL a 0°', 'gs amber') + `<path class="ln" d="M240 ${y}H300"/><rect class="gb mute" x="300" y="${y - 16}" width="56" height="32" rx="6"/>` + gTxt(328, y + 4, 'paso bajo', 'gs') + `<path class="ln" d="M356 ${y}H400"/>`).join('')
+    + `<rect class="gb hl" x="400" y="40" width="82" height="150" rx="8"/>` + gTxt(441, 108, 'híbrido', 'gt') + gTxt(441, 124, '90° y suma', 'gs')
+    + gArrow(482, 80, 540, 80) + gArrow(482, 150, 540, 150) + gTxt(548, 84, 'señal ✓', 'gt ok', 'start') + gTxt(548, 154, 'imagen ✕', 'gt red', 'start') + gTxt(548, 100, '(se suma)', 'gs', 'start') + gTxt(548, 170, '(se cancela)', 'gs', 'start'), 'mezclador de rechazo de imagen I/Q', 520), 'Mezclador de rechazo de imagen (IRM, estructura Hartley). I = «en fase» (OL a 0°); Q = «en cuadratura» (OL a 90°).')
+  + R`<p>La cancelación es perfecta solo si las dos ramas son <b>idénticas</b>: misma amplitud ($A=1$) y exactamente 90° entre ellas ($\theta=0$). Cualquier diferencia deja pasar algo de imagen:</p><div class="key">$$IR=10\log\frac{1+A^2+2A\cos\theta}{1+A^2-2A\cos\theta}\approx10\log\frac{4}{\varepsilon^2+\theta^2}\quad(\theta\text{ en rad},\ A=1+\varepsilon)$$</div>`
+  + gEj('Ramas con la misma amplitud y 1° de error de fase. ¿Rechazo de imagen?', [R`$A=1$ y $\theta=1°=1\cdot\pi/180=0{,}0175\,\mathrm{rad}$.`, R`Aproximación: $IR\approx4/\theta^2=4/0{,}0175^2\approx13\,100$.`, R`$10\log13\,100\approx41\,\mathrm{dB}$: la imagen sale 13 000 veces más débil.`], 'Con 1° ya no se llega a 50 dB. Por eso, si hace falta más rechazo, se combina I/Q con algo de filtrado.')
+  + R`<div class="gw" data-gw="iq" data-noglos><div class="gwin"><label>desequilibrio de amplitud <input name="a" type="range" min="0" max="2" step="0.05" value="0"><output data-o="a"></output></label><label>error de fase θ <input name="t" type="range" min="0" max="10" step="0.1" value="1"><output data-o="t"></output></label></div><div class="gwres"></div></div>`),
+  gStep(5, 'Conversión directa (FI cero)', R`<p>¿Y si el OL está <b>justo</b> en la frecuencia de la señal? Entonces $f_{FI}=0$: la señal baja directamente a banda base. No hace falta filtro de imagen y el canal se selecciona con un simple paso bajo. Muy usado en móviles porque se integra en un chip.</p>`
+  + gFig(gChain([{ k: 'ant', t: 'antena' }, { k: 'filt', t: 'filtro RF', c: 'hl' }, { k: 'amp', t: 'LNA' }, { k: 'mix', t: 'mezcladores I/Q', s: 'baja a 0 Hz', ol: 'OL = f_RF' }, { k: 'lp', t: 'paso bajo', s: 'elige el canal', c: 'ok' }, { k: 'amp', t: 'VGA', s: 'ganancia variable' }, { k: 'box', t: 'ADC', s: 'I y Q', in: 'ADC' }], 'receptor de conversión directa'), '')
+  + R`<p>Problemas típicos (preguntan mucho por ellos):</p><ul class="gerr"><li><b>Offset de DC</b>: el OL se escapa hacia la entrada de RF, se mezcla consigo mismo y da un nivel de continua justo donde está la información.</li><li><b>Ruido flicker (1/f)</b>: los transistores tienen mucho ruido cerca de 0 Hz, y ahí está ahora la señal.</li><li><b>Fugas del OL</b>: el OL está en la misma frecuencia que la RF; lo que se escape sale por la antena.</li><li><b>Desequilibrio I/Q</b>: la imagen es el propio canal invertido; solo el equilibrio entre ramas la separa.</li></ul>`),
+  gStep(6, 'Digitalización y ADC', R`<p>Cada vez se digitaliza antes (en <b>digitalización directa</b> el ADC está casi en la antena: es la idea de la «radio software»). El ADC tiene un techo (su fondo de escala) y un suelo (el ruido de cuantificación). La SNR máxima que da depende de los bits:</p><div class="key">$$SNR_{ADC}=6{,}02N+1{,}76+10\log\frac{f_s}{2B}\ \mathrm{dB}$$</div>`
+  + gEj('ADC de 12 bits muestreando a 100 MHz una señal de 5 MHz de ancho. ¿SNR máxima?', [R`Por los bits: $6{,}02\cdot12+1{,}76=74{,}0\,\mathrm{dB}$.`, R`Por sobremuestrear: $10\log\frac{100}{2\cdot5}=10\log10=10\,\mathrm{dB}$.`, R`Total: $84\,\mathrm{dB}$. Cada bit más, +6 dB; cada vez que duplicas $f_s$, +3 dB.`]))
+  ] }
+];
+
 // ---------- guía de estudio desde cero ----------
 const GFASES = [
   ['Base', 'Las herramientas que se usan en todo el parcial: decibelios, bloques de un radioenlace y el mezclador.'],
@@ -3174,7 +3592,7 @@ const GFASES = [
   ['Examen', 'Juntarlo todo en un problema de receptor completo, con el método de trabajo y los errores que más puntos cuestan.']
 ];
 const GUIA = [
-  { f: 0, t: 'Decibelios sin miedo', tema: 'T1', min: 60,
+  { f: 0, t: 'Decibelios sin miedo', tema: 'T1', min: 75,
     idea: 'Solo hay un decibelio, el de potencia. Todo lo demás (dBm, dB/Hz, tensiones) es ese mismo decibelio con una referencia.',
     obj: ['Pasar de vatios a dBm y de dBm a vatios sin calculadora para los casos típicos (0, 10, 20, 30 dBm).', 'Saber cuándo se suma en dB (ganancias, pérdidas) y cuándo hay que pasar a lineal (sumar potencias).', 'Convertir una densidad en dBm/Hz a potencia en un ancho de banda.', 'Relacionar potencia, tensión eficaz y FEM en una carga de 50 Ω.'],
     read: ['tema-t1', 'tema-t1-solo-hay-un-decibelio-el-de-potencia', 'tema-t1-ganancias-en-cascada-y-densidades'],
@@ -3186,7 +3604,7 @@ const GUIA = [
       ['1 V eficaz sobre 50 Ω, ¿cuántos dBm son?', 'P = V²/R = 1/50 = 20 mW → 10·log 20 = 13 dBm.']],
     err: ['Sumar dos potencias en dBm (−50 dBm + −50 dBm no son −100 dBm: son −47 dBm).', 'Usar 20·log para una relación de potencias; 20·log es solo para tensiones sobre la misma impedancia.', 'Confundir la FEM del generador con la tensión en bornes: hay 6 dB de diferencia.'] },
 
-  { f: 0, t: 'El radioenlace y sus bloques', tema: 'T2', min: 75,
+  { f: 0, t: 'El radioenlace y sus bloques', tema: 'T2', min: 90,
     idea: 'Un enlace es un balance: lo que pone el transmisor, menos lo que se pierde en el camino, tiene que superar lo que el receptor necesita.',
     obj: ['Dibujar los bloques de un transmisor y de un receptor y decir para qué sirve cada uno.', 'Calcular las pérdidas en espacio libre y la potencia recibida.', 'Relacionar sensibilidad y cobertura: cuánto alcance da cada dB.', 'Sumar errores de frecuencia (osciladores en ppm y Doppler).'],
     read: ['tema-t2-sistema-y-cobertura', 'tema-t2-transmisor', 'tema-t2-receptor'],
@@ -3197,7 +3615,7 @@ const GUIA = [
       ['Portadora de 2 GHz, osciladores de ±2 ppm en TX y en RX. ¿Error máximo de frecuencia?', '2·10⁹ · (2 + 2)·10⁻⁶ = 8 kHz. Un móvil a 30 m/s añade v/λ = 30/0,15 = 200 Hz de Doppler.']],
     err: ['Usar la fórmula de espacio libre en dB con unidades cambiadas (la constante 32,45 es para MHz y km; 92,45 para GHz y km).', 'Olvidar las ganancias de antena o meterlas dos veces (en la PIRE y en el balance).'] },
 
-  { f: 0, t: 'El mezclador y la frecuencia imagen', tema: 'T2', min: 90,
+  { f: 0, t: 'El mezclador y la frecuencia imagen', tema: 'T2', min: 105,
     idea: 'Un mezclador multiplica: baja la señal a FI, pero también baja cualquier cosa que esté a la frecuencia imagen. El plan de frecuencias decide qué filtro hace falta.',
     obj: ['Calcular la FI y el OL en infradina y supradina.', 'Encontrar la frecuencia imagen y saber qué filtro la quita.', 'Saber qué productos salen de un mezclador con OL conmutado (armónicos impares, −9,5 dBc el 3.º).', 'Interpretar las medidas de la Práctica 4.'],
     read: ['tema-t2-mezclador', 'tema-t2-mezclador-en-la-practica-practica-4', 'tema-t2-frecuencia-imagen'],
@@ -3208,7 +3626,7 @@ const GUIA = [
       ['¿A cuántos dBc está el 3.er armónico de un OL cuadrado?', '20·log(1/3) ≈ −9,5 dBc. Por eso un mezclador conmutado también convierte señales cercanas a 3·f_OL.']],
     err: ['Poner el filtro de imagen después del mezclador: una vez mezclada, la imagen cae justo en la FI y ya no se puede separar.', 'Olvidar que hay dos soluciones de OL (infradina y supradina) y no comprobar cuál pide el enunciado.'] },
 
-  { f: 0, t: 'Arquitecturas de receptor', tema: 'T2', min: 75,
+  { f: 0, t: 'Arquitecturas de receptor', tema: 'T2', min: 90,
     idea: 'Cada arquitectura es una forma distinta de librarse de la imagen: filtrándola (superheterodino), cancelándola (I/Q) o evitándola (FI cero).',
     obj: ['Comparar superheterodino, doble conversión, FI cero y FI baja: ventajas y problemas.', 'Calcular el rechazo de imagen de un mezclador I/Q con desequilibrio de ganancia y fase.', 'Saber qué hace cada componente de la cadena por dentro (LNA, filtro, mezclador, FI, ADC).'],
     read: ['tema-t2-arquitecturas', 'tema-t2-por-dentro-de-cada-componente'],
@@ -3364,20 +3782,25 @@ function renderGuia(n) {
     const nx = guiaNext();
     el.innerHTML = `<div class="gover"><div class="gprog"><div><b>${GUIA.filter((_, i) => guiaDone[i]).length}<small>/${GUIA.length}</small></b><span>sesiones hechas</span></div><div><b>${Math.round(tot / 60)}<small> h</small></b><span>en total</span></div><div class="gbar"><i style="width:${guiaPct()}%"></i></div><a class="pillb fill" href="#guia-${nx + 1}">${Object.keys(guiaDone).length ? 'seguir' : 'empezar'}: ${esc(GUIA[nx].t)}</a></div>
 <div class="ghow"><div><h3>Cómo usarla</h3><ol><li><b>Lee</b> los apartados enlazados: son cortos y tienen las fórmulas clave marcadas.</li><li><b>Copia a mano</b> las fórmulas de la sesión sin mirar. Si no te salen, vuelve a leer.</li><li><b>Haz los ejercicios</b> enlazados hasta acertar dos seguidos de cada tipo.</li><li><b>Contesta la autocomprobación</b> antes de abrir la respuesta.</li><li><b>Marca la sesión</b> como hecha. Tu avance se guarda en este navegador.</li></ol></div><div><h3>Un plan de dos semanas</h3><p>Una sesión al día de lunes a viernes, y el fin de semana para repasar lo que falle. Si tienes menos tiempo, junta las sesiones de cada bloque: base (1 a 4), ruido (5 a 7), no linealidad (8 a 10), métricas (11 a 14) y examen (15 y 16).</p><p class="meta">El parcial es un problema de receptor en cadena, con calculadora. El ruido (tema 3) y la no linealidad (tema 4) son lo que más pesa; el tema 5 suele entrar como cuestiones y apartados cortos.</p></div></div>
-<div class="gmap">${guiaSteps(-1)}</div></div>`;
+<div class="gmap">${guiaSteps(-1)}</div>${glosPanel()}</div>`;
+    glosify(el);
+    if (window.__openGlos) { window.__openGlos = 0; const d = $('#glosario'); d.open = true; setTimeout(() => d.scrollIntoView({ block: 'start' }), 60); }
     return;
   }
   const i = Math.max(0, Math.min(GUIA.length - 1, n)), s = GUIA[i], fz = GFASES[s.f];
   band($('#gBand'), `Guía de estudio · sesión ${i + 1} de ${GUIA.length} · bloque ${s.f + 1}: ${fz[0].toLowerCase()} · ${hm(s.min)}`, esc(s.t.toLowerCase()), esc(s.idea), '', 11 + i);
+  const B = GBASE[i];
   const apt = id => APTS.find(a => a.id === id);
   const sec = (k, h, body) => body ? `<section class="gsec"><h2><span>${k}</span>${h}</h2>${body}</section>` : '';
   let k = 0;
   const read = s.read.map(apt).filter(Boolean).map(a => `<a class="glink${seen[a.id] ? ' seen' : ''}" href="#${a.id}"><span>${a.num}</span><b>${esc(a.title)}</b><small>${seen[a.id] ? 'leído ✓' : 'apuntes'}</small></a>`).join('');
   const prac = s.train.map(id => E.gens.find(g => g.id === id)).filter(Boolean).map(g => { const st = stats[g.id]; return `<a class="glink" href="#ej-${g.id}" data-train="${g.id}"><span>Ej</span><b>${esc(g.title)}</b><small>${st && st.tot ? Math.round(100 * st.ok / st.tot) + ' % de aciertos' : 'sin hacer'}</small></a>`; }).join('') + s.labs.map(l => `<a class="glink lab" href="#lab-${l}"><span>Lab</span><b>${LABS[l].name}</b><small>laboratorio</small></a>`).join('') + (s.extra || []).map(x => `<a class="glink" href="${x[1]}"><span>→</span><b>${x[0]}</b><small>practicar</small></a>`).join('');
   el.innerHTML = `<div class="gwrap"><aside class="gside" aria-label="Sesiones de la guía"><a class="gback" href="#guia">← toda la guía</a><div class="gbar"><i style="width:${guiaPct()}%"></i></div>${guiaSteps(i)}</aside><article class="gbody">
+<details class="sgses"${s.f === 0 ? ' open' : ''}><summary>Siglas y unidades que aparecen en esta sesión</summary><div class="sggrid" id="gSg" data-noglos></div><p class="meta">Las siglas están subrayadas con puntos en todo el texto: pasa el ratón o tócalas para ver qué significan. <a href="#guia" data-openglos>Ver el glosario completo</a>.</p></details>
+${B ? sec(++k, 'Entiéndelo desde cero', `<p class="meta">Primero la intuición y los dibujos; las fórmulas, después. Lee los pasos en orden.</p>${B.learn.join('')}`) : ''}
 ${sec(++k, 'Objetivos', `<ul class="gobj">${s.obj.map(o => `<li>${o}</li>`).join('')}</ul>`)}
 ${read ? sec(++k, 'Lee', `<div class="glinks">${read}</div>`) : ''}
-${s.keys.length ? sec(++k, 'Fórmulas que tienes que saber de memoria', s.keys.map(x => `<div class="key">$$${x}$$</div>`).join('')) : ''}
+${s.keys.length ? sec(++k, 'Fórmulas que tienes que saber de memoria', s.keys.map(x => `<div class="key">$$${x}$$</div>`).join('') + (B ? `<div class="gvars"><h4>Qué significa cada letra</h4><table>${B.vars.map(v => `<tr><td>$${v[0]}$</td><td>${v[1]}</td><td>${v[2]}</td></tr>`).join('')}</table></div>` : '')) : ''}
 ${prac ? sec(++k, 'Practica', `<p class="meta">Repite cada tipo hasta acertar dos seguidos: los valores cambian cada vez.</p><div class="glinks">${prac}</div>`) : ''}
 ${s.train.length ? sec(++k, 'Mira un ejercicio resuelto', `<p class="meta">Antes de practicar, mira cómo se resuelve uno entero. Los datos cambian cada vez.</p><div class="gexbar">${s.train.map(id => E.gens.find(g => g.id === id)).filter(Boolean).map((g, j) => `<button class="chip${j ? '' : ' on'}" data-gex="${g.id}">${esc(g.title.replace(/\s*\(.*\)/, ''))}</button>`).join('')}</div><div id="gEx">${solvedHTML(s.train[0])}</div>`) : ''}
 ${sec(++k, 'Comprueba que lo has entendido', `<p class="meta">Intenta contestar antes de abrir la respuesta.</p>${s.check.map(c => `<details class="gq"><summary>${c[0]}</summary><p>${c[1]}</p></details>`).join('')}`)}
@@ -3385,11 +3808,14 @@ ${sec(++k, 'Errores típicos', `<ul class="gerr">${s.err.map(e => `<li>${e}</li>
 <div class="gdone"><button class="btn ${guiaDone[i] ? '' : 'mint'}" id="gMark" data-g="${i}" aria-pressed="${!!guiaDone[i]}">${guiaDone[i] ? '✓ sesión hecha · desmarcar' : 'marcar la sesión como hecha'}</button></div>
 <nav class="pager" aria-label="Sesiones">${i ? `<a href="#guia-${i}"><small>← sesión ${i}</small>${esc(GUIA[i - 1].t)}</a>` : '<a href="#guia"><small>← volver</small>toda la guía</a>'}${i < GUIA.length - 1 ? `<a class="nx" href="#guia-${i + 2}"><small>sesión ${i + 2} →</small>${esc(GUIA[i + 1].t)}</a>` : `<a class="nx" href="#simulacro"><small>y ahora →</small>simulacro de examen</a>`}</nav>
 </article></div>`;
-  math(el);
+  math(el); gwInit(el);
+  const found = [...new Set([...(B ? B.sg : []), ...[...el.querySelectorAll('.gbody abbr.sg')].map(x => x.dataset.sg)])].filter(x => GLOS[x] && !/^(Tx|Rx)$/.test(x));
+  $('#gSg').innerHTML = found.length ? glosChips(found) : '<p class="meta">Esta sesión no usa siglas nuevas.</p>';
 }
 document.addEventListener('click', e => {
   const gx = e.target.closest('[data-gex]');
   if (gx) { const box = $('#gEx'); box.innerHTML = solvedHTML(gx.dataset.gex); math(box); document.querySelectorAll('.gexbar .chip').forEach(c => c.classList.toggle('on', c.dataset.gex === gx.dataset.gex)); if (gx.closest('#gEx')) box.scrollIntoView({ block: 'start' }); return; }
+  if (e.target.closest('[data-openglos]')) { window.__openGlos = 1; if (location.hash === '#guia') renderGuia(null); }
   const b = e.target.closest('#gMark'); if (!b) return;
   const i = +b.dataset.g; if (guiaDone[i]) delete guiaDone[i]; else guiaDone[i] = 1; store('tirt-p2-guia', guiaDone);
   renderGuia(i); if (guiaDone[i] && i < GUIA.length - 1) { const nx = $('.gdone'); nx.insertAdjacentHTML('beforeend', `<a class="pillb fill" href="#guia-${i + 2}">siguiente sesión: ${esc(GUIA[i + 1].t)} →</a>`); }
